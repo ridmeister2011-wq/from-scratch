@@ -1,0 +1,4045 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>From Scratch</title><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="From Scratch"><meta name="theme-color" content="#2a2320">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=block" rel="stylesheet">
+<style>
+:root{--ink:#2a2320;--soft:#5a4d44;--muted:#8b7b6d;--paper:#fffdf8;--cream:#f6efe4;--sand:#ece2d2;--line:#e2d6c4;--gold:#a8834e;--espresso:#2a2320}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+*{box-sizing:border-box}
+body{margin:0;font-family:'EB Garamond',Georgia,serif;font-size:11.4pt;line-height:1.55;color:var(--ink);background:var(--paper);font-variant-numeric:oldstyle-nums}
+h1,h2,h3{margin:0;font-weight:500}
+ul,ol{margin:0;padding:0;list-style:none}
+.sc{font-family:'Jost',sans-serif;text-transform:uppercase;letter-spacing:.24em;font-size:7.6pt;font-weight:500}
+
+@page{size:8.5in 11in;margin:.85in .85in .95in;
+  @bottom-center{content:counter(page);font-family:'Jost',sans-serif;font-size:8pt;letter-spacing:.2em;color:#a89886}}
+@page bleed{margin:0;@bottom-center{content:none}}
+.bleed{page:bleed;width:8.5in;height:11in;position:relative;overflow:hidden;break-after:page}
+.flow{break-before:page}
+
+/* cover */
+.cover{background:var(--espresso);color:#f3eadc}
+.cover .frame{position:absolute;inset:.45in;border:.6pt solid rgba(200,168,118,.55)}
+.cover .frame:after{content:"";position:absolute;inset:6pt;border:.4pt solid rgba(200,168,118,.25)}
+.cover .top,.cover .bottom{position:absolute;left:0;right:0;text-align:center;color:#c8a876}
+.cover .top{top:1.05in}.cover .bottom{bottom:1.05in}
+.cover .mid{position:absolute;left:1in;right:1in;top:2.45in;text-align:center}
+.cover .laurel{width:2.2in;height:1.1in;fill:none;stroke:#c8a876;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto .15in}
+.chapter .ill{position:absolute;left:1.05in;top:.95in;width:2.7in;height:2.7in;fill:none;stroke:rgba(251,245,236,.92);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.cover .vol{color:#c8a876;margin-bottom:.35in}
+.cover h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:92pt;line-height:.86;letter-spacing:-.01em}
+.cover h1 em{display:block;font-style:italic;font-size:104pt;color:#e9d9bd}
+.cover .rule{width:1.1in;height:0;border-top:.75pt solid #c8a876;margin:.42in auto .34in}
+.cover .tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17pt;line-height:1.4;color:#e4d6c0;max-width:4.6in;margin:0 auto}
+.cover .count{margin-top:.5in;color:#c8a876}
+
+/* half-title / note */
+.note{background:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:0 1.35in}
+.note .sc{color:var(--gold);margin-bottom:.3in}
+.note h2{font-family:'Cormorant Garamond',serif;font-size:34pt;font-style:italic;line-height:1.1;margin-bottom:.35in}
+.note p{font-size:12.2pt;line-height:1.7;color:var(--soft);margin:0 0 .16in}
+.note .tips{margin-top:.3in;display:grid;grid-template-columns:1fr 1fr;gap:.22in .4in}
+.note .tips div{border-top:.5pt solid var(--line);padding-top:.1in;font-size:10.6pt;line-height:1.5;color:var(--soft)}
+.note .tips b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:7.4pt;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin-bottom:3pt}
+
+/* contents */
+.toc h2{font-family:'Cormorant Garamond',serif;font-size:44pt;font-weight:400;margin:.1in 0 .08in}
+.toc .lead{color:var(--muted);font-style:italic;margin-bottom:.4in;font-size:12pt}
+.toc .chapters{display:grid;grid-template-columns:1fr 1fr;gap:0 .45in;margin-bottom:.45in;border-top:.6pt solid var(--ink)}
+.toc .chapters div{display:flex;align-items:baseline;gap:10pt;padding:8pt 0;border-bottom:.5pt solid var(--line)}
+.toc .chapters .n{font-family:'Cormorant Garamond',serif;font-size:13pt;color:var(--gold);width:28pt}
+.toc .chapters .t{font-family:'Cormorant Garamond',serif;font-size:15pt;flex:1}
+.toc .chapters .c{font-family:'Jost',sans-serif;font-size:7.5pt;letter-spacing:.15em;color:var(--muted)}
+.toc .index{columns:3;column-gap:.32in;font-size:9.2pt;line-height:1.45}
+.toc .index h4{font-family:'Jost',sans-serif;font-weight:500;font-size:7pt;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:12pt 0 5pt;break-after:avoid}
+.toc .index h4:first-child{margin-top:0}
+.toc .index li{display:flex;gap:6pt;break-inside:avoid;padding:.6pt 0}
+.toc .index li span{font-family:'Jost',sans-serif;font-size:6.6pt;letter-spacing:.06em;color:#b3a391;padding-top:2pt;min-width:18pt;font-variant-numeric:lining-nums}
+
+/* chapter divider */
+.chapter{background:var(--accent);color:#fbf5ec}
+.chapter .inner{position:absolute;left:1.1in;right:1.1in;bottom:1.45in}
+.chapter .num{font-family:'Cormorant Garamond',serif;font-size:210pt;line-height:.8;font-weight:300;opacity:.22;position:absolute;top:.75in;right:.8in}
+.chapter .sc{color:rgba(251,245,236,.78)}
+.chapter h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-style:italic;font-size:62pt;line-height:1;margin:.22in 0 .3in}
+.chapter .rule{width:.9in;border-top:.75pt solid rgba(251,245,236,.7);margin-bottom:.3in}
+.chapter p{font-size:14pt;line-height:1.55;max-width:4.6in;margin:0 0 .35in;color:rgba(251,245,236,.92)}
+.chapter .list{columns:2;column-gap:.4in;font-size:9.6pt;line-height:1.55;color:rgba(251,245,236,.85);max-height:3.3in;overflow:hidden}
+
+/* recipe */
+.recipe{break-before:page}
+.recipe .kicker{display:flex;justify-content:space-between;align-items:baseline;color:var(--accent);padding-bottom:9pt;border-bottom:.5pt solid var(--line)}
+.recipe .kicker .no{color:var(--muted);font-variant-numeric:lining-nums}
+.recipe h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:36pt;line-height:1.02;letter-spacing:-.005em;margin:.26in 0 .08in;max-width:5.8in}
+.recipe .desc{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15pt;color:var(--soft);margin:0 0 .08in}
+.recipe .taste{display:flex;align-items:center;flex-wrap:wrap;gap:4pt 16pt;margin:-.2in 0 .3in;padding-bottom:9pt;border-bottom:.5pt solid var(--line)}
+.recipe .taste .sc{color:var(--muted);font-size:6.8pt}
+.recipe .taste .m{display:flex;align-items:center;gap:4pt}
+.recipe .taste i{display:inline-block;width:5pt;height:5pt;border-radius:50%;border:.6pt solid var(--accent);margin-right:1.5pt}
+.recipe .taste i.on{background:var(--accent)}
+.recipe .taste em{font-family:"Cormorant Garamond",serif;font-size:12pt;flex-basis:100%}
+.recipe .meta{display:flex;gap:0;margin:.24in 0 .34in;border-top:.6pt solid var(--ink);border-bottom:.5pt solid var(--line)}
+.recipe .meta div{flex:1;padding:8pt 12pt 9pt 0;margin-right:12pt;border-right:.5pt solid var(--line)}
+.recipe .meta div:last-child{border-right:0;margin-right:0}
+.recipe .meta .sc{display:block;color:var(--muted);font-size:6.8pt;margin-bottom:2pt}
+.recipe .meta b{font-weight:400;font-size:11.6pt;font-family:'Cormorant Garamond',serif;font-size:13pt}
+.recipe .body{display:grid;grid-template-columns:2.35in 1fr;gap:.42in}
+.recipe h3{font-family:'Jost',sans-serif;font-weight:500;font-size:7.6pt;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);margin-bottom:10pt;padding-bottom:6pt;border-bottom:.5pt solid var(--line)}
+.recipe .ing{background:var(--cream);padding:14pt 14pt 10pt;align-self:start}
+.recipe .ing h3{border-color:var(--sand)}
+.recipe .ing li{font-size:10.4pt;line-height:1.42;padding:4.5pt 0;border-bottom:.4pt solid var(--sand);break-inside:avoid}
+.recipe .ing li:last-child{border-bottom:0}
+.recipe .ing .lbl{display:block;font-family:'Jost',sans-serif;font-size:6.8pt;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1pt}
+.recipe .method li{position:relative;padding-left:.42in;margin-bottom:11pt;font-size:11.2pt;line-height:1.58;break-inside:avoid;counter-increment:step}
+.recipe .method ol{counter-reset:step}
+.recipe .method li:before{content:counter(step);position:absolute;left:0;top:-3pt;font-family:'Cormorant Garamond',serif;font-size:21pt;line-height:1;color:var(--accent);font-variant-numeric:lining-nums}
+.recipe .notes{margin-top:.3in;padding:14pt 18pt 12pt;border:.5pt solid var(--line);break-inside:avoid}
+.recipe .notes h3{border:0;padding:0;margin-bottom:6pt;color:var(--accent)}
+.recipe .notes h3:before{content:"\2014\00a0\00a0"}
+.recipe .notes li{font-style:italic;font-size:10.8pt;line-height:1.55;color:var(--soft);margin-bottom:4pt}
+
+@media screen{
+  body{background:#d9d2c7}
+  .bleed,.flow,.recipe{width:8.5in;margin:28px auto;box-shadow:0 2px 16px rgba(0,0,0,.12)}
+  .flow,.recipe{background:var(--paper);padding:.85in;min-height:11in}
+}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--espresso);display:flex;gap:8px;padding:10px 16px;align-items:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--espresso)}
+.bar input,.bar select{font:16px 'EB Garamond',Georgia,serif;border:0;border-radius:6px;padding:8px 10px;background:#f3eadc;color:var(--ink);min-width:0}
+.bar input{flex:1}.bar select{flex:0 0 auto;max-width:42%}
+.bar input:focus-visible,.bar select:focus-visible{outline:2px solid #c8a876}
+#nores{display:none;text-align:center;padding:40px 16px;font-style:italic;color:var(--muted)}
+.searching .bleed,.searching .toc{display:none}
+.toc .index li{cursor:pointer}
+@media screen and (max-width:760px){
+  body{background:var(--paper);font-size:17px}
+  .bleed,.flow,.recipe{width:auto;height:auto;min-height:0;margin:0;box-shadow:none}
+  .flow,.recipe{padding:28px 16px 36px;border-bottom:8px solid var(--sand)}
+  .cover{padding:56px 16px}
+  .cover .frame{inset:10px}
+  .cover .top,.cover .bottom,.cover .mid{position:static;text-align:center}
+  .cover .mid{margin:36px 0}
+  .cover .laurel{width:150px;height:75px}
+  .cover h1{font-size:64px}.cover h1 em{font-size:72px}
+  .cover .tag{font-size:19px}.cover .rule{margin:24px auto}.cover .count{margin-top:24px}
+  .note{padding:40px 16px}.note h2{font-size:28px}.note p{font-size:17px}
+  .note .tips{grid-template-columns:1fr;gap:14px}
+  .toc h2{font-size:36px}.toc .chapters{grid-template-columns:1fr}
+  .toc .index{columns:1;font-size:16px}.toc .index li{padding:5px 0;border-bottom:.5px solid var(--line)}
+  .toc .index li span{font-size:11px;min-width:30px}
+  .chapter{padding:32px 16px 36px}
+  .chapter .num{font-size:120px;top:16px;right:16px}
+  .chapter .ill{position:static;width:130px;height:130px}
+  .chapter .inner{position:static;margin-top:16px}
+  .chapter h2{font-size:44px}.chapter p{font-size:17px}
+  .chapter .list{display:none}
+  .recipe h2{font-size:34px;margin:18px 0 6px}
+  .recipe .desc{font-size:19px}
+  .recipe .meta{flex-wrap:wrap;margin:16px 0 20px}
+  .recipe .meta div{flex:1 1 40%;margin-right:0;padding:8px 8px 8px 0;border-right:0}
+  .recipe .meta .sc,.recipe .taste .sc{font-size:10px}
+  .recipe .meta b{font-size:18px}
+  .recipe .taste{margin:-8px 0 20px;gap:8px 14px}
+  .recipe .taste i{width:8px;height:8px}
+  .recipe .taste em{font-size:18px}
+  .recipe .body{grid-template-columns:1fr;gap:24px}
+  .recipe h3{font-size:11px}
+  .recipe .ing li{font-size:17px}.recipe .ing .lbl{font-size:10px}
+  .recipe .method li{font-size:17px;padding-left:36px}
+  .recipe .notes{padding:14px 16px}.recipe .notes li{font-size:16px}
+  .sc{font-size:10px}
+}</style></head><body>
+<nav class="bar"><input id="q" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes"><select id="jump" aria-label="Jump to chapter"><option value="">Chapters</option></select></nav>
+<section class="bleed cover">
+  <div class="frame"></div>
+  <div class="top sc">A Collection of Home Cooking</div>
+  <div class="mid">
+    <svg id="laurel" class="laurel" viewBox="0 0 200 100" aria-hidden="true"></svg>
+    <div class="vol sc">Volume One</div>
+    <h1>From<em>Scratch</em></h1>
+    <div class="rule"></div>
+    <p class="tag">Dips, sauces, breakfasts, weeknight dinners, breads and desserts, all made by hand</p>
+    <div class="count sc" id="count"></div>
+  </div>
+  <div class="bottom sc">The Home Kitchen Edition</div>
+</section>
+<section class="bleed note">
+  <div class="sc">Before You Begin</div>
+  <h2>Good food starts with simple ingredients and a little patience.</h2>
+  <p>Every recipe in this book is made from scratch, with real ingredients you can pronounce and techniques you'll use again and again. Read a recipe through once before you start, set out what you need, and taste as you go.</p>
+  <div class="tips">
+    <div><b>Taste and adjust</b>Salt, acid and heat are yours to tune. Season a little at a time.</div>
+    <div><b>Low and slow for cheese</b>Sauces and quesos stay silky when they never boil.</div>
+    <div><b>Shred your own</b>Block cheese melts smoother than pre-shredded.</div>
+    <div><b>Make it ahead</b>Notes on each page tell you what keeps and what freezes.</div>
+  </div>
+</section>
+<section class="flow toc" id="toc"></section>
+<div id="book"></div><p id="nores">No recipes match that search.</p>
+
+<!--
+Recipe format (one recipe per "# " line):
+# Title
+@ Section · subtitle
+- ingredient
+1 method step
+* tip or storage note
+-->
+<script type="text/plain" id="data">
+# Chorizo Bandito Queso
+@ Dips & Salsas · Medium heat · Makes about 3½ cups
+- 8 oz Monterey Jack, shredded from a block
+- 6 oz sharp cheddar, shredded from a block
+- 6 oz fresh Mexican chorizo, casings removed
+- ½ cup roasted peppers, chopped (poblano and red bell pepper)
+- ½ small white onion, finely diced
+- 1 jalapeño, seeded and minced (keep half the seeds for a little more heat)
+- 1¼ cups whole milk
+- 1 tbsp cornstarch
+- ½ tsp ground cumin, ½ tsp chili powder, ¼ tsp smoked paprika, ¼ tsp garlic powder
+- Sea salt to taste
+1 Shred the cheese yourself (pre-shredded makes queso grainy) and toss it with the cornstarch.
+1 Brown the chorizo in a saucepan over medium heat 6–8 minutes, breaking it up. Set half aside for topping. Pour off all but about 1 tbsp of fat.
+1 Add the onion and jalapeño and cook 4 minutes until soft. Stir in the spices for 30 seconds.
+1 Pour in the milk and heat until steaming. Don't let it boil.
+1 Turn the heat to low. Add the cheese a handful at a time, stirring until each melts.
+1 Stir in the roasted peppers. Taste, then add salt (chorizo is salty, so you may need very little).
+1 Pour into a bowl and top with the reserved chorizo.
+* Use fresh Mexican chorizo, not dried Spanish chorizo.
+* For the silkiest texture, whisk ¾ tsp sodium citrate into the milk, or use half evaporated milk.
+* Never let it boil, or it turns oily and stringy. Hotter: keep all the jalapeño seeds.
+* Keep warm in a small slow cooker. Reheat gently with a splash of milk. Keeps 4 days in the fridge.
+
+# Smoked Queso
+@ Dips & Salsas · Makes about 6 cups · Smoker or grill
+- 1 lb Monterey Jack, cubed
+- 8 oz sharp cheddar, cubed
+- 4 oz cream cheese, cubed
+- 1 can (12 oz) evaporated milk
+- 1 cup whole milk
+- 1 can (10 oz) diced tomatoes with green chiles, drained
+- 1 jalapeño, diced
+- ½ small onion, diced
+- ½ lb cooked crumbled chorizo or bacon (optional)
+- 1 tsp cumin, 1 tsp chili powder, ½ tsp garlic powder
+1 Heat a smoker or grill set up for indirect heat to 225°F, with hickory, pecan or mesquite wood.
+1 Put everything in a disposable foil pan or cast iron skillet.
+1 Smoke 60–90 minutes, stirring every 20 minutes, until fully melted and smooth.
+1 Taste for salt and serve hot with chips.
+* The cubed cheese melts more evenly than shredded here.
+* No smoker: bake at 300°F with ¼ tsp smoked paprika and 2 drops liquid smoke.
+* Keeps 4 days in the fridge. Reheat gently with a splash of milk.
+
+# Pico de Gallo
+@ Dips & Salsas · Makes about 3 cups
+- 5 Roma tomatoes, seeded and diced
+- ½ white onion, finely diced
+- 1–2 jalapeños or serranos, minced
+- ½ cup cilantro, chopped
+- Juice of 1–2 limes
+- ¾ tsp salt
+1 Combine the tomatoes, onion, chiles and cilantro in a bowl.
+1 Add the lime juice and salt and stir.
+1 Rest 15 minutes so the flavors combine, then taste and adjust salt and lime.
+* Seeding the tomatoes keeps it from getting watery.
+* Best the same day. Keeps 2–3 days in the fridge.
+
+# Roasted Salsa Verde
+@ Dips & Salsas · Makes about 2 cups
+- 1 lb tomatillos, husked and rinsed
+- ½ white onion, in thick slices
+- 2 garlic cloves, unpeeled
+- 1–2 serrano or jalapeño peppers
+- ½ cup cilantro
+- Juice of 1 lime
+- 1 tsp salt
+1 Broil the tomatillos, onion, garlic and chiles on a sheet pan 5–7 minutes per side, until charred and soft.
+1 Peel the garlic and stem the chiles.
+1 Blend everything with the cilantro, lime and salt until mostly smooth. Add a splash of water if it's too thick.
+* It thickens as it cools. Keeps 1 week in the fridge, or freeze it.
+
+# Chipotle Salsa
+@ Dips & Salsas · Smoky, medium-hot · Makes about 2 cups
+- 1 can (14 oz) fire-roasted tomatoes
+- 2–3 chipotle peppers in adobo, plus 1 tbsp of the sauce
+- ¼ white onion
+- 2 garlic cloves
+- ¼ cup cilantro
+- Juice of 1 lime
+- ½ tsp cumin and ½ tsp salt
+1 Put everything in a blender.
+1 Pulse 6–8 times for restaurant-style texture, or blend smooth.
+1 Rest 20 minutes, then taste and adjust salt and heat.
+* Freeze leftover chipotles in an ice cube tray, one pepper per cube.
+* Keeps 1 week in the fridge.
+
+# Mango Habanero Salsa
+@ Dips & Salsas · Sweet and hot · Makes about 3 cups
+- 2 ripe mangoes, diced
+- ½ red bell pepper, diced
+- ¼ red onion, finely diced
+- 1 habanero, seeded and minced very fine
+- ¼ cup cilantro, chopped
+- Juice of 2 limes
+- ½ tsp salt
+1 Combine everything in a bowl and stir gently.
+1 Rest 15 minutes, then taste and adjust lime and salt.
+* Wear gloves when cutting habaneros and don't touch your eyes.
+* Great on fish tacos, grilled chicken or pork. Keeps 3 days.
+
+# Pineapple Salsa
+@ Dips & Salsas · Makes about 3 cups
+- 2 cups fresh pineapple, finely diced
+- ½ red bell pepper, diced
+- ¼ red onion, finely diced
+- 1 jalapeño, minced
+- ¼ cup cilantro, chopped
+- Juice of 1 lime
+- ¼ tsp salt
+1 Combine everything in a bowl.
+1 Rest 15 minutes before serving.
+* For a smoky version, grill the pineapple slices first, then dice.
+* Great with carnitas and carne asada. Keeps 3 days.
+
+# Classic Guacamole
+@ Dips & Salsas · Makes about 2 cups
+- 3 ripe avocados
+- ¼ white onion, finely diced
+- 1 serrano or jalapeño, minced
+- ¼ cup cilantro, chopped
+- Juice of 1 lime
+- ¾ tsp salt
+- 1 Roma tomato, seeded and diced (optional)
+1 Mash the onion, chile and salt together with a fork first. It releases their flavor.
+1 Add the avocados and mash, leaving some chunks.
+1 Stir in the cilantro, lime juice and tomato. Taste and adjust.
+* Ripe avocados give slightly when pressed. Press plastic wrap right on the surface to stop browning.
+* Best the same day.
+
+# Bacon Jalapeño Guacamole
+@ Dips & Salsas · Makes about 2½ cups
+- 1 batch Classic Guacamole (previous page)
+- 4 slices bacon, cooked crisp and crumbled
+- 1 jalapeño, roasted or charred, then diced
+- 2 tbsp cotija cheese, crumbled
+1 Make the classic guacamole.
+1 Fold in most of the bacon and the roasted jalapeño.
+1 Top with the rest of the bacon and the cotija.
+* Add the bacon right before serving so it stays crisp.
+
+# Jalapeño Ranch
+@ Dips & Salsas · Makes about 1½ cups
+- 1 cup Greek yogurt or sour cream
+- ¼ cup mayonnaise (or more yogurt)
+- 1–2 jalapeños, seeded
+- ½ cup cilantro
+- 1 garlic clove
+- Juice of 1 lime
+- 1 tsp dried dill, ½ tsp onion powder, ½ tsp salt
+- 2–4 tbsp milk to thin
+1 Blend everything until smooth and pale green.
+1 Thin with milk for a dressing, or leave thick for a dip.
+1 Chill 30 minutes before serving.
+* Keeps 1 week in the fridge.
+
+# Strawberry Pineapple Jam
+@ Jams & Spreads · Makes about 3 half-pints · No pectin needed
+- 2 cups strawberries, hulled and chopped
+- 2 cups fresh pineapple, finely chopped
+- 1½ cups sugar (or 1 cup for less sweet; sets a little softer)
+- 3 tbsp lemon juice
+- Optional: zest of 1 lime, or ½ tsp vanilla
+1 Put 2 small plates in the freezer for testing doneness.
+1 Pulse the pineapple in a food processor into small bits. It won't break down much while cooking.
+1 Put the fruit, sugar and lemon juice in a wide pot. Let it sit 15 minutes.
+1 Bring to a hard boil over medium-high heat, stirring often. Mash the strawberries as they soften.
+1 Boil 20–30 minutes, stirring more as it thickens. Skim any foam.
+1 Test: drop a spoonful on a frozen plate, wait 1 minute, push it. If it wrinkles, it's done. If not, cook 3–5 minutes more.
+1 Stir in zest or vanilla if using, then spoon into clean jars.
+* Use fresh pineapple. Canned is too watery.
+* About 30 calories and 6g added sugar per tablespoon.
+* About 3 weeks in the fridge or 6 months in the freezer. For shelf storage, water-bath process 10 minutes using a tested canning guide.
+
+# Strawberry Mango Jam
+@ Jams & Spreads · Makes about 3 half-pints
+- 2 cups strawberries, chopped
+- 2 cups ripe mango, diced
+- 1½ cups sugar
+- 3 tbsp lemon juice
+1 Freeze 2 small plates for testing.
+1 Combine everything in a wide pot and let sit 15 minutes.
+1 Bring to a hard boil, stirring and mashing, then boil 20–25 minutes until thick.
+1 Do the frozen plate wrinkle test. Jar when set.
+* About 3 weeks in the fridge or 6 months frozen.
+
+# Strawberry Blueberry Jam
+@ Jams & Spreads · Makes about 3 half-pints
+- 2 cups strawberries, chopped
+- 2 cups blueberries
+- 1½ cups sugar
+- 3 tbsp lemon juice
+- Zest of 1 lemon
+1 Freeze 2 small plates for testing.
+1 Combine everything in a wide pot. Mash about half the blueberries.
+1 Bring to a hard boil, then boil 15–20 minutes, stirring often.
+1 Do the frozen plate wrinkle test. Jar when set.
+* Blueberries have some natural pectin, so this sets quickly.
+* About 3 weeks in the fridge or 6 months frozen.
+
+# Peach Raspberry Jam
+@ Jams & Spreads · Makes about 3 half-pints
+- 3 cups peaches, peeled and chopped
+- 1 cup raspberries
+- 1½ cups sugar
+- 3 tbsp lemon juice
+1 To peel peaches, drop them in boiling water 30 seconds, then into ice water. The skins slip off.
+1 Freeze 2 small plates for testing.
+1 Combine everything in a wide pot and let sit 15 minutes.
+1 Bring to a hard boil, mashing the peaches, and boil 20–25 minutes.
+1 Do the frozen plate wrinkle test. Jar when set.
+* About 3 weeks in the fridge or 6 months frozen.
+
+# Mango Pineapple Lime Jam
+@ Jams & Spreads · Tropical · Makes about 3 half-pints
+- 2 cups ripe mango, diced
+- 2 cups fresh pineapple, pulsed fine
+- 1½ cups sugar
+- 3 tbsp lime juice plus zest of 2 limes
+1 Freeze 2 small plates for testing.
+1 Combine the fruit, sugar and lime juice in a wide pot and let sit 15 minutes.
+1 Boil hard 25–30 minutes, stirring often, until thick.
+1 Do the frozen plate wrinkle test. Stir in the lime zest and jar.
+* Low in natural pectin, so be patient with the boil.
+* About 3 weeks in the fridge or 6 months frozen.
+
+# Blackberry Apple Jam
+@ Jams & Spreads · Makes about 3 half-pints
+- 3 cups blackberries
+- 1 tart apple (Granny Smith), peeled and grated
+- 1½ cups sugar
+- 2 tbsp lemon juice
+1 Freeze 2 small plates for testing.
+1 Combine everything in a wide pot, mashing the berries.
+1 Boil hard 15–20 minutes, stirring often.
+1 Do the frozen plate wrinkle test. Jar when set.
+* The apple adds natural pectin so it sets well. Press half the berries through a strainer if you want fewer seeds.
+* About 3 weeks in the fridge or 6 months frozen.
+
+# Pineapple Habanero Jam
+@ Jams & Spreads · Sweet and spicy · Makes about 3 half-pints
+- 3 cups fresh pineapple, pulsed fine
+- 1–2 habaneros, seeded and minced
+- ½ red bell pepper, finely diced
+- 1½ cups sugar
+- ¼ cup apple cider vinegar
+- 2 tbsp lime juice
+1 Freeze 2 small plates for testing.
+1 Combine everything in a wide pot.
+1 Boil hard 25–30 minutes, stirring often, until thick and glossy.
+1 Do the frozen plate wrinkle test. Jar when set.
+* Wear gloves for the habaneros. Great over cream cheese, on chicken or as a glaze.
+* About 1 month in the fridge.
+
+# Mango Jalapeño Jam
+@ Jams & Spreads · Sweet and spicy · Makes about 3 half-pints
+- 3 cups ripe mango, diced
+- 2–3 jalapeños, minced (seeds in for more heat)
+- 1½ cups sugar
+- ¼ cup apple cider vinegar
+- 2 tbsp lime juice
+1 Freeze 2 small plates for testing.
+1 Combine everything in a wide pot, mashing the mango.
+1 Boil hard 20–25 minutes, stirring often.
+1 Do the frozen plate wrinkle test. Jar when set.
+* Try it with the chorizo queso, on burgers, or with pork carnitas.
+* About 1 month in the fridge.
+
+# Hot Pepper Jelly
+@ Jams & Spreads · Makes about 5 half-pints · Uses pectin
+- 1 red bell pepper, very finely diced
+- 1 green bell pepper, very finely diced
+- 6 jalapeños, very finely diced (seed half for medium heat)
+- 1½ cups apple cider vinegar
+- 5 cups sugar
+- 1 box (1.75 oz) regular powdered pectin
+1 Combine the peppers, vinegar and pectin in a large pot.
+1 Bring to a full rolling boil that doesn't stop when stirred.
+1 Add all the sugar at once and return to a full rolling boil. Boil exactly 1 minute, stirring.
+1 Remove from heat, skim the foam, and ladle into clean jars.
+* It sets as it cools, over 24 hours. Stir jars gently after 30 minutes so the peppers don't float.
+* Pour over a block of cream cheese and serve with crackers.
+* Pepper jelly needs its full sugar to set with regular pectin. About 1 month in the fridge.
+
+# Cherry Chipotle Jam
+@ Jams & Spreads · Smoky and sweet · Makes about 3 half-pints
+- 4 cups dark sweet cherries, pitted and chopped
+- 1–2 chipotles in adobo, minced
+- 1¼ cups sugar
+- 3 tbsp lemon juice
+- 1 tbsp apple cider vinegar
+1 Freeze 2 small plates for testing.
+1 Combine everything in a wide pot and let sit 15 minutes.
+1 Boil hard 20–25 minutes, stirring and mashing.
+1 Do the frozen plate wrinkle test. Jar when set.
+* Frozen cherries work fine. Great as a glaze for pork, ribs or burgers.
+* About 3 weeks in the fridge or 6 months frozen.
+
+# Apple Butter
+@ Jams & Spreads · Slow cooker · Makes about 4 half-pints
+- 5 lb apples (a mix, like Honeycrisp and Granny Smith), peeled, cored and sliced
+- ¾ cup brown sugar (or less)
+- 2 tsp cinnamon
+- ¼ tsp each nutmeg, cloves and salt
+- 1 tbsp lemon juice
+- 1 tsp vanilla
+1 Put the apples, sugar, spices, salt and lemon juice in a slow cooker and stir.
+1 Cook on low 10 hours (overnight), stirring once or twice.
+1 Blend smooth with an immersion blender.
+1 Cook uncovered 1–2 hours more until thick and dark. Stir in the vanilla.
+* Done when a spoonful doesn't leave a ring of liquid on a plate.
+* About 3 weeks in the fridge or 1 year frozen.
+
+# Bacon Onion Jam
+@ Jams & Spreads · Savory · Makes about 2 cups
+- 1 lb thick-cut bacon, chopped
+- 2 large yellow onions, thinly sliced
+- 3 garlic cloves, minced
+- ½ cup brown sugar
+- ¼ cup apple cider vinegar
+- ½ cup brewed coffee
+- 2 tbsp maple syrup
+- ½ tsp chili powder and black pepper
+1 Cook the bacon in a large skillet until crisp. Remove and pour off all but 2 tbsp of fat.
+1 Cook the onions in the fat over medium-low 20 minutes until deep golden. Add the garlic for 1 minute.
+1 Add the sugar, vinegar, coffee, syrup, spices and bacon. Simmer 20–30 minutes until thick and jammy.
+1 Pulse a few times in a food processor for a spreadable texture.
+* Amazing on burgers, grilled cheese and crackers. Keeps 2 weeks in the fridge. Do not can it.
+
+# Egg Muffin Cups
+@ Breakfast · Makes 12 · Meal-prep, healthy
+- 10 eggs
+- ¼ cup milk
+- 2 cups chopped vegetables (spinach, bell pepper, onion, mushrooms, tomato)
+- ½ cup shredded cheese or feta
+- ½ cup cooked crumbled bacon or diced ham (optional)
+- ½ tsp salt, ¼ tsp pepper, ½ tsp garlic powder
+1 Heat the oven to 350°F. Grease a 12-cup muffin pan well or use silicone liners.
+1 Divide the vegetables, cheese and meat among the cups.
+1 Whisk the eggs, milk and seasonings, and pour over the fillings until each cup is ¾ full.
+1 Bake 20–25 minutes until set in the center.
+* Cook watery vegetables like mushrooms and spinach first so the cups don't get soggy.
+* About 80 calories and 6g protein each. Keeps 5 days in the fridge or 2 months frozen. Microwave 30–45 seconds.
+
+# Chia Pudding
+@ Breakfast · Serves 2 · No cooking, high fiber
+- ¼ cup chia seeds
+- 1 cup milk (dairy, almond or oat)
+- ¼ cup Greek yogurt (optional, for protein and creaminess)
+- 1–2 tsp honey or maple syrup
+- ½ tsp vanilla
+- Berries, banana or nuts for topping
+1 Whisk everything except the toppings in a jar or bowl.
+1 Wait 5 minutes and whisk again to break up clumps.
+1 Refrigerate at least 4 hours or overnight until thick.
+1 Top with fruit and nuts.
+* Variations: add 1 tbsp cocoa powder, or blend in ½ cup mango for a tropical version.
+* Keeps 5 days in the fridge, so make several jars at once.
+
+# Veggie Egg Scramble
+@ Breakfast · Serves 1 · Ready in 10 minutes
+- 2–3 eggs
+- 1 tsp olive oil or butter
+- 1 cup vegetables (spinach, bell pepper, onion, tomato, mushrooms)
+- 2 tbsp feta or shredded cheese
+- Salt, pepper and a pinch of chili flakes
+1 Heat the oil in a nonstick pan over medium. Cook the vegetables 3–4 minutes until soft (add spinach last).
+1 Whisk the eggs with salt and pepper and pour over the vegetables.
+1 Turn the heat to low and stir slowly until softly set, about 2 minutes.
+1 Sprinkle with cheese and serve. Top with salsa or pico de gallo.
+* Low heat and slow stirring give soft, creamy eggs. Take them off the heat while still slightly wet.
+
+# Berry Protein Smoothie
+@ Breakfast · Serves 1 · High protein
+- 1 cup frozen mixed berries
+- ½ frozen banana
+- ¾ cup Greek yogurt (or 1 scoop protein powder plus ½ cup more milk)
+- ¾ cup milk
+- 1 tbsp chia seeds or ground flaxseed
+- Handful of spinach (optional, you won't taste it)
+1 Put the milk in the blender first, then everything else.
+1 Blend until smooth. Add more milk if it's too thick.
+* About 25g protein with Greek yogurt. Freeze ripe bananas in pieces to have them ready.
+
+# Healthy Breakfast Tacos
+@ Breakfast · Makes 4 tacos
+- 4 eggs, scrambled
+- ½ cup black beans, warmed with a pinch of cumin
+- 4 small corn tortillas
+- ¼ avocado, sliced
+- Pico de gallo or salsa verde
+- Crumbled cotija or queso fresco and cilantro
+1 Warm the tortillas in a dry skillet until soft and lightly charred.
+1 Scramble the eggs softly over low heat with salt and pepper.
+1 Fill the tortillas with beans, eggs, avocado and salsa.
+1 Top with cheese and cilantro.
+* Corn tortillas are whole grain and lower in calories than flour. About 200 calories per taco.
+
+# Carne Asada
+@ Meals · Serves 4–6
+- 2 lb flank or skirt steak
+- ½ cup orange juice
+- ¼ cup lime juice
+- ¼ cup olive oil
+- 3 tbsp soy sauce
+- 4 garlic cloves, minced
+- 1 jalapeño, minced
+- ½ cup cilantro, chopped
+- 1 tsp each cumin, chili powder and black pepper
+1 Whisk everything except the steak in a bowl or bag.
+1 Add the steak and marinate 2–8 hours in the fridge (no longer, or the citrus makes it mushy).
+1 Grill or sear over very high heat 4–5 minutes per side for medium.
+1 Rest 10 minutes, then slice thin against the grain.
+* Serve in tortillas with pico de gallo, guacamole and salsa verde.
+
+# Pork Carnitas
+@ Meals · Serves 8
+- 4 lb boneless pork shoulder, in 2-inch chunks
+- 2 tsp salt
+- 1 tbsp cumin, 1 tbsp oregano, 1 tsp chili powder, 1 tsp black pepper
+- 1 onion, quartered
+- 6 garlic cloves, smashed
+- Juice of 2 oranges plus the squeezed halves
+- Juice of 2 limes
+- 2 bay leaves
+1 Rub the pork with the salt and spices.
+1 Put everything in a slow cooker. Cook on low 8–10 hours until it falls apart.
+1 Shred the pork and toss with some of the cooking juices.
+1 Spread on a sheet pan and broil 4–5 minutes until the edges are crispy.
+* Crisping under the broiler is what makes it carnitas. Freezes well for 3 months.
+
+# Burrito Bowls
+@ Meals · Serves 4 · Uses other recipes in this book
+- 3 cups cooked Mexican rice or cilantro-lime rice
+- 1 lb carne asada, carnitas or grilled chicken
+- 1 can black or pinto beans, warmed with cumin and salt
+- 1 cup corn, charred in a hot skillet
+- Pico de gallo, guacamole and salsa verde
+- Shredded lettuce, cheese and jalapeño ranch
+1 Cook or warm each component.
+1 Build bowls: rice, beans, protein, corn, then toppings.
+* For meal prep, pack the rice, beans and meat separately from the cold toppings. Keeps 4 days.
+
+# Mexican Rice
+@ Meals · Serves 6
+- 1½ cups long-grain white rice
+- 2 tbsp oil
+- ½ onion, finely diced
+- 2 garlic cloves, minced
+- 1 can (8 oz) tomato sauce
+- 2½ cups chicken broth
+- 1 tsp salt, 1 tsp cumin
+1 Rinse the rice until the water runs mostly clear. Drain well.
+1 Toast the rice in the oil over medium heat, stirring, 5–7 minutes until golden.
+1 Add the onion and garlic for 2 minutes.
+1 Stir in the tomato sauce, broth, salt and cumin. Bring to a boil.
+1 Cover, reduce to low and cook 20 minutes. Don't lift the lid.
+1 Rest 5 minutes off heat, then fluff with a fork.
+* Toasting the rice is the secret to fluffy, separate grains.
+
+# Breakfast Burritos
+@ Meals · Makes 8 · Freezer-friendly
+- 1 lb chorizo or 8 slices bacon
+- 2 cups diced potatoes
+- 10 eggs, beaten with salt and pepper
+- 1½ cups shredded cheddar or Monterey Jack
+- 8 large flour tortillas
+- Salsa and jalapeños for serving
+1 Brown the chorizo or cook the bacon crisp. Remove and cook the potatoes in the fat until crispy, 12–15 minutes.
+1 Scramble the eggs softly over low heat.
+1 Warm the tortillas. Fill each with potatoes, chorizo, eggs and cheese. Roll tightly.
+1 Toast seam-side down in a hot pan 1–2 minutes per side.
+* To freeze, cool completely, wrap each in foil, and freeze up to 3 months. Reheat at 375°F for 25–30 minutes.
+
+# Lentil Soup
+@ Meals · Serves 6 · Healthy
+- 2 tbsp olive oil
+- 1 onion, 2 carrots and 2 celery stalks, diced
+- 3 garlic cloves, minced
+- 1½ cups brown or green lentils, rinsed
+- 1 can (14 oz) diced tomatoes
+- 6 cups vegetable or chicken broth
+- 1 tsp cumin, 1 tsp smoked paprika, ½ tsp thyme
+- 2 cups spinach or kale
+- Juice of ½ lemon, salt and pepper
+1 Cook the onion, carrots and celery in the oil 8 minutes until soft. Add the garlic and spices for 1 minute.
+1 Add the lentils, tomatoes and broth. Bring to a boil, then simmer 25–30 minutes until tender.
+1 Stir in the greens until wilted. Add the lemon juice, then salt to taste.
+* Blend half for a creamier soup. Keeps 5 days or freezes 3 months.
+
+# Stir-Fry with Homemade Sauce
+@ Meals · Serves 4 · Healthy
+- Sauce: ¼ cup soy sauce, 2 tbsp honey, 1 tbsp rice vinegar, 1 tsp sesame oil, 1 tbsp cornstarch, ½ cup water
+- 1 lb chicken, beef or shrimp, sliced thin
+- 4 cups mixed vegetables (broccoli, bell pepper, snap peas, carrots)
+- 3 garlic cloves and 1 tbsp ginger, minced
+- 2 tbsp neutral oil
+- Rice and green onions for serving
+1 Whisk the sauce ingredients together.
+1 Heat 1 tbsp oil in a wok or large skillet over high heat. Cook the protein until done, then remove.
+1 Add the rest of the oil and the vegetables. Stir-fry 3–4 minutes until crisp-tender.
+1 Add the garlic and ginger for 30 seconds. Return the protein, pour in the sauce, and toss until glossy.
+* Have everything chopped before you start. It cooks fast.
+
+# Stuffed Bell Peppers
+@ Meals · Serves 6
+- 6 bell peppers, tops cut off and seeded
+- 1 lb lean ground beef
+- 1 onion, diced, and 2 garlic cloves, minced
+- 1 cup cooked rice
+- 1 can (14 oz) diced tomatoes
+- 1 tsp each cumin, chili powder and oregano, salt and pepper
+- 1 cup shredded cheese
+1 Heat the oven to 375°F.
+1 Brown the meat with the onion and garlic. Drain.
+1 Stir in the rice, tomatoes and spices.
+1 Stuff the peppers and stand them in a baking dish with ¼ inch of water. Cover with foil.
+1 Bake 35 minutes, uncover, top with cheese and bake 10 minutes more.
+* Swap in black beans and corn for a vegetarian version.
+
+# Veggie Frittata
+@ Meals · Serves 6 · Healthy
+- 10 eggs
+- ½ cup milk
+- 2 cups vegetables (spinach, peppers, onion, tomatoes, asparagus)
+- ¾ cup cheese (feta, cheddar or goat cheese)
+- 1 tbsp olive oil, salt and pepper
+1 Heat the oven to 375°F.
+1 Whisk the eggs, milk, ½ tsp salt and pepper.
+1 Cook the vegetables in the oil in an oven-safe skillet until soft.
+1 Pour in the eggs, sprinkle the cheese, and cook on the stove 3 minutes until the edges set.
+1 Bake 15–18 minutes until the center is just set.
+* Great for using up leftovers. Keeps 4 days in the fridge.
+
+# Chicken Fajita Bowls
+@ Meals · Serves 4 · Healthy
+- 1½ lb chicken breast, sliced into strips
+- 3 bell peppers (mixed colors), sliced
+- 1 onion, sliced
+- 2 tbsp olive oil
+- Fajita seasoning: 2 tsp chili powder, 1 tsp cumin, 1 tsp smoked paprika, ½ tsp garlic powder, ½ tsp onion powder, 1 tsp salt
+- Juice of 1 lime
+- 3 cups cooked brown or white rice
+- Black beans, pico de gallo, avocado and Greek yogurt for topping
+1 Toss the chicken, peppers and onion with the oil and seasoning.
+1 Cook in a very hot skillet in batches 6–8 minutes until the chicken is cooked and the vegetables are charred. Or roast on a sheet pan at 425°F for 20 minutes.
+1 Squeeze the lime over everything.
+1 Build bowls: rice, beans, chicken and peppers, then the toppings.
+* Greek yogurt is a high-protein swap for sour cream. Keeps 4 days for meal prep.
+
+# Sheet-Pan Chicken and Vegetables
+@ Meals · Serves 4 · One pan, 30 minutes
+- 1½ lb boneless chicken thighs or breasts, in chunks
+- 1 lb baby potatoes, cut in 1-inch pieces
+- 1 head broccoli, in florets
+- 1 red bell pepper and 1 red onion, chopped
+- 3 tbsp olive oil
+- 1 tsp garlic powder, 1 tsp smoked paprika, 1 tsp oregano, ½ tsp thyme, 1 tsp salt, ½ tsp pepper
+- Juice of ½ lemon
+1 Heat the oven to 425°F.
+1 Toss the potatoes with 1 tbsp oil and some of the seasoning. Roast 10 minutes first, since they take longest.
+1 Toss the chicken and other vegetables with the rest of the oil and seasoning and add to the pan in a single layer.
+1 Roast 20–25 minutes more until the chicken reaches 165°F and the vegetables are browned.
+1 Squeeze the lemon over before serving.
+* Don't crowd the pan. Use two pans if needed so everything browns instead of steaming.
+
+# Baked Salmon with Lemon Herb Sauce
+@ Meals · Serves 4 · Healthy, omega-3s
+- 4 salmon fillets (about 6 oz each)
+- 1 tbsp olive oil, salt and pepper
+- Sauce: ½ cup Greek yogurt, juice and zest of 1 lemon, 1 garlic clove (grated), 2 tbsp fresh dill or parsley, 1 tbsp olive oil, pinch of salt
+1 Heat the oven to 400°F and line a sheet pan.
+1 Rub the salmon with oil, salt and pepper.
+1 Bake 12–15 minutes until it flakes easily (145°F inside).
+1 Stir the sauce ingredients together and spoon over the salmon.
+* Serve with roasted vegetables and quinoa or brown rice. Leftovers are great cold on salads.
+
+# Fish Tacos with Cabbage Slaw
+@ Meals · Makes 8 tacos · Grilled, not fried
+- 1½ lb white fish (cod, mahi-mahi or tilapia)
+- 1 tbsp olive oil, 1 tsp chili powder, ½ tsp cumin, ½ tsp garlic powder, ½ tsp salt
+- Slaw: 3 cups shredded cabbage, ¼ cup cilantro, juice of 1 lime, 1 tbsp olive oil, pinch of salt
+- Sauce: ½ cup Greek yogurt, 1 chipotle in adobo (minced), juice of ½ lime
+- 8 corn tortillas, avocado and lime wedges
+1 Toss the slaw ingredients and set aside.
+1 Stir the sauce together.
+1 Rub the fish with oil and spices. Grill or pan-sear over medium-high 3–4 minutes per side until it flakes.
+1 Warm the tortillas, flake the fish into them, and top with slaw, sauce and avocado.
+* The slaw tastes better after sitting 15 minutes. Also great with the mango habanero salsa.
+
+# Shrimp and Vegetable Skewers
+@ Meals · Serves 4 · Quick on the grill
+- 1½ lb large shrimp, peeled and deveined
+- 1 bunch asparagus, cut in 2-inch pieces (or a second bell pepper)
+- 1 bell pepper and 1 red onion, in chunks
+- 1 cup cherry tomatoes
+- Marinade: 3 tbsp olive oil, juice of 1 lemon, 3 garlic cloves (minced), 1 tsp smoked paprika, ½ tsp chili flakes, 1 tsp salt
+1 If using wooden skewers, soak them in water 30 minutes.
+1 Toss the shrimp and vegetables in the marinade for 15–30 minutes (no longer, or the shrimp gets mushy).
+1 Thread onto skewers, alternating shrimp and vegetables.
+1 Grill over medium-high 2–3 minutes per side until the shrimp are pink and opaque.
+* No grill: broil 3–4 minutes per side. Serve over quinoa or with a big salad.
+
+# Lemon Garlic Chicken with Quinoa
+@ Meals · Serves 4 · Meal-prep friendly
+- 1½ lb chicken breasts, pounded to even thickness
+- 2 tbsp olive oil
+- Juice and zest of 2 lemons
+- 4 garlic cloves, minced
+- 1 tsp oregano, 1 tsp salt, ½ tsp pepper
+- 1 cup quinoa, rinsed, cooked in 2 cups broth
+- 2 cups steamed broccoli or green beans
+- Fresh parsley
+1 Marinate the chicken in the oil, lemon juice and zest, garlic and spices for 30 minutes to 4 hours.
+1 Cook the quinoa: simmer covered in the broth 15 minutes, then rest 5 minutes and fluff.
+1 Cook the chicken in a hot skillet 5–6 minutes per side until 165°F inside. Rest 5 minutes and slice.
+1 Serve over quinoa with the vegetables and parsley. Spoon the pan juices over the top.
+* Pounding the chicken even keeps it from drying out. Keeps 4 days for meal prep.
+
+# Grain Bowls
+@ Meals · Serves 4 · Mix and match
+- Grain: 3 cups cooked quinoa, brown rice or couscous
+- Roasted vegetables: 4 cups (baby potatoes, broccoli, chickpeas, red onion) tossed with oil and salt, roasted at 425°F for 25 minutes
+- Protein: chicken, salmon, shrimp, steak, eggs or beans
+- Fresh: spinach, tomatoes, corn, avocado
+- Crunch: toasted seeds or nuts
+- Dressing: 3 tbsp olive oil, 1 tbsp lemon juice, 1 tsp honey, 1 garlic clove (grated), salt and pepper
+1 Cook the grain and roast the vegetables.
+1 Shake the dressing in a jar.
+1 Build bowls: greens, grain, roasted vegetables, protein, fresh toppings and crunch.
+1 Drizzle with dressing right before eating.
+* Ideas: Mexican (rice, black beans, corn, salsa, avocado), Greek (quinoa, chicken, tomato, feta, lemon herb sauce).
+* Keep the dressing separate for meal prep. Keeps 4 days.
+
+# Whole Wheat Pasta Primavera
+@ Meals · Serves 4 · Vegetable-packed
+- 12 oz whole wheat penne or spaghetti
+- 2 tbsp olive oil
+- 4 garlic cloves, sliced
+- 4 cups vegetables (bell pepper, broccoli, cherry tomatoes, peas, asparagus, green beans, a handful of spinach)
+- Juice and zest of 1 lemon
+- ½ cup grated parmesan
+- Fresh basil, salt, pepper and chili flakes
+1 Cook the pasta in salted water. Save 1 cup of the pasta water before draining.
+1 Meanwhile, sauté the harder vegetables in the oil 4–5 minutes, then add the tomatoes and garlic for 2 minutes.
+1 Add the pasta, lemon, parmesan and a splash of pasta water. Toss until glossy.
+1 Season and top with basil.
+* The starchy pasta water makes a light, creamy sauce without cream. Add grilled chicken or shrimp for more protein.
+
+# Sourdough Bread
+@ Breads & Baking · Makes 1 loaf · About 24 hours, mostly waiting
+- Starter: equal weights of flour and water, fed daily for 7–10 days until it doubles within 6 hours
+- 100 g active starter
+- 375 g water
+- 500 g bread flour
+- 10 g salt
+1 Starter: mix 50 g flour and 50 g water in a jar. Every day, discard half and add 50 g flour and 50 g water. It's ready when it bubbles and doubles within 4–6 hours of feeding.
+1 Mix the starter, water and flour until no dry flour remains. Rest 1 hour.
+1 Add the salt and squeeze it in with wet hands.
+1 Over the next 2 hours, do 4 sets of stretch and folds 30 minutes apart.
+1 Let it rise at room temperature until puffy and about 50% bigger, 4–8 hours.
+1 Shape into a tight ball, put in a floured bowl, cover and refrigerate overnight (8–16 hours).
+1 Heat the oven to 475°F with a Dutch oven inside for 45 minutes.
+1 Score the top, drop it in, and bake covered 20 minutes, then uncovered 20–25 minutes until deep brown.
+1 Cool at least 1 hour before slicing.
+* Use a kitchen scale. Weights are much more accurate than cups for bread.
+
+# Cornbread
+@ Breads & Baking · Serves 9
+- 1 cup cornmeal
+- 1 cup all-purpose flour
+- ¼ cup sugar (or less)
+- 1 tbsp baking powder and ½ tsp salt
+- 1 cup buttermilk (or milk with 1 tbsp lemon juice)
+- 2 eggs
+- 6 tbsp melted butter
+1 Heat the oven to 400°F. Put a greased 8-inch cast iron skillet or pan in the oven to heat.
+1 Whisk the dry ingredients in one bowl and the wet in another.
+1 Stir them together until just combined.
+1 Pour into the hot pan and bake 20–25 minutes until golden and a toothpick comes out clean.
+* The hot pan gives it crispy edges.
+
+# Jalapeño Cheddar Cornbread
+@ Breads & Baking · Serves 9
+- 1 batch Cornbread batter (previous page)
+- 1 cup sharp cheddar, shredded
+- 2 jalapeños, minced, plus 1 sliced for the top
+- ½ cup corn kernels (optional)
+1 Make the cornbread batter.
+1 Fold in ¾ cup cheddar, the minced jalapeños and corn.
+1 Pour into the hot pan. Top with the rest of the cheese and the jalapeño slices.
+1 Bake at 400°F for 22–28 minutes.
+* Great with chili and soup.
+
+# Banana Bread
+@ Breads & Baking · Makes 1 loaf
+- 3 very ripe bananas, mashed
+- ⅓ cup melted butter
+- ½ cup brown sugar
+- 1 egg
+- 1 tsp vanilla
+- 1 tsp baking soda and ¼ tsp salt
+- 1 tsp cinnamon
+- 1½ cups all-purpose flour
+- ½ cup walnuts or chocolate chips (optional)
+1 Heat the oven to 350°F and grease a 9x5 loaf pan.
+1 Mix the bananas and butter, then the sugar, egg and vanilla.
+1 Stir in the baking soda, salt and cinnamon, then the flour until just combined. Fold in the nuts or chips.
+1 Bake 55–65 minutes until a toothpick comes out clean.
+* The browner the bananas, the sweeter and better the bread.
+
+# Homemade Granola
+@ Snacks & Drinks · Makes about 6 cups · Healthy
+- 3 cups old-fashioned oats
+- 1 cup nuts, chopped (almonds, pecans or walnuts)
+- ½ cup seeds (pumpkin or sunflower)
+- ⅓ cup honey or maple syrup
+- ⅓ cup olive or coconut oil
+- 1 tsp cinnamon, ½ tsp salt, 1 tsp vanilla
+- ½ cup dried fruit (add after baking)
+1 Heat the oven to 325°F and line a sheet pan.
+1 Stir the oats, nuts, seeds, cinnamon and salt together.
+1 Warm the honey, oil and vanilla, pour over and mix well.
+1 Spread flat and bake 20–25 minutes, stirring once halfway, until golden.
+1 Let it cool completely without stirring so it forms clusters. Add the dried fruit.
+* Keeps 3 weeks in an airtight jar.
+
+# Energy Bites
+@ Snacks & Drinks · Makes about 20 · No bake
+- 1 cup old-fashioned oats
+- ½ cup peanut or almond butter
+- ⅓ cup honey
+- ½ cup mini chocolate chips
+- ½ cup ground flaxseed or chia seeds
+- 1 tsp vanilla and a pinch of salt
+1 Stir everything together in a bowl.
+1 Chill 30 minutes so it's easier to roll.
+1 Roll into 1-inch balls.
+* Keeps 1 week in the fridge or 3 months frozen.
+
+# Spiced Nuts
+@ Snacks & Drinks · Makes 3 cups
+- 3 cups mixed nuts (pecans, almonds, cashews)
+- 1 egg white, whisked with 1 tbsp water until frothy
+- ⅓ cup brown sugar
+- 1 tsp cinnamon, 1 tsp chili powder, ½ tsp cayenne, 1 tsp salt
+1 Heat the oven to 300°F and line a sheet pan.
+1 Toss the nuts in the egg white, then in the sugar and spices.
+1 Spread out and bake 30–40 minutes, stirring every 10 minutes.
+1 Cool completely. They crisp as they cool.
+* Keeps 2 weeks in a jar. Makes a great gift.
+
+# Roasted Chickpeas
+@ Snacks & Drinks · Makes about 1½ cups · Healthy
+- 2 cans (15 oz) chickpeas, drained and rinsed
+- 1 tbsp olive oil
+- ½ tsp salt
+- Seasoning: 1 tsp chili powder and ½ tsp cumin, or smoked paprika and garlic, or cinnamon and sugar
+1 Heat the oven to 400°F.
+1 Dry the chickpeas very well with a towel and remove any loose skins.
+1 Toss with the oil and salt and spread on a sheet pan.
+1 Roast 30–40 minutes, shaking the pan every 10 minutes, until crunchy.
+1 Toss with the seasoning while hot.
+* Drying them well is what makes them crunchy. Best within 2 days.
+
+# Hummus with Veggie Sticks
+@ Snacks & Drinks · Makes about 2 cups
+- 1 can (15 oz) chickpeas, drained (save the liquid)
+- ⅓ cup tahini
+- Juice of 1 lemon
+- 1 garlic clove
+- 2 tbsp olive oil, plus more for drizzling
+- ½ tsp cumin and ½ tsp salt
+- 3–4 tbsp ice water or chickpea liquid
+- Veggie sticks: carrots, bell peppers, snap peas, celery, cherry tomatoes
+1 Blend the tahini and lemon juice 1 minute until whipped and pale.
+1 Add the garlic, oil, cumin and salt and blend again.
+1 Add the chickpeas and blend 2–3 minutes, adding ice water a spoonful at a time, until very smooth.
+1 Drizzle with olive oil and a pinch of paprika. Serve with the veggie sticks.
+* Blending a long time is the secret to smooth hummus. Keeps 1 week in the fridge.
+
+# Apple Slices with Nut Butter
+@ Snacks & Drinks · Serves 1 · 5 minutes
+- 1 crisp apple (Honeycrisp, Fuji or Granny Smith)
+- 2 tbsp peanut or almond butter
+- Toppings: a sprinkle of cinnamon, granola, chia seeds or a few chocolate chips
+- Homemade peanut butter: 2 cups roasted unsalted peanuts and ½ tsp salt, blended 5–10 minutes until creamy
+1 Core and slice the apple.
+1 Dip or spread with nut butter and add toppings.
+* Toss slices in a little lemon juice to keep them from browning in a lunchbox.
+
+# Trail Mix
+@ Snacks & Drinks · Makes about 4 cups
+- 1 cup almonds
+- 1 cup cashews or walnuts
+- ½ cup pumpkin seeds
+- ½ cup sunflower seeds
+- ½ cup unsweetened dried fruit (raisins, cranberries, cherries or mango)
+- ¼ cup dark chocolate chips
+- Pinch of salt and cinnamon (optional)
+1 Toast the nuts and seeds at 350°F for 8–10 minutes for extra flavor (optional). Cool completely.
+1 Mix everything together.
+1 Portion into ¼-cup servings.
+* Nuts are healthy but calorie-dense, so pre-portioning helps. Keeps 1 month in an airtight jar.
+
+# Hard-Boiled Eggs
+@ Snacks & Drinks · Perfect every time
+- Eggs (as many as you like)
+- Ice water
+- Salt, pepper or everything bagel seasoning for serving
+1 Bring a pot of water to a full boil.
+1 Lower the eggs in gently with a spoon.
+1 Boil 10–11 minutes for firm yolks, or 7 minutes for jammy yolks.
+1 Move them straight into ice water for 10 minutes.
+1 Tap all over and peel under running water.
+* Starting in boiling water makes them much easier to peel. About 70 calories and 6g protein each. Keeps 1 week in the fridge.
+
+# Protein Muffins
+@ Snacks & Drinks · Makes 12
+- 2 ripe bananas, mashed
+- 2 eggs
+- 1 cup Greek yogurt
+- ¼ cup honey or maple syrup
+- 1 tsp vanilla
+- 2 cups old-fashioned oats, blended into flour
+- 1 tsp baking powder, ½ tsp baking soda, ½ tsp salt, 1 tsp cinnamon
+- ½ cup blueberries or dark chocolate chips
+1 Heat the oven to 350°F and line a muffin pan.
+1 Whisk the bananas, eggs, yogurt, honey and vanilla.
+1 Stir in the oat flour, baking powder, baking soda, salt and cinnamon until just combined. Fold in the berries or chips.
+1 Fill the cups and bake 20–22 minutes until a toothpick comes out clean.
+* About 150 calories and 6g protein each. Freezes well for 3 months.
+
+# Mango with Chili and Lime
+@ Snacks & Drinks · Serves 2 · Mexican-style fruit cup
+- 2 ripe mangoes, cut into spears or chunks
+- Juice of 1 lime
+- ½ tsp chili powder and a pinch of salt
+- Optional: jicama sticks and watermelon
+1 Cut the mango (and other fruit or vegetables) into spears.
+1 Squeeze the lime juice over the top.
+1 Sprinkle with the chili powder and salt.
+* Ripe mangoes smell sweet at the stem and give slightly when pressed. Best fresh.
+
+# Agua Fresca
+@ Snacks & Drinks · Makes about 2 quarts
+- 4 cups fruit (watermelon, pineapple, strawberries or cantaloupe), chopped
+- 4 cups cold water
+- 2–4 tbsp sugar or honey, to taste
+- Juice of 1–2 limes
+- Ice and mint for serving
+1 Blend the fruit with 2 cups of the water until smooth.
+1 Strain through a fine strainer into a pitcher.
+1 Stir in the rest of the water, the sweetener and the lime juice.
+1 Chill and serve over ice.
+* Ripe fruit needs very little sugar. Keeps 3 days in the fridge.
+
+# Blueberry Baked Oatmeal
+@ Breakfast · Serves 6 · Make once, eat all week
+- 2 cups old-fashioned oats
+- 1 tsp baking powder, 1 tsp cinnamon, ¼ tsp salt
+- 1¾ cups milk
+- 1 egg
+- ¼ cup maple syrup or honey
+- 2 tbsp melted butter
+- 1 tsp vanilla
+- 1½ cups blueberries (fresh or frozen)
+1 Heat the oven to 375°F and grease an 8x8 baking dish.
+1 Mix the oats, baking powder, cinnamon and salt in the dish.
+1 Whisk the milk, egg, syrup, butter and vanilla, and pour over the oats. Stir in most of the blueberries and scatter the rest on top.
+1 Bake 35–40 minutes until set and golden.
+* Reheat a square in the microwave with a splash of milk. Keeps 5 days in the fridge.
+
+# Peanut Butter Banana Overnight Oats
+@ Breakfast · Serves 1 · No cooking
+- ½ cup old-fashioned oats
+- ½ cup milk
+- ¼ cup Greek yogurt
+- 1 tbsp peanut butter
+- 1 tsp chia seeds
+- 1 tsp honey
+- ½ banana, sliced
+1 Stir everything except the banana together in a jar.
+1 Refrigerate overnight.
+1 Top with banana and a drizzle of peanut butter in the morning.
+* Make 4–5 jars at once. Keeps 4 days in the fridge.
+
+# Spinach Feta Omelet
+@ Breakfast · Serves 1 · High protein
+- 3 eggs, beaten with a pinch of salt and pepper
+- 1 tsp butter or olive oil
+- 1 cup baby spinach
+- ¼ cup feta, crumbled
+- 4 cherry tomatoes, halved
+1 Wilt the spinach and tomatoes in the butter over medium heat, 1 minute. Remove.
+1 Pour the eggs into the pan and tilt so they cover the bottom. Cook until almost set, pulling the edges in.
+1 Add the spinach, tomatoes and feta to one half, fold over, and cook 30 seconds more.
+* About 25g protein. Use a nonstick pan and medium-low heat.
+
+# Bacon, Egg and Cheese on Sourdough
+@ Breakfast · Makes 2 sandwiches
+- 4 slices sourdough
+- 4 slices bacon
+- 2–4 eggs
+- 2 slices cheddar
+- 1 tbsp butter
+- Optional: avocado, tomato, hot honey or ketchup
+1 Cook the bacon until crisp. Remove and wipe out most of the fat.
+1 Butter the bread and toast it in the pan until golden.
+1 Fry the eggs, top with the cheese, and cover 1 minute to melt.
+1 Stack the bacon, eggs and extras between the toast.
+* A drizzle of hot honey on the bacon is amazing.
+
+# Steak and Eggs
+@ Breakfast · Serves 2 · High protein
+- 1 sirloin or ribeye steak (about 12 oz)
+- Salt, pepper and ½ tsp garlic powder
+- 1 tbsp butter
+- 4 eggs
+- Chimichurri (see Steak with Chimichurri) or salsa verde
+1 Pat the steak dry and season well. Rest at room temperature 20 minutes.
+1 Sear in a very hot skillet 3–4 minutes per side for medium-rare. Rest 5 minutes and slice.
+1 Lower the heat, add the butter and fry the eggs.
+1 Serve with chimichurri spooned over the steak.
+
+# Mango Coconut Smoothie Bowl
+@ Breakfast · Serves 1 · Tropical
+- 1½ cups frozen mango
+- ½ frozen banana
+- ½ cup coconut milk (carton) or milk
+- ¼ cup Greek yogurt
+- Toppings: granola, kiwi, berries, shredded coconut, chia seeds
+1 Blend the mango, banana, milk and yogurt until thick and smooth. Use less liquid than a smoothie so it's spoonable.
+1 Pour into a bowl and add the toppings.
+* Use your homemade granola from this book.
+
+# Peach Cobbler Oatmeal
+@ Breakfast · Serves 2 · Warm and cozy
+- 1 cup old-fashioned oats
+- 2 cups milk
+- 2 peaches, diced (or 1½ cups frozen)
+- 1 tbsp maple syrup or brown sugar
+- ½ tsp cinnamon, pinch of nutmeg, pinch of salt
+- ½ tsp vanilla
+- Topping: 2 tbsp chopped pecans and a spoon of Greek yogurt
+1 Cook half the peaches with the syrup and cinnamon 3–4 minutes until soft and syrupy.
+1 Add the oats, milk, nutmeg and salt. Simmer 5 minutes, stirring, until creamy. Stir in the vanilla.
+1 Top with the rest of the peaches, pecans and yogurt.
+
+# Apple Cinnamon Pancakes
+@ Breakfast · Makes about 10
+- 1 cup whole wheat flour
+- ½ cup all-purpose flour
+- 2 tsp baking powder, 1 tsp cinnamon, ¼ tsp salt
+- 1¼ cups milk
+- 1 egg
+- 2 tbsp melted butter
+- 1 tbsp maple syrup
+- 1 apple, grated or finely diced
+1 Whisk the dry ingredients in one bowl and the wet in another, then stir together until just combined. Fold in the apple.
+1 Heat a greased skillet over medium. Pour ¼ cup batter per pancake.
+1 Flip when bubbles form on top, about 2 minutes, and cook 1 minute more.
+* A few lumps are fine. Overmixing makes pancakes tough. Freeze extras and reheat in the toaster.
+
+# Chilaquiles Verdes
+@ Breakfast · Serves 4
+- 12 corn tortillas, cut in 6 wedges each
+- 1 tbsp oil, salt
+- 2 cups Roasted Salsa Verde (in this book)
+- ½ cup chicken broth
+- 4 eggs, fried
+- Toppings: queso fresco, avocado, red onion, cilantro
+1 Heat the oven to 400°F. Toss the tortilla wedges with oil and salt and bake 12–15 minutes until crisp.
+1 Simmer the salsa verde and broth in a large skillet.
+1 Add the chips and toss just until coated. Serve right away so they stay a bit crunchy.
+1 Top with fried eggs, queso fresco, avocado, onion and cilantro.
+
+# Hot Honey Chicken
+@ Meals · Serves 4 · Sweet and spicy
+- 1½ lb chicken thighs or breasts
+- 1 tsp each smoked paprika, garlic powder and salt, ½ tsp pepper
+- 1 tbsp olive oil
+- Hot honey: ⅓ cup honey, 1–2 tsp red pepper flakes, 1 tsp apple cider vinegar
+1 Warm the honey, pepper flakes and vinegar 2 minutes. Set aside.
+1 Season the chicken and sear in the oil over medium-high 5–7 minutes per side until 165°F inside.
+1 Brush generously with hot honey in the last minute and serve with extra drizzled on top.
+* Great with rice and roasted broccoli. Strain the honey if you want it smooth.
+
+# Healthier Orange Chicken
+@ Meals · Serves 4 · Better than takeout
+- 1½ lb chicken breast or thighs, cubed
+- 3 tbsp cornstarch, ½ tsp salt
+- 2 tbsp oil
+- Sauce: 1 cup orange juice, zest of 1 orange, 3 tbsp soy sauce, 2 tbsp honey, 1 tbsp rice vinegar, 2 garlic cloves, 1 tsp grated ginger, ½ tsp red pepper flakes, 1 tbsp cornstarch
+- Rice, green onion and sesame seeds for serving
+1 Toss the chicken with the cornstarch and salt.
+1 Cook in the oil in a large skillet over medium-high in a single layer, 6–8 minutes until golden and cooked through.
+1 Whisk the sauce, pour it in, and simmer 2–3 minutes until thick and glossy.
+1 Serve over rice with green onion and sesame seeds.
+* Pan-searing instead of deep-frying cuts most of the fat.
+
+# Teriyaki Chicken Bowls
+@ Meals · Serves 4
+- 1½ lb chicken thighs
+- 1 batch Homemade Teriyaki Sauce (Sauces section)
+- 3 cups cooked brown or white rice
+- 2 cups broccoli, steamed
+- 1 cup shredded carrots
+- 1 avocado, sesame seeds, green onion
+1 Sear the chicken in a hot oiled skillet 5–6 minutes per side. Rest and slice.
+1 Pour half the teriyaki sauce into the pan and simmer 1 minute. Toss the chicken in it.
+1 Build bowls with rice, broccoli, carrots, chicken and avocado. Drizzle with the remaining sauce.
+
+# Lemon Pepper Chicken Thighs
+@ Meals · Serves 4 · Crispy skin
+- 2 lb bone-in, skin-on chicken thighs
+- 2 tsp lemon pepper
+- ½ tsp each salt, garlic powder and smoked paprika
+- 1 tbsp olive oil
+- 1 tbsp butter, zest and juice of 1 lemon, fresh thyme
+1 Heat the oven to 425°F. Pat the chicken very dry and rub with oil and spices.
+1 Roast skin-side up on a rack or sheet pan 35–40 minutes until crispy and 175°F inside.
+1 Melt the butter with the lemon juice and zest and spoon over the hot chicken.
+* Drying the skin well is the key to crispiness.
+
+# Chicken Pesto Pasta
+@ Meals · Serves 4
+- 12 oz pasta
+- 1 lb chicken breast, seasoned and grilled or seared, sliced
+- Pesto: 2 cups basil, ½ cup parmesan, ⅓ cup walnuts or pine nuts, 2 garlic cloves, juice of ½ lemon, ½ cup olive oil, salt
+- 1 cup cherry tomatoes, halved
+- 2 cups spinach
+- Mozzarella pearls (optional)
+1 Blend the pesto ingredients until mostly smooth.
+1 Cook the pasta. Save ½ cup pasta water.
+1 Toss the hot pasta with the spinach (it wilts), pesto and a splash of pasta water.
+1 Add the chicken, tomatoes and mozzarella.
+* Extra pesto freezes well in an ice cube tray.
+
+# Mango Chicken Tacos
+@ Meals · Makes 8 tacos
+- 1½ lb chicken thighs
+- 1 tsp chili powder, 1 tsp smoked paprika, ½ tsp cumin, ½ tsp salt, juice of 1 lime
+- Mango salsa: 1 mango, ¼ red onion, 1 jalapeño, cilantro, lime, salt (all diced)
+- 8 corn or flour tortillas
+- Avocado and queso fresco
+1 Toss the chicken with the spices and lime. Grill or sear 5–6 minutes per side. Rest and chop.
+1 Mix the mango salsa.
+1 Fill warm tortillas with chicken, salsa, avocado and queso fresco.
+
+# Garlic Parmesan Chicken
+@ Meals · Serves 4 · Oven-baked
+- 4 chicken breasts, pounded even
+- ½ cup grated parmesan
+- ½ cup panko breadcrumbs
+- 1 tsp garlic powder, ½ tsp oregano, ½ tsp salt, ¼ tsp pepper
+- 2 tbsp melted butter mixed with 2 minced garlic cloves
+- Parsley and lemon wedges
+1 Heat the oven to 425°F and line a sheet pan.
+1 Mix the parmesan, panko and seasonings.
+1 Brush the chicken with garlic butter and press into the crumb mix.
+1 Bake 20–25 minutes until golden and 165°F inside.
+
+# Cajun Chicken Alfredo
+@ Meals · Serves 4 · Lightened up
+- 12 oz fettuccine or penne (whole wheat works)
+- 1 lb chicken breast, sliced
+- 2 tsp Cajun seasoning
+- 1 tbsp butter, 3 garlic cloves
+- 1 tbsp flour
+- 1½ cups milk
+- ½ cup parmesan
+- 1 red bell pepper, sliced
+- Parsley
+1 Cook the pasta. Save 1 cup pasta water.
+1 Toss the chicken with the Cajun seasoning and sear until cooked. Remove. Cook the pepper 3 minutes.
+1 Melt the butter with the garlic, whisk in the flour, then the milk. Simmer until thick. Stir in the parmesan.
+1 Toss in the pasta, chicken and peppers, thinning with pasta water.
+* Milk and a little flour make it creamy without heavy cream.
+
+# BBQ Chicken Pizza
+@ Meals · Makes 1 large pizza
+- Dough: 2 cups flour, 1 tsp instant yeast, 1 tsp salt, 1 tsp sugar, ¾ cup warm water, 1 tbsp olive oil
+- ½ cup BBQ sauce
+- 1½ cups cooked chicken, shredded and tossed with 2 tbsp BBQ sauce
+- 1½ cups mozzarella
+- ½ red onion, thinly sliced
+- Cilantro
+1 Mix the dough, knead 5 minutes, and let rise 1 hour.
+1 Heat the oven to 475°F with a pan or pizza stone inside.
+1 Stretch the dough, spread with BBQ sauce, then cheese, chicken and onion.
+1 Bake 12–15 minutes until bubbly and browned. Top with cilantro.
+
+# Honey Garlic Chicken Thighs
+@ Meals · Serves 4 · One pan
+- 2 lb boneless chicken thighs
+- Salt and pepper
+- 1 tbsp olive oil
+- Sauce: ⅓ cup honey, ¼ cup soy sauce, 6 garlic cloves (minced), 1 tbsp apple cider vinegar, ½ tsp red pepper flakes
+1 Heat the oven to 400°F. Season the chicken and sear in an oven-safe skillet 3 minutes per side.
+1 Whisk the sauce and pour over the chicken.
+1 Bake 20 minutes, spooning the sauce over halfway, until sticky and cooked through.
+
+# Chimichurri Chicken
+@ Meals · Serves 4 · Herby and garlicky
+- 1½ lb chicken breasts or thighs
+- Chimichurri: 1 cup parsley, ¼ cup cilantro, 4 garlic cloves, ½ cup olive oil, 3 tbsp red wine vinegar, 1 tsp oregano, ½ tsp red pepper flakes, ½ tsp salt
+1 Finely chop or pulse the chimichurri ingredients.
+1 Marinate the chicken in ⅓ of it for 30 minutes to 4 hours.
+1 Grill or sear 5–7 minutes per side until 165°F inside.
+1 Spoon the fresh chimichurri over the top.
+
+# Sweet Chili Chicken Stir-Fry
+@ Meals · Serves 4 · 20 minutes
+- 1½ lb chicken breast, sliced thin
+- 1 tbsp cornstarch
+- 2 tbsp oil
+- 4 cups vegetables (broccoli, bell peppers, snap peas, carrots)
+- Sauce: ⅓ cup Sweet Chili Sauce (Sauces section), 2 tbsp soy sauce, juice of 1 lime, 1 tsp grated ginger
+- Rice
+1 Toss the chicken with the cornstarch. Stir-fry in hot oil until cooked. Remove.
+1 Stir-fry the vegetables 3–4 minutes until crisp-tender.
+1 Return the chicken, add the sauce, and toss until glossy. Serve over rice.
+
+# Chicken Pot Pie
+@ Meals · Serves 6 · Comfort food
+- 3 tbsp butter
+- 1 onion, 2 carrots and 2 celery stalks, diced
+- ⅓ cup flour
+- 2 cups chicken broth and 1 cup milk
+- 3 cups cooked chicken, shredded
+- 1 cup peas
+- 1 tsp thyme, salt and pepper
+- 1 sheet pie crust or puff pastry, 1 egg for brushing
+1 Heat the oven to 400°F.
+1 Cook the vegetables in the butter 6 minutes. Stir in the flour 1 minute.
+1 Whisk in the broth and milk and simmer until thick. Add the chicken, peas and thyme. Season.
+1 Pour into a baking dish, top with the crust, cut slits, and brush with egg.
+1 Bake 25–30 minutes until golden.
+* Use leftover or rotisserie chicken.
+
+# Crispy Oven Chicken Tenders
+@ Meals · Serves 4 · No fryer
+- 1½ lb chicken tenders
+- ½ cup flour seasoned with ½ tsp salt
+- 2 eggs, beaten
+- 1½ cups panko, toasted in a dry pan until golden
+- 1 tsp smoked paprika, 1 tsp garlic powder, ½ tsp salt
+- Oil spray
+1 Heat the oven to 425°F and set a rack on a sheet pan.
+1 Mix the toasted panko with the spices.
+1 Dip each tender in flour, then egg, then panko. Place on the rack and spray with oil.
+1 Bake 15–18 minutes until golden and cooked through.
+* Toasting the panko first makes them golden like fried. Dip in ranch, BBQ or sweet chili sauce.
+
+# Baked Chicken Parmesan
+@ Meals · Serves 4
+- 2 large chicken breasts, sliced in half to make 4 thin cutlets
+- Breading: flour, 1 egg, ¾ cup panko mixed with ¼ cup parmesan and ½ tsp oregano
+- 1½ cups marinara (quick homemade: 1 can crushed tomatoes, 2 garlic cloves, 1 tbsp olive oil, basil and salt, simmered 20 minutes)
+- 1 cup mozzarella
+- Basil, pasta for serving
+1 Heat the oven to 425°F.
+1 Bread the chicken (flour, egg, panko mix) and bake on an oiled rack 15 minutes.
+1 Top each with marinara and mozzarella. Bake 8–10 minutes more until bubbly.
+1 Serve with pasta and more sauce.
+
+# Steak with Chimichurri
+@ Meals · Serves 4 · Restaurant-style
+- 1½–2 lb steak (flank, sirloin, skirt or ribeye)
+- Salt, pepper and 1 tsp garlic powder
+- 1 tbsp oil
+- Chimichurri: 1 cup parsley, ¼ cup cilantro, 4 garlic cloves, ½ cup olive oil, 3 tbsp red wine vinegar, 1 tsp oregano, ½ tsp red pepper flakes, ½ tsp salt
+1 Chop the chimichurri ingredients finely and let sit 20 minutes.
+1 Pat the steak dry, season well, and rest at room temperature 20–30 minutes.
+1 Sear in a very hot skillet or grill 4–5 minutes per side for medium-rare (130°F).
+1 Rest 10 minutes, slice against the grain, and spoon chimichurri over.
+* Chimichurri keeps 1 week in the fridge. Great on chicken, eggs and potatoes too.
+
+# Honey Garlic Pork Chops
+@ Meals · Serves 4 · Sweet and savory
+- 4 boneless pork chops, about 1 inch thick
+- Salt, pepper and ½ tsp smoked paprika
+- 1 tbsp oil and 1 tbsp butter
+- Sauce: ¼ cup honey, 3 tbsp soy sauce, 5 garlic cloves (minced), 1 tbsp apple cider vinegar, pinch of red pepper flakes
+- Green onion
+1 Season the chops and sear in the oil over medium-high 4–5 minutes per side until 145°F inside. Remove.
+1 Lower the heat, add the butter and garlic for 30 seconds, then the honey, soy and vinegar.
+1 Simmer 2 minutes until sticky, return the chops and spoon the sauce over.
+* Pork is perfectly safe and juicy at 145°F with a little pink.
+
+# Smoky BBQ Pulled Pork Bowls
+@ Meals · Serves 8 · Slow cooker
+- 3–4 lb pork shoulder
+- Rub: 1 tbsp brown sugar, 2 tsp smoked paprika, 1 tsp chili powder, 1 tsp garlic powder, 1 tsp onion powder, 2 tsp salt
+- 1 onion, sliced
+- ½ cup apple cider vinegar
+- 1 cup BBQ sauce, plus more for serving
+- For bowls: rice, black beans, corn, quick-pickled red onions, cheddar
+1 Rub the pork all over. Put the onion and vinegar in the slow cooker and the pork on top.
+1 Cook on low 8–10 hours until it shreds easily.
+1 Shred, discard the fat, and toss with BBQ sauce and some of the cooking juices.
+1 Build bowls with rice, beans, corn, pork, pickled onions and cheese.
+* Freezes well for 3 months. Also great on sandwiches and in tacos.
+
+# Beef and Broccoli
+@ Meals · Serves 4 · Takeout swap
+- 1 lb flank steak, sliced very thin against the grain
+- 1 tbsp cornstarch and 1 tbsp soy sauce (for the beef)
+- 4 cups broccoli florets
+- 2 tbsp oil
+- Sauce: ⅓ cup soy sauce, 2 tbsp honey or brown sugar, 3 garlic cloves, 1 tsp grated ginger, 1 tsp sesame oil, 1 tbsp cornstarch, ½ cup water
+- Rice and sesame seeds
+1 Toss the beef with the cornstarch and soy sauce.
+1 Steam the broccoli 2–3 minutes in a covered pan with a splash of water. Remove.
+1 Sear the beef in the hot oil in batches, 1–2 minutes per side.
+1 Add the whisked sauce and broccoli and toss until thick and glossy. Serve over rice.
+* Freeze the steak 20 minutes first to make thin slicing easy.
+
+# Steak Fajitas
+@ Meals · Serves 4 · Sizzling skillet
+- 1½ lb flank or skirt steak
+- Marinade: juice of 2 limes, 2 tbsp oil, 3 garlic cloves, 1 tsp chili powder, 1 tsp cumin, 1 tsp smoked paprika, 1 tsp salt
+- 3 bell peppers and 1 onion, sliced
+- Flour or corn tortillas
+- Pico de gallo, guacamole, cheese
+1 Marinate the steak 1–8 hours.
+1 Sear in a very hot skillet 4–5 minutes per side. Rest 10 minutes and slice thin.
+1 Cook the peppers and onion in the same pan 6–8 minutes until charred.
+1 Serve with warm tortillas and toppings.
+
+# Homemade Smash Burgers
+@ Meals · Makes 4 burgers
+- 1 lb ground beef (80/20)
+- Salt and pepper
+- 4 slices cheddar
+- 4 buns, toasted with butter
+- Burger Sauce (Sauces section)
+- Lettuce, tomato, pickles, onion
+1 Divide the beef into 8 loose balls. Heat a cast iron skillet until very hot.
+1 Put a ball in the pan and smash it flat with a spatula. Season with salt and pepper.
+1 Cook 2 minutes until deeply browned, flip, add cheese, and cook 1 minute.
+1 Stack two patties per bun with sauce and toppings.
+* Don't press the patties after the first smash, or you lose the juices.
+
+# Shepherd's Pie
+@ Meals · Serves 6 · Mashed potato top
+- 2 lb potatoes, peeled and cubed
+- ½ cup milk, 2 tbsp butter, salt
+- 1½ lb ground beef
+- 1 onion and 2 carrots, diced
+- 2 garlic cloves
+- 2 tbsp tomato paste and 2 tbsp flour
+- 1 cup beef broth and 1 tbsp Worcestershire sauce
+- 1 cup peas and corn, 1 tsp thyme
+- ½ cup cheddar
+1 Boil the potatoes until tender, then mash with the milk, butter and salt.
+1 Heat the oven to 400°F. Brown the beef with the onion and carrots. Drain.
+1 Stir in the garlic, tomato paste and flour, then the broth, Worcestershire, thyme, peas and corn. Simmer 5 minutes.
+1 Spread in a baking dish, top with potatoes and cheese, and bake 20–25 minutes until golden.
+
+# BBQ-Glazed Meatloaf
+@ Meals · Serves 6 · Sweet and smoky
+- 2 lb lean ground beef
+- 1 onion, finely grated
+- 2 eggs
+- ¾ cup panko or oats
+- ½ cup milk
+- 2 garlic cloves, 1 tsp smoked paprika, 1 tsp salt, ½ tsp pepper
+- Glaze: ½ cup BBQ sauce and 2 tbsp ketchup
+1 Heat the oven to 375°F.
+1 Mix everything except the glaze gently with your hands.
+1 Shape into a loaf on a lined sheet pan and brush with half the glaze.
+1 Bake 50 minutes, brush with the rest, and bake 10 minutes more until 160°F inside.
+1 Rest 10 minutes before slicing.
+
+# Ground Beef Tacos
+@ Meals · Makes 10 tacos · Homemade seasoning
+- 1 lb ground beef
+- Seasoning: 1 tbsp chili powder, 1 tsp cumin, 1 tsp smoked paprika, ½ tsp garlic powder, ½ tsp onion powder, ½ tsp oregano, 1 tsp salt
+- ½ cup water or tomato sauce
+- 10 corn tortillas or taco shells
+- Toppings: lettuce, cheddar, pico de gallo, avocado, queso
+1 Brown the beef and drain the fat.
+1 Stir in the seasoning and water. Simmer 5 minutes until saucy.
+1 Fill warm tortillas and top.
+* Make a big jar of the seasoning. It has no fillers or added sugar like packets do.
+
+# Sweet Soy Beef Bowls
+@ Meals · Serves 4 · Korean-inspired
+- 1 lb ground beef
+- 3 garlic cloves and 1 tsp grated ginger
+- Sauce: ¼ cup soy sauce, 3 tbsp brown sugar or honey, 1 tsp sesame oil, ½ tsp red pepper flakes
+- Rice, shredded carrots, steamed broccoli, green onion, sesame seeds, fried egg
+1 Brown the beef and drain most of the fat. Add the garlic and ginger 1 minute.
+1 Add the sauce and simmer 2–3 minutes.
+1 Serve over rice with the vegetables, green onion, sesame seeds and an egg.
+* Ready in 15 minutes.
+
+# Pork Tenderloin with Peach Salsa
+@ Meals · Serves 4 · Lean and fruity
+- 1½ lb pork tenderloin
+- 1 tsp each smoked paprika, garlic powder and salt, ½ tsp cumin
+- 1 tbsp oil
+- Peach salsa: 2 peaches, ¼ red onion, 1 jalapeño, cilantro, juice of 1 lime, pinch of salt (all diced)
+1 Heat the oven to 425°F. Rub the pork with the spices.
+1 Sear in an oven-safe skillet 2 minutes per side.
+1 Roast 15–20 minutes until 145°F inside. Rest 10 minutes and slice.
+1 Mix the salsa and spoon over the pork.
+* Mango works instead of peaches when they're out of season.
+
+# Mojo Pork
+@ Meals · Serves 6 · Citrus and garlic
+- 3 lb pork shoulder, in large chunks
+- Mojo: juice of 2 oranges and 2 limes, 8 garlic cloves, ¼ cup olive oil, 1 tbsp oregano, 1 tsp cumin, 2 tsp salt, ½ tsp pepper, ¼ cup cilantro
+- 1 onion, sliced
+1 Blend the mojo ingredients.
+1 Marinate the pork in it overnight.
+1 Slow cook with the onion and marinade on low 8 hours, or bake covered at 325°F for 3–4 hours, until it shreds.
+1 Shred and broil 4–5 minutes on a sheet pan until the edges crisp.
+* Serve with rice, black beans and fried plantains or in Cuban sandwiches.
+
+# Beef Chili
+@ Meals · Serves 8 · Big batch
+- 2 lb ground beef
+- 1 onion and 1 bell pepper, diced
+- 4 garlic cloves
+- 3 tbsp chili powder, 1 tbsp cumin, 2 tsp smoked paprika, 1 tsp oregano, ¼ tsp cayenne
+- 2 cans (15 oz) beans (kidney, pinto or black), drained
+- 1 can (28 oz) crushed tomatoes and 2 tbsp tomato paste
+- 1 cup beef broth
+- 1 tbsp brown sugar or honey, salt
+1 Brown the beef with the onion and pepper. Drain.
+1 Add the garlic and spices for 1 minute.
+1 Add everything else, bring to a simmer, and cook 45 minutes to 1 hour.
+1 Top with cheddar, green onion, Greek yogurt and jalapeños.
+* Even better the next day. Freezes 3 months.
+
+# Spaghetti and Meatballs
+@ Meals · Serves 6 · Classic
+- Meatballs: 1½ lb ground beef, ½ cup panko soaked in ¼ cup milk, 1 egg, ½ cup parmesan, 3 garlic cloves, 2 tbsp parsley, 1 tsp oregano, 1 tsp salt
+- Marinara: 2 tbsp olive oil, 4 garlic cloves, 1 can (28 oz) crushed tomatoes, 1 tsp oregano, pinch of red pepper flakes, basil, salt
+- 1 lb spaghetti
+1 Heat the oven to 400°F. Mix the meatball ingredients gently and roll into 1½-inch balls.
+1 Bake on a lined sheet pan 15–18 minutes.
+1 Meanwhile, cook the garlic in the olive oil 1 minute, add the tomatoes and seasonings, and simmer 20 minutes.
+1 Add the meatballs to the sauce and simmer 10 minutes. Serve over spaghetti with parmesan.
+* Baking instead of frying is easier and less greasy. Meatballs freeze well.
+
+# Philly Cheesesteak
+@ Meals · Makes 4 sandwiches
+- 1½ lb ribeye, frozen 30 minutes and sliced paper-thin
+- 1 onion and 1 green bell pepper, thinly sliced
+- 1 tbsp oil, salt and pepper
+- 8 slices provolone or a cup of cheese sauce
+- 4 hoagie rolls, toasted
+1 Cook the onion and pepper in the oil until soft and golden. Push aside.
+1 Add the steak to the hot pan, season, and cook 2–3 minutes, chopping with a spatula.
+1 Mix with the vegetables, divide into 4 piles, top with cheese, and cover 1 minute to melt.
+1 Scoop each pile into a roll.
+
+# Garlic Butter Shrimp and Asparagus
+@ Meals · Serves 4 · 15 minutes
+- 1½ lb shrimp, peeled and deveined
+- 1 bunch asparagus, cut in 2-inch pieces
+- 3 tbsp butter
+- 5 garlic cloves, minced
+- ½ tsp smoked paprika, ¼ tsp red pepper flakes, salt and pepper
+- Juice of 1 lemon and parsley
+1 Melt 1 tbsp butter and cook the asparagus 4–5 minutes until crisp-tender. Remove.
+1 Melt the rest of the butter, add the shrimp and spices, and cook 1–2 minutes per side.
+1 Add the garlic for 30 seconds, return the asparagus, and squeeze in the lemon.
+* Serve over rice, quinoa or pasta.
+
+# Cajun Shrimp Pasta
+@ Meals · Serves 4 · Creamy and spicy
+- 12 oz penne or linguine
+- 1 lb shrimp
+- 2 tsp Cajun seasoning
+- 1 tbsp butter and 3 garlic cloves
+- 1 bell pepper, sliced
+- 1 tbsp flour
+- 1½ cups milk
+- ½ cup parmesan
+- 1 cup cherry tomatoes and green onion
+1 Cook the pasta. Save 1 cup pasta water.
+1 Toss the shrimp with half the Cajun seasoning and cook in the butter 1–2 minutes per side. Remove.
+1 Cook the pepper and garlic 3 minutes. Stir in the flour, then the milk and remaining seasoning. Simmer until thick and stir in the parmesan.
+1 Toss with the pasta, shrimp and tomatoes, thinning with pasta water. Top with green onion.
+
+# Old Bay Shrimp Boil
+@ Meals · Serves 4–6
+- 1½ lb baby potatoes
+- 4 ears corn, halved
+- ¼ cup Old Bay plus 1 tbsp for the butter
+- 2 lemons, halved
+- 1 head garlic, halved
+- 2 lb shell-on shrimp
+- 4 tbsp butter, melted with 4 minced garlic cloves
+- Parsley
+1 Fill a large pot with water and add ¼ cup Old Bay, the lemons and garlic. Bring to a boil.
+1 Add the potatoes and boil 12 minutes. Add the corn and boil 5 minutes.
+1 Add the shrimp and boil 2–3 minutes until pink. Drain.
+1 Toss with the garlic butter, 1 tbsp Old Bay and parsley. Spread on a newspaper-lined table.
+* Add bacon or chorizo for a meatier boil.
+
+# Everything Bagel Salmon
+@ Meals · Serves 4 · Crunchy crust
+- 4 salmon fillets
+- 1 tbsp olive oil
+- 2 tbsp everything bagel seasoning
+- Dill sauce: ½ cup Greek yogurt, 1 tbsp fresh dill, juice of ½ lemon, 1 small garlic clove, pinch of salt
+- Asparagus or green beans
+1 Heat the oven to 400°F. Put the salmon and vegetables on a lined pan.
+1 Brush the salmon with oil and press the seasoning on top. Toss the vegetables with oil and salt.
+1 Bake 12–15 minutes until the salmon flakes.
+1 Stir the dill sauce together and serve on the side.
+
+# Hot Honey Salmon
+@ Meals · Serves 4 · Sweet heat
+- 4 salmon fillets
+- Salt, pepper and ½ tsp smoked paprika
+- Glaze: ¼ cup honey, 1 tsp red pepper flakes, 1 tbsp soy sauce, 2 garlic cloves, juice of ½ lemon
+1 Heat the oven to 400°F. Season the salmon.
+1 Warm the glaze ingredients 1–2 minutes.
+1 Brush the salmon with half the glaze and bake 12–15 minutes.
+1 Broil 1–2 minutes to caramelize, then brush with the rest of the glaze.
+
+# Teriyaki Salmon
+@ Meals · Serves 4 · Glazed
+- 4 salmon fillets
+- ½ batch Homemade Teriyaki Sauce (Sauces section)
+- Rice, steamed broccoli, sesame seeds and green onion
+1 Marinate the salmon in half the sauce 15–30 minutes.
+1 Bake at 400°F for 12–15 minutes.
+1 Brush with more sauce and broil 1–2 minutes until glossy.
+1 Serve over rice with broccoli and the rest of the sauce.
+
+# Shrimp Tacos with Pineapple Salsa
+@ Meals · Makes 8 tacos · Sweet and spicy
+- 1 lb shrimp
+- 1 tsp chili powder, ½ tsp smoked paprika, ½ tsp garlic powder, ¼ tsp cayenne, ½ tsp salt
+- 1 tbsp oil and juice of 1 lime
+- Pineapple Salsa (in this book)
+- 8 corn tortillas
+- Avocado and jalapeño ranch or a lime crema (Greek yogurt and lime)
+1 Toss the shrimp with the spices and lime.
+1 Cook in the hot oil 1–2 minutes per side.
+1 Fill warm tortillas with shrimp, pineapple salsa, avocado and a drizzle of sauce.
+
+# Blackened Fish
+@ Meals · Serves 4 · Cajun-style
+- 4 white fish fillets (cod, mahi-mahi or tilapia)
+- Blackening spice: 2 tsp smoked paprika, 1 tsp each garlic powder, onion powder and thyme, ½ tsp oregano, ½ tsp cayenne, 1 tsp salt
+- 2 tbsp melted butter
+- Lemon wedges
+1 Pat the fish dry, brush with butter, and coat with the spice mix.
+1 Heat a cast iron skillet very hot. Turn on the vent fan.
+1 Cook 2–3 minutes per side until dark and the fish flakes.
+* Serve with rice, in tacos, or over a salad.
+
+# Tuna Poke Bowls
+@ Meals · Serves 2 · No cooking
+- ¾ lb sushi-grade tuna, cubed
+- Sauce: 3 tbsp soy sauce, 1 tsp sesame oil, 1 tsp honey, 1 tsp rice vinegar, ½ tsp grated ginger, pinch of red pepper flakes
+- 2 cups cooked rice
+- Mango, avocado, shredded carrots, edamame, green onion, sesame seeds
+1 Toss the tuna with the sauce and refrigerate 15 minutes.
+1 Build bowls with rice, tuna and toppings.
+* Buy tuna labeled sushi- or sashimi-grade and eat it the same day. Cooked shrimp or salmon works too.
+
+# Shrimp Scampi
+@ Meals · Serves 4
+- 12 oz linguine
+- 1 lb shrimp
+- 3 tbsp butter and 1 tbsp olive oil
+- 5 garlic cloves, minced
+- ½ tsp red pepper flakes
+- ½ cup chicken broth (or white wine)
+- Juice and zest of 1 lemon
+- Parsley and parmesan
+1 Cook the pasta. Save ½ cup pasta water.
+1 Cook the shrimp in the oil and 1 tbsp butter 1–2 minutes per side. Remove.
+1 Add the rest of the butter, garlic and pepper flakes for 30 seconds. Add the broth and lemon and simmer 2 minutes.
+1 Toss in the pasta, shrimp, parsley and a splash of pasta water.
+
+# Lemon Garlic White Fish
+@ Meals · Serves 4 · Light and quick
+- 4 white fish fillets (cod or tilapia)
+- 2 tbsp melted butter or olive oil
+- 3 garlic cloves, minced
+- Juice and zest of 1 lemon
+- ½ tsp lemon pepper, ½ tsp smoked paprika, salt
+- Parsley
+1 Heat the oven to 400°F. Put the fish in a baking dish.
+1 Mix the butter, garlic, lemon and spices and pour over.
+1 Bake 12–15 minutes until it flakes. Top with parsley.
+
+# Baked Coconut Shrimp
+@ Meals · Serves 4 · With sweet chili dip
+- 1 lb large shrimp, tails on
+- ½ cup flour with ½ tsp salt
+- 2 eggs, beaten
+- 1 cup shredded unsweetened coconut mixed with ½ cup panko
+- Oil spray
+- Sweet Chili Sauce (Sauces section) for dipping
+1 Heat the oven to 425°F and set a rack on a sheet pan.
+1 Dip each shrimp in flour, then egg, then the coconut mix.
+1 Place on the rack, spray with oil, and bake 12–15 minutes, flipping halfway, until golden.
+
+# Vodka Sauce Pasta
+@ Meals · Serves 4 · Creamy tomato
+- 12 oz rigatoni or penne
+- 1 tbsp olive oil and 1 tbsp butter
+- ½ onion, finely diced, and 3 garlic cloves
+- 3 tbsp tomato paste
+- ¼ cup vodka (optional; use pasta water instead)
+- 1 can (14 oz) crushed tomatoes
+- ½ cup milk or half-and-half
+- ½ cup parmesan
+- ½ tsp red pepper flakes, basil, salt
+1 Cook the pasta. Save 1 cup pasta water.
+1 Cook the onion in the oil and butter 5 minutes. Add the garlic, pepper flakes and tomato paste and cook 3 minutes until deep red.
+1 Add the vodka and simmer 1 minute, then the tomatoes. Simmer 10 minutes.
+1 Stir in the milk and parmesan, then the pasta and enough pasta water to make it silky. Top with basil.
+* The alcohol cooks off. Add grilled chicken or shrimp for protein.
+
+# Homemade Mac and Cheese
+@ Meals · Serves 6 · Stovetop
+- 1 lb elbow pasta or shells
+- 3 tbsp butter and 3 tbsp flour
+- 3 cups milk
+- 3 cups sharp cheddar, shredded from a block
+- ½ cup mozzarella or parmesan
+- ½ tsp garlic powder, ½ tsp smoked paprika, salt and pepper
+1 Cook the pasta 1 minute less than the package says. Drain.
+1 Melt the butter, whisk in the flour 1 minute, then slowly whisk in the milk. Simmer until thick.
+1 Off the heat, stir in the cheese a handful at a time with the spices.
+1 Stir in the pasta.
+* For baked mac, top with panko and parmesan and bake at 375°F for 20 minutes. Stir in broccoli for a veggie boost.
+
+# Lasagna
+@ Meals · Serves 8 · Make-ahead
+- 12 lasagna noodles, cooked (or no-boil)
+- Meat sauce: 1 lb ground beef, 1 onion, 4 garlic cloves, 1 can (28 oz) crushed tomatoes, 2 tbsp tomato paste, 1 tsp oregano, 1 tsp basil, salt
+- Cheese filling: 15 oz ricotta, 1 egg, ½ cup parmesan, 2 tbsp parsley
+- 3 cups mozzarella
+1 Brown the beef with the onion. Add the garlic, tomatoes, paste and herbs and simmer 20 minutes.
+1 Mix the ricotta filling. Heat the oven to 375°F.
+1 Layer in a 9x13 dish: sauce, noodles, ricotta, mozzarella. Repeat 3 times, ending with sauce and mozzarella.
+1 Cover with foil and bake 25 minutes, uncover and bake 25 minutes more.
+1 Rest 15 minutes before cutting.
+* Assemble a day ahead, or freeze unbaked for up to 3 months.
+
+# Fettuccine Alfredo
+@ Meals · Serves 4 · Real parmesan
+- 12 oz fettuccine
+- 3 tbsp butter
+- 3 garlic cloves, minced
+- 1 cup half-and-half (or 1½ cups milk plus 1 tbsp flour for lighter)
+- 1 cup finely grated parmesan
+- Pinch of nutmeg, salt and pepper, parsley
+1 Cook the pasta. Save 1 cup pasta water.
+1 Melt the butter with the garlic 1 minute. Add the half-and-half and simmer 3 minutes.
+1 Lower the heat and whisk in the parmesan and nutmeg.
+1 Toss with the pasta, adding pasta water until silky.
+* Grate the parmesan yourself. Pre-grated won't melt smoothly. Top with chicken or shrimp.
+
+# Chicken Noodle Soup
+@ Meals · Serves 6 · From scratch
+- 1 tbsp olive oil
+- 1 onion, 3 carrots and 3 celery stalks, diced
+- 3 garlic cloves
+- 8 cups chicken broth
+- 1½ lb chicken breasts or thighs
+- 1 tsp thyme, 1 bay leaf
+- 2 cups egg noodles
+- Juice of ½ lemon, parsley, salt and pepper
+1 Cook the vegetables in the oil 6 minutes. Add the garlic.
+1 Add the broth, chicken, thyme and bay leaf. Simmer 20 minutes until the chicken is cooked.
+1 Remove the chicken, shred it and return it to the pot.
+1 Add the noodles and cook 6–8 minutes. Finish with lemon and parsley.
+* For freezing, cook the noodles separately so they don't get mushy.
+
+# Tomato Basil Soup and Grilled Cheese
+@ Meals · Serves 4 · Classic pair
+- Soup: 2 tbsp butter, 1 onion, 3 garlic cloves, 2 cans (28 oz) whole tomatoes, 2 cups broth, 1 tsp sugar, ½ cup milk, a handful of basil, salt
+- Grilled cheese: sourdough, butter, cheddar and mozzarella
+1 Cook the onion in the butter 6 minutes. Add the garlic.
+1 Add the tomatoes, broth and sugar. Simmer 20 minutes.
+1 Blend until smooth with the basil and milk. Season.
+1 Butter the outside of the bread, fill with cheese, and cook over medium-low 3–4 minutes per side until golden and melted.
+* Low heat is the secret to a melty, golden grilled cheese.
+
+# Loaded Baked Potato Soup
+@ Meals · Serves 6 · Bacon and cheddar
+- 6 slices bacon, chopped
+- 1 onion, diced, and 3 garlic cloves
+- 3 lb potatoes, peeled and cubed
+- 4 cups chicken broth
+- 1½ cups milk
+- 1½ cups cheddar
+- Toppings: chives, more bacon and cheese, Greek yogurt
+1 Cook the bacon until crisp. Remove, leaving 1 tbsp fat.
+1 Cook the onion and garlic in the fat 5 minutes.
+1 Add the potatoes and broth and simmer 15–20 minutes until very tender.
+1 Mash or blend about half, stir in the milk and cheese, and season.
+1 Top with bacon, chives and cheese.
+* Greek yogurt on top tastes like sour cream with more protein.
+
+# Margherita Pizza
+@ Meals · Makes 1 large pizza
+- Dough: 2 cups flour, 1 tsp instant yeast, 1 tsp salt, 1 tsp sugar, ¾ cup warm water, 1 tbsp olive oil
+- Sauce: ½ cup crushed tomatoes, 1 garlic clove, pinch of salt and oregano
+- 8 oz fresh mozzarella, torn and patted dry
+- Fresh basil and olive oil
+1 Mix the dough, knead 5 minutes, and let rise 1 hour.
+1 Heat the oven to 500°F with a pan or pizza stone inside for 30 minutes.
+1 Stretch the dough thin, spread the sauce, and add the mozzarella.
+1 Bake 10–12 minutes until blistered. Top with basil and a drizzle of olive oil.
+
+# Cheesy Beef Pasta Skillet
+@ Meals · Serves 6 · Homemade hamburger helper
+- 1 lb ground beef
+- 1 onion and 2 garlic cloves
+- 1 tsp each smoked paprika, chili powder and garlic powder, 1 tsp salt
+- 2 tbsp tomato paste
+- 3 cups beef broth and 1 cup milk
+- 8 oz elbow pasta
+- 1½ cups cheddar
+1 Brown the beef with the onion. Drain. Add the garlic, spices and tomato paste.
+1 Add the broth, milk and dry pasta. Bring to a simmer.
+1 Cover and cook on low 10–12 minutes, stirring often, until the pasta is tender.
+1 Stir in the cheese until melted.
+* One pan, no boiling water.
+
+# Creamy Lemon Garlic Pasta
+@ Meals · Serves 4 · Pantry dinner
+- 12 oz spaghetti or linguine
+- 2 tbsp butter and 1 tbsp olive oil
+- 5 garlic cloves, sliced
+- Zest and juice of 1 lemon
+- ¾ cup parmesan
+- ½ cup pasta water
+- Red pepper flakes, parsley, salt and pepper
+1 Cook the pasta. Save 1 cup pasta water.
+1 Gently cook the garlic in the butter and oil 2 minutes until golden.
+1 Add the pasta, lemon, parmesan and pasta water, and toss until creamy.
+* Add spinach, shrimp or chicken to make it a full meal.
+
+# Pesto Pasta Salad
+@ Meals · Serves 6 · Great cold
+- 12 oz rotini or bowtie pasta
+- ½ cup basil pesto (see Chicken Pesto Pasta)
+- 1 cup cherry tomatoes, halved
+- 1 cup mozzarella pearls
+- ½ cup roasted red peppers, chopped
+- ¼ cup parmesan
+- Juice of ½ lemon
+1 Cook the pasta, rinse under cold water and drain well.
+1 Toss with the pesto and lemon.
+1 Fold in the tomatoes, mozzarella, peppers and parmesan.
+* Add grilled chicken for lunches. Keeps 4 days.
+
+# Steak Quesadillas
+@ Meals · Makes 4 · Crispy and cheesy
+- 1 lb steak (leftover carne asada or steak fajitas works great), sliced thin
+- 4 large flour tortillas
+- 2 cups cheese (cheddar and mozzarella, or Monterey Jack)
+- 1 bell pepper and ½ onion, sliced and sautéed
+- Salsa, guacamole, pico de gallo for dipping
+1 Put cheese, steak and peppers on half of each tortilla, then a little more cheese. Fold over.
+1 Cook in a lightly buttered skillet over medium 2–3 minutes per side until golden and melted.
+1 Cut into wedges and serve with dips.
+
+# Black Bean and Corn Tostadas
+@ Meals · Makes 8 · Crunchy
+- 8 corn tortillas
+- 1 tbsp oil
+- 1 batch Refried Bean or Black Bean Dip, or 2 cans black beans mashed with cumin, garlic and lime
+- 1 cup corn, charred in a hot skillet
+- Toppings: lettuce, pico de gallo, avocado, queso fresco, salsa verde
+1 Heat the oven to 400°F. Brush the tortillas lightly with oil and bake 8–10 minutes, flipping once, until crisp.
+1 Spread with beans and top with corn and toppings.
+
+# Mexican Street Corn Salad
+@ Sides · Serves 6 · Off the cob
+- 5 ears corn or 4 cups frozen corn
+- 1 tbsp butter
+- 3 tbsp Greek yogurt and 1 tbsp mayo
+- Juice of 1 lime
+- ½ tsp chili powder and ¼ tsp smoked paprika
+- ½ cup cotija or feta
+- ¼ red onion, 1 jalapeño, cilantro
+1 Char the corn kernels in the butter in a hot skillet 6–8 minutes without stirring too much.
+1 Stir the yogurt, mayo, lime and spices together.
+1 Toss with the corn, cheese, onion, jalapeño and cilantro. Serve warm or cold.
+
+# Chicken Burrito Bowls
+@ Meals · Serves 4 · Meal prep
+- 1½ lb chicken thighs
+- 1 tsp each chili powder, cumin, smoked paprika and garlic powder, 1 tsp salt, juice of 1 lime
+- Cilantro Lime Rice: 3 cups cooked rice tossed with juice of 1 lime, ¼ cup cilantro and salt
+- 1 can black or pinto beans, warmed
+- Corn, pico de gallo, guacamole, cheese
+1 Season the chicken and grill or sear 5–6 minutes per side. Rest and chop.
+1 Toss the hot rice with lime, cilantro and salt.
+1 Build bowls with rice, beans, chicken, corn and toppings.
+* Keeps 4 days. Pack the guacamole separately.
+
+# Smoky Chickpea and Black Bean Tacos
+@ Meals · Makes 8 tacos · Meatless
+- 1 can chickpeas and 1 can black beans, drained
+- 1 tbsp olive oil
+- 2 tsp smoked paprika, 1 tsp chili powder, 1 tsp garlic powder, ½ tsp cumin, ½ tsp salt
+- Juice of 1 lime
+- 8 corn tortillas
+- Avocado, pico de gallo, queso fresco, cilantro, jalapeño ranch
+1 Cook the chickpeas in the oil over medium-high 5 minutes until starting to crisp.
+1 Add the black beans and spices and cook 2 minutes. Squeeze in the lime.
+1 Fill warm tortillas and top.
+* High in fiber and protein.
+
+# Lentil Bolognese
+@ Meals · Serves 6 · Hearty pasta sauce
+- 2 tbsp olive oil
+- 1 onion, 2 carrots and 2 celery stalks, finely diced
+- 4 garlic cloves
+- 2 tbsp tomato paste
+- 1 cup brown or green lentils, rinsed
+- 1 can (28 oz) crushed tomatoes and 2 cups broth
+- 1 tsp oregano, ½ tsp thyme, pinch of red pepper flakes, salt
+- 1 lb pasta and parmesan
+1 Cook the vegetables in the oil 8 minutes. Add the garlic and tomato paste 2 minutes.
+1 Add the lentils, tomatoes, broth and herbs. Simmer 30–35 minutes until the lentils are tender and thick.
+1 Serve over pasta with parmesan.
+* Use half lentils and half ground beef if you want some meat. Freezes 3 months.
+
+# Red Beans and Rice
+@ Meals · Serves 6 · Cajun-spiced
+- 4 slices bacon, chopped
+- 1 onion, 1 bell pepper and 2 celery stalks, diced
+- 4 garlic cloves
+- 2 cans (15 oz) red kidney beans, drained
+- 2 cups chicken broth
+- 2 tsp Cajun seasoning, 1 tsp smoked paprika, ½ tsp thyme, 1 bay leaf
+- Rice and green onion
+1 Cook the bacon until crisp. Cook the vegetables in the fat 6 minutes. Add the garlic.
+1 Add the beans, broth and seasonings. Simmer 30 minutes.
+1 Mash some of the beans against the pot to thicken. Serve over rice with green onion.
+* Add sliced chicken or shrimp for more protein.
+
+# Garlic Parmesan Roasted Potatoes
+@ Sides · Serves 4 · Crispy
+- 2 lb baby potatoes, halved
+- 3 tbsp olive oil
+- 4 garlic cloves, minced
+- ½ cup parmesan
+- 1 tsp salt, ½ tsp pepper, ½ tsp smoked paprika, rosemary or thyme
+1 Heat the oven to 425°F.
+1 Toss the potatoes with oil, salt, pepper and paprika. Roast cut-side down 25 minutes.
+1 Toss with the garlic and parmesan and roast 8–10 minutes more until crispy.
+
+# Roasted Broccoli with Lemon
+@ Sides · Serves 4 · Simple
+- 2 heads broccoli, cut in florets
+- 2 tbsp olive oil
+- ½ tsp salt, pinch of red pepper flakes
+- Zest and juice of ½ lemon
+- 2 tbsp parmesan (optional)
+1 Heat the oven to 425°F.
+1 Toss the broccoli with oil, salt and pepper flakes. Spread out on a sheet pan.
+1 Roast 18–22 minutes until the edges are crispy.
+1 Toss with lemon and parmesan.
+
+# Garlic Green Beans
+@ Sides · Serves 4 · 10 minutes
+- 1 lb green beans, trimmed
+- 1 tbsp butter or olive oil
+- 3 garlic cloves, sliced
+- Salt, pepper, squeeze of lemon
+1 Boil the green beans in salted water 3 minutes. Drain.
+1 Cook in the butter in a hot skillet 3 minutes. Add the garlic for 1 minute.
+1 Season and finish with lemon.
+
+# Honey-Glazed Carrots
+@ Sides · Serves 4 · Sweet
+- 1 lb carrots, sliced on an angle
+- 1 tbsp butter
+- 1 tbsp honey
+- Pinch of cinnamon, salt and pepper
+- Parsley or thyme
+1 Simmer the carrots in a covered skillet with ¼ cup water 5 minutes.
+1 Uncover, add the butter, honey and cinnamon, and cook 3–4 minutes until glazed.
+
+# Homemade Garlic Bread
+@ Sides · Serves 6 · On sourdough
+- 1 loaf sourdough or Italian bread, halved lengthwise
+- 4 tbsp softened butter
+- 4 garlic cloves, grated
+- 2 tbsp parsley
+- ¼ cup parmesan
+- Pinch of salt
+1 Heat the oven to 400°F.
+1 Mix the butter, garlic, parsley, parmesan and salt. Spread over the bread.
+1 Bake 10–12 minutes, then broil 1 minute until golden.
+
+# Garlic Mashed Potatoes
+@ Sides · Serves 6 · Creamy
+- 3 lb Yukon gold potatoes, peeled and cubed
+- 6 garlic cloves, peeled
+- ¾ cup warm milk
+- 3 tbsp butter
+- ¼ cup Greek yogurt (optional, for tang)
+- Salt, pepper and chives
+1 Boil the potatoes and garlic in salted water 15–18 minutes until very tender. Drain.
+1 Mash with the warm milk, butter and yogurt.
+1 Season well and top with chives.
+* Warm milk keeps them fluffy. Serve with Homemade Gravy.
+
+# Lemon Roasted Asparagus
+@ Sides · Serves 4 · Quick
+- 1 bunch asparagus, woody ends snapped off
+- 1 tbsp olive oil
+- Salt, pepper and garlic powder
+- Zest and juice of ½ lemon
+- Parmesan (optional)
+1 Heat the oven to 425°F.
+1 Toss the asparagus with oil and seasoning.
+1 Roast 10–12 minutes. Finish with lemon and parmesan.
+
+# Watermelon Mint Feta Salad
+@ Sides · Serves 6 · Summer
+- 6 cups watermelon, cubed
+- ½ cup feta, crumbled
+- ¼ cup fresh mint, torn
+- ¼ red onion, very thinly sliced
+- Juice of 1 lime and 1 tbsp olive oil
+- Pinch of salt
+1 Put the watermelon in a large bowl.
+1 Top with the feta, mint and onion.
+1 Drizzle with lime and olive oil and sprinkle with salt right before serving.
+
+# Homemade Teriyaki Sauce
+@ Sauces · Makes about 1 cup · 5 minutes
+- ½ cup soy sauce
+- ¼ cup water
+- 3 tbsp honey or brown sugar
+- 1 tbsp rice vinegar
+- 2 garlic cloves, grated
+- 1 tsp grated ginger
+- 1 tbsp cornstarch mixed with 2 tbsp water
+1 Simmer everything except the cornstarch mix 2 minutes.
+1 Stir in the cornstarch mix and simmer 1 minute until thick.
+* Keeps 2 weeks in the fridge. Use for chicken, salmon, beef and stir-fries.
+
+# Sweet Chili Sauce
+@ Sauces · Makes about 1 cup
+- ½ cup rice vinegar
+- ⅓ cup honey or sugar
+- ¼ cup water
+- 3 garlic cloves, minced
+- 1–2 tsp red pepper flakes (or 1 red chile, minced)
+- 1 tbsp soy sauce
+- 1 tbsp cornstarch mixed with 2 tbsp water
+1 Simmer everything except the cornstarch mix 3 minutes.
+1 Stir in the cornstarch mix and simmer 1 minute until thick and glossy.
+* Keeps 3 weeks in the fridge. Great with coconut shrimp and stir-fry.
+
+# Orange Sauce
+@ Sauces · Makes about 1 cup · For chicken or shrimp
+- 1 cup orange juice and zest of 1 orange
+- 3 tbsp soy sauce
+- 2 tbsp honey
+- 1 tbsp rice vinegar
+- 2 garlic cloves and 1 tsp grated ginger
+- ½ tsp red pepper flakes
+- 1 tbsp cornstarch mixed with 2 tbsp water
+1 Simmer everything except the cornstarch mix 3–4 minutes.
+1 Stir in the cornstarch mix and simmer until thick.
+* Keeps 1 week in the fridge.
+
+# Burger Sauce
+@ Sauces · Makes about ¾ cup · No mustard
+- ½ cup mayo or half Greek yogurt and half mayo
+- 2 tbsp ketchup
+- 1 tbsp dill pickles, finely chopped, plus 1 tsp pickle juice
+- ½ tsp smoked paprika
+- ½ tsp garlic powder
+- Pinch of salt
+1 Stir everything together.
+1 Chill 30 minutes so the flavors combine.
+* Great on burgers, fries, cheesesteaks and as a dip. Keeps 1 week.
+
+# Homemade Gravy
+@ Sauces · Makes 2 cups
+- 3 tbsp drippings from roast chicken or beef (or butter)
+- 3 tbsp flour
+- 2 cups chicken or beef broth
+- ½ tsp thyme
+- 1 tsp soy sauce (for color and savory flavor)
+- Salt and pepper
+1 Heat the drippings in a pan over medium. Whisk in the flour and cook 2 minutes until golden.
+1 Slowly whisk in the broth until smooth.
+1 Add the thyme and soy sauce and simmer 5 minutes until thick. Season.
+* Whisk constantly while adding the broth to prevent lumps.
+
+# Strawberry Shortcake
+@ Desserts & Treats · Serves 8 · Lighter version
+- Biscuits: 1 cup whole wheat pastry flour and 1 cup all-purpose flour, 2 tbsp sugar, 1 tbsp baking powder, ¼ tsp salt, 5 tbsp cold butter (cubed), ¾ cup milk
+- 1 lb strawberries, sliced, tossed with 1 tbsp honey and a squeeze of lemon
+- Topping: 1 cup Greek yogurt whipped with ½ cup heavy cream, 1 tbsp honey and 1 tsp vanilla
+1 Heat the oven to 425°F. Mix the dry biscuit ingredients and rub in the butter until crumbly.
+1 Stir in the milk just until it comes together. Pat 1 inch thick, cut 8 rounds, and bake 12–15 minutes.
+1 Let the strawberries sit 20 minutes to get juicy.
+1 Whip the cream until soft peaks, then fold in the yogurt, honey and vanilla.
+1 Split the biscuits and fill with berries and cream.
+* About half the sugar and fat of a classic shortcake, with more protein from the yogurt.
+
+# Peach Cobbler
+@ Desserts & Treats · Serves 8 · Warm and cozy
+- 6 cups sliced peaches (fresh or frozen)
+- 2 tbsp maple syrup, 1 tbsp lemon juice, 1 tbsp cornstarch, 1 tsp cinnamon
+- Topping: 1 cup oats, ½ cup whole wheat or almond flour, ⅓ cup brown sugar, ½ tsp cinnamon, pinch of salt, 4 tbsp melted butter, ⅓ cup pecans (optional)
+1 Heat the oven to 375°F.
+1 Toss the peaches with the syrup, lemon, cornstarch and cinnamon and spread in a baking dish.
+1 Mix the topping until clumpy and scatter over the peaches.
+1 Bake 35–40 minutes until golden and bubbly.
+* Serve warm with vanilla Greek yogurt or a small scoop of ice cream. Ripe peaches need very little sugar.
+
+# Apple Crisp
+@ Desserts & Treats · Serves 8 · Oat topping
+- 6 apples (Honeycrisp and Granny Smith), sliced
+- 1 tbsp lemon juice, 2 tbsp maple syrup, 1 tbsp flour, 1½ tsp cinnamon, ¼ tsp nutmeg
+- Topping: 1 cup oats, ½ cup chopped walnuts or pecans, ⅓ cup whole wheat flour, ¼ cup brown sugar, 1 tsp cinnamon, pinch of salt, 4 tbsp melted butter
+1 Heat the oven to 350°F.
+1 Toss the apples with the lemon, syrup, flour and spices and spread in a baking dish.
+1 Mix the topping and spread over the apples.
+1 Bake 45–50 minutes until the apples are tender and the top is crisp.
+* The nuts and oats add fiber and protein. Leftovers make a great breakfast with yogurt.
+
+# Banana Pudding
+@ Desserts & Treats · Serves 8 · Homemade custard
+- Pudding: 2½ cups milk, ⅓ cup sugar or honey, 3 tbsp cornstarch, 2 egg yolks, pinch of salt, 1 tbsp butter, 2 tsp vanilla
+- ½ cup Greek yogurt (stirred in after chilling)
+- 4 ripe bananas, sliced
+- 30 vanilla wafers or graham crackers
+1 Whisk the milk, sugar, cornstarch, yolks and salt in a pot.
+1 Cook over medium, whisking constantly, until it thickens and bubbles, 6–8 minutes. Stir in the butter and vanilla.
+1 Cover with plastic wrap touching the surface and chill 2 hours. Fold in the yogurt.
+1 Layer wafers, bananas and pudding in a dish or jars. Chill 4 hours so the wafers soften.
+* Homemade pudding has no artificial flavors and much less sugar than boxed mix.
+
+# Mango Sorbet
+@ Desserts & Treats · Serves 4 · 3 ingredients
+- 4 cups frozen mango chunks
+- 2–3 tbsp honey (or none if your mango is very sweet)
+- Juice of 1 lime
+- ¼ cup water or coconut milk
+1 Blend everything in a food processor until smooth and creamy, scraping down often.
+1 Eat right away soft-serve style, or freeze 1–2 hours to scoop.
+* No ice cream maker needed. Works with strawberries, pineapple or peaches too.
+
+# Chocolate Chip Cookies
+@ Desserts & Treats · Makes 24 · Classic chewy, a little healthier
+- ½ cup softened butter
+- ½ cup brown sugar and 2 tbsp white sugar
+- 1 egg and 2 tsp vanilla
+- 1 cup whole wheat pastry flour and ½ cup all-purpose flour
+- ½ cup oats
+- ½ tsp baking soda, ½ tsp salt
+- 1 cup dark chocolate chips
+- Flaky sea salt
+1 Beat the butter and sugars until fluffy. Beat in the egg and vanilla.
+1 Mix in the flours, oats, baking soda and salt, then the chocolate.
+1 Chill the dough 30 minutes. Heat the oven to 350°F.
+1 Roll into tablespoon balls and bake 10–11 minutes until just golden at the edges. Sprinkle with flaky salt.
+* Dark chocolate and whole wheat flour add flavor and fiber. They'll still look soft in the middle when done.
+
+# Peanut Butter Cookies
+@ Desserts & Treats · Makes 18 · Flourless
+- 1 cup natural peanut butter
+- ⅓ cup maple syrup or honey
+- 1 egg
+- 1 tsp vanilla
+- ½ tsp baking soda, pinch of salt
+- ⅓ cup dark chocolate chips (optional)
+1 Heat the oven to 350°F and line a sheet pan.
+1 Stir everything together until smooth.
+1 Roll into balls, press with a fork to make a crisscross, and bake 9–10 minutes.
+1 Cool on the pan 10 minutes. They firm up as they cool.
+* Gluten-free and high in protein.
+
+# Lemon Bars
+@ Desserts & Treats · Makes 16 · Tangy and sweet
+- Crust: 1 cup almond flour, ½ cup oats (blended fine), 2 tbsp honey, 3 tbsp melted butter, pinch of salt
+- Filling: 3 eggs, ⅓ cup honey, ½ cup lemon juice, zest of 2 lemons, 2 tbsp flour
+1 Heat the oven to 350°F and line an 8x8 pan with parchment.
+1 Press the crust mix into the pan and bake 12 minutes until golden.
+1 Whisk the filling and pour over the warm crust.
+1 Bake 18–20 minutes until just set. Cool, then chill 2 hours before cutting.
+* About half the sugar of classic lemon bars. Dust with a little powdered sugar if you like.
+
+# Berry Yogurt Popsicles
+@ Desserts & Treats · Makes 8 · Healthy treat
+- 2 cups Greek yogurt (vanilla or plain)
+- 2 tbsp honey
+- 1 tsp vanilla
+- 1½ cups mixed berries (strawberries, raspberries, blueberries)
+1 Stir the yogurt, honey and vanilla together.
+1 Mash half the berries.
+1 Layer the yogurt and both kinds of berries in popsicle molds. Swirl with a knife.
+1 Freeze 6 hours or overnight. Run the molds under warm water to release.
+* About 60 calories and 5g protein each. Try mango or peach versions.
+
+# Strawberry Lemonade
+@ Snacks & Drinks · Makes 2 quarts · Fresh squeezed
+- 2 cups strawberries
+- 1 cup fresh lemon juice (about 6 lemons)
+- ⅓–½ cup honey
+- 6 cups cold water
+- Ice, mint and lemon slices
+1 Blend the strawberries with the honey and 1 cup water until smooth. Strain out the seeds.
+1 Stir in the lemon juice and the rest of the water.
+1 Taste and add more honey or lemon. Serve over ice.
+* Uses about a third of the sugar in store-bought lemonade.
+
+# Pineapple Coconut Smoothie
+@ Snacks & Drinks · Serves 1 · Tropical
+- 1 cup frozen pineapple
+- ½ frozen banana
+- ¾ cup coconut milk (carton) or regular milk
+- ¼ cup Greek yogurt
+- 1 tbsp shredded coconut
+- Squeeze of lime
+1 Blend everything until smooth.
+1 Add more milk if it's too thick.
+* Add a handful of spinach for greens. You won't taste it.
+
+# Crispy Smashed Potatoes
+@ Sides · Serves 4 · Garlic and parmesan
+- 1½ lb baby potatoes
+- 3 tbsp olive oil
+- 3 garlic cloves, minced
+- ¼ cup parmesan
+- 1 tsp salt, ½ tsp pepper, ½ tsp smoked paprika
+- Parsley or chives
+1 Boil the potatoes in salted water 15–20 minutes until fork-tender. Drain and let them steam dry 5 minutes.
+1 Heat the oven to 450°F. Put the potatoes on an oiled sheet pan and smash each one flat with the bottom of a glass.
+1 Brush with oil mixed with the garlic, and season.
+1 Roast 25–30 minutes until very crispy. Sprinkle with parmesan for the last 5 minutes. Top with herbs.
+
+# Loaded Baked Potatoes
+@ Sides · Serves 4 · Bacon, cheddar, chives
+- 4 russet potatoes
+- 1 tbsp olive oil and coarse salt
+- Toppings: butter, 1 cup cheddar, 6 slices bacon (crumbled), chives, Greek yogurt
+1 Heat the oven to 425°F. Scrub and dry the potatoes, poke a few times with a fork, rub with oil and salt.
+1 Bake directly on the rack 50–60 minutes until the skin is crisp and a knife slides in easily.
+1 Cut open, fluff with a fork, and add the toppings.
+* Make it a meal by adding chili, pulled pork or broccoli and cheese sauce.
+
+# Cajun Potato Wedges
+@ Sides · Serves 4 · Oven-baked
+- 4 russet potatoes, cut in 8 wedges each
+- 2 tbsp olive oil
+- 2 tsp Cajun seasoning, ½ tsp garlic powder, ½ tsp smoked paprika
+1 Soak the wedges in cold water 20 minutes, then dry very well.
+1 Heat the oven to 425°F. Toss with the oil and seasoning.
+1 Spread out on a sheet pan and roast 35–40 minutes, flipping halfway, until crispy.
+* Soaking removes starch for crispier wedges. Dip in ranch or burger sauce.
+
+# Homemade Oven Fries
+@ Sides · Serves 4 · Crispy, no fryer
+- 2 lb russet potatoes, cut in ¼-inch sticks
+- 2 tbsp oil
+- 1 tbsp cornstarch
+- 1 tsp salt
+1 Soak the potatoes in cold water 30 minutes. Dry them very well.
+1 Heat the oven to 450°F. Toss with the cornstarch, then the oil and salt.
+1 Spread in a single layer on 2 sheet pans. Bake 20 minutes, flip, and bake 10–15 minutes more until golden.
+* The cornstarch is the trick for extra crunch.
+
+# Scalloped Potatoes
+@ Sides · Serves 8 · Cheesy and creamy
+- 3 lb Yukon gold potatoes, sliced ⅛ inch thick
+- 3 tbsp butter and 3 tbsp flour
+- 3 garlic cloves, minced
+- 2½ cups milk
+- 1½ cups cheddar and ½ cup parmesan
+- 1 tsp salt, ½ tsp pepper, pinch of nutmeg, thyme
+1 Heat the oven to 375°F and grease a 9x13 dish.
+1 Melt the butter with the garlic, whisk in the flour, then the milk. Simmer until thick. Stir in the seasonings and half the cheese.
+1 Layer the potatoes and sauce in the dish, ending with sauce. Top with the rest of the cheese.
+1 Cover with foil and bake 45 minutes. Uncover and bake 30 minutes more until golden and tender.
+
+# Lemon Herb Potatoes
+@ Sides · Serves 4 · Greek-style
+- 2 lb Yukon gold potatoes, cut in wedges
+- ¼ cup olive oil
+- Juice and zest of 1 lemon
+- 4 garlic cloves, minced
+- 1 tsp oregano, 1 tsp salt, ½ tsp pepper
+- ½ cup chicken broth
+- Fresh dill or parsley
+1 Heat the oven to 425°F.
+1 Toss the potatoes with everything except the broth and herbs in a baking dish. Pour the broth around them.
+1 Roast 50–60 minutes, turning once, until the broth is absorbed and the edges are golden.
+1 Top with fresh herbs and more lemon.
+
+# Hasselback Potatoes
+@ Sides · Serves 4 · Garlic butter
+- 4 medium Yukon gold potatoes
+- 4 tbsp melted butter mixed with 3 minced garlic cloves
+- Salt, pepper and fresh thyme or rosemary
+- ¼ cup parmesan
+1 Heat the oven to 425°F.
+1 Set each potato between two chopsticks and slice thinly across, stopping at the chopsticks so it stays connected.
+1 Brush with garlic butter, getting it between the slices, and season.
+1 Roast 50–60 minutes, brushing again halfway. Sprinkle with parmesan for the last 10 minutes.
+
+# Breakfast Home Fries
+@ Sides · Serves 4 · Peppers and onions
+- 2 lb potatoes, diced
+- 2 tbsp oil and 1 tbsp butter
+- 1 bell pepper and 1 onion, diced
+- 1 tsp smoked paprika, ½ tsp garlic powder, 1 tsp salt, ½ tsp pepper
+1 Microwave or boil the diced potatoes 5 minutes until partly tender. Drain well.
+1 Cook in the oil in a large skillet over medium-high 10 minutes, flipping occasionally, until browned.
+1 Add the butter, pepper, onion and seasonings and cook 6–8 minutes more.
+
+# Potato Salad (No Mustard)
+@ Sides · Serves 8 · Dill and bacon
+- 3 lb Yukon gold potatoes, cubed
+- ½ cup mayo and ½ cup Greek yogurt
+- 2 tbsp pickle juice or apple cider vinegar
+- 3 hard-boiled eggs, chopped
+- 4 slices bacon, crumbled
+- ¼ cup dill pickles, chopped
+- 3 green onions, 2 tbsp fresh dill, salt, pepper and smoked paprika
+1 Boil the potatoes in salted water 10–12 minutes until just tender. Drain and toss with 1 tbsp of the pickle juice while warm.
+1 Mix the mayo, yogurt, the rest of the pickle juice, dill, salt and pepper.
+1 Fold in the cooled potatoes, eggs, bacon, pickles and green onion.
+1 Chill 1 hour. Sprinkle with smoked paprika.
+* Pickle juice gives the tang that mustard usually does. Keeps 4 days.
+
+# Twice-Baked Potatoes
+@ Sides · Makes 8 halves · Cheesy filling
+- 4 russet potatoes, baked (see Loaded Baked Potatoes)
+- ½ cup Greek yogurt and ¼ cup milk
+- 2 tbsp butter
+- 1½ cups cheddar
+- 4 slices bacon, crumbled
+- Chives, salt and pepper
+1 Halve the baked potatoes and scoop out the insides, leaving a thin shell.
+1 Mash the potato with the yogurt, milk, butter, 1 cup cheese, bacon and chives. Season.
+1 Fill the shells, top with the rest of the cheese, and bake at 400°F for 15–20 minutes.
+* Freeze before the second bake for a make-ahead side.
+
+# Cilantro Lime Rice
+@ Sides · Serves 4 · Chipotle-style
+- 1½ cups long-grain white or brown rice, rinsed
+- 1 tbsp butter or oil
+- 2½ cups water or broth (3 cups for brown rice)
+- 1 bay leaf and 1 tsp salt
+- Juice and zest of 1–2 limes
+- ½ cup cilantro, chopped
+1 Toast the rice in the butter 2 minutes.
+1 Add the water, bay leaf and salt. Boil, cover, and simmer on low 18 minutes (40 for brown rice).
+1 Rest 5 minutes, fluff, and fold in the lime and cilantro.
+
+# Garlic Butter Rice
+@ Sides · Serves 4 · Simple and rich
+- 1½ cups jasmine or long-grain rice, rinsed
+- 3 tbsp butter
+- 5 garlic cloves, minced
+- 2¼ cups chicken broth
+- ½ tsp salt and parsley
+1 Melt the butter and cook the garlic 1 minute until fragrant.
+1 Add the rice and toast 2 minutes.
+1 Add the broth and salt. Boil, cover, and simmer on low 15–18 minutes. Rest 5 minutes and fluff with parsley.
+
+# Fried Rice
+@ Sides · Serves 4 · With egg and peas
+- 3 cups cooked rice, cold (day-old is best)
+- 2 tbsp oil
+- 2 eggs, beaten
+- 1 cup peas and carrots
+- 3 green onions, 2 garlic cloves
+- 3 tbsp soy sauce and 1 tsp sesame oil
+1 Heat 1 tbsp oil in a wok or large skillet over high. Scramble the eggs and remove.
+1 Add the rest of the oil, then the peas, carrots, garlic and white parts of the green onions for 2 minutes.
+1 Add the rice and press it flat. Let it crisp 1 minute, then stir. Repeat a few times.
+1 Add the soy sauce, sesame oil, eggs and green onion tops.
+* Cold rice is the secret. Fresh rice gets mushy. Add chicken or shrimp to make it a meal.
+
+# Spanish Yellow Rice
+@ Sides · Serves 6 · Turmeric and peppers
+- 1½ cups long-grain rice, rinsed
+- 2 tbsp olive oil
+- ½ onion and ½ red bell pepper, diced
+- 2 garlic cloves
+- 1 tsp turmeric, 1 tsp smoked paprika, ½ tsp cumin
+- 3 cups chicken broth and 1 tsp salt
+- ½ cup peas
+1 Cook the onion and pepper in the oil 4 minutes. Add the garlic and spices for 30 seconds.
+1 Add the rice and toast 2 minutes.
+1 Add the broth and salt. Boil, cover, and simmer 18 minutes. Stir in the peas and rest 5 minutes.
+
+# Lemon Herb Quinoa
+@ Sides · Serves 4 · Light
+- 1 cup quinoa, rinsed well
+- 2 cups broth
+- Juice and zest of 1 lemon
+- 2 tbsp olive oil
+- ¼ cup parsley, 2 tbsp dill or mint
+- Salt and pepper
+1 Simmer the quinoa in the broth, covered, 15 minutes. Rest 5 minutes.
+1 Fluff and toss with the lemon, oil, herbs, salt and pepper.
+* Rinsing removes the bitter coating. Add feta and cherry tomatoes for a salad.
+
+# Pesto Couscous
+@ Sides · Serves 4 · 5 minutes
+- 1 cup couscous
+- 1¼ cups boiling broth
+- ¼ cup basil pesto
+- ½ cup cherry tomatoes, halved
+- 2 tbsp parmesan
+1 Pour the boiling broth over the couscous, cover, and let sit 5 minutes.
+1 Fluff with a fork and stir in the pesto, tomatoes and parmesan.
+
+# Mediterranean Couscous Salad
+@ Sides · Serves 6 · Tomato, feta, herbs
+- 1½ cups couscous (or pearl couscous, cooked)
+- 1 cup cherry tomatoes, halved
+- 1 can chickpeas, drained
+- ½ cup feta
+- ¼ red onion, finely diced
+- ¼ cup parsley and 2 tbsp mint
+- Dressing: ¼ cup olive oil, juice of 1 lemon, 1 garlic clove, ½ tsp oregano, salt
+1 Cook the couscous and let it cool.
+1 Whisk the dressing.
+1 Toss everything together. Chill 30 minutes.
+* Keeps 4 days. Great for lunches with grilled chicken.
+
+# Dirty Rice
+@ Sides · Serves 6 · Cajun-spiced
+- ½ lb ground beef
+- 1 onion, 1 bell pepper and 2 celery stalks, finely diced
+- 3 garlic cloves
+- 2 tsp Cajun seasoning, 1 tsp smoked paprika, ½ tsp thyme
+- 1½ cups long-grain rice
+- 3 cups chicken broth
+- Green onions
+1 Brown the beef and drain most of the fat.
+1 Add the vegetables and cook 6 minutes. Add the garlic and spices.
+1 Stir in the rice, then the broth. Boil, cover, and simmer 18–20 minutes.
+1 Fluff and top with green onions.
+
+# Parmesan Roasted Green Beans
+@ Sides · Serves 4 · Crispy
+- 1 lb green beans, trimmed
+- 1 tbsp olive oil
+- ½ tsp garlic powder, salt and pepper
+- ⅓ cup parmesan
+1 Heat the oven to 425°F.
+1 Toss the beans with oil and seasoning and spread on a sheet pan.
+1 Roast 15 minutes, sprinkle with parmesan, and roast 5 minutes more until the cheese is crispy.
+
+# Garlic Sautéed Spinach
+@ Sides · Serves 4 · 5 minutes
+- 1 lb fresh spinach (about 2 large bags)
+- 1 tbsp olive oil
+- 3 garlic cloves, sliced
+- Pinch of red pepper flakes, salt
+- Squeeze of lemon
+1 Heat the oil and cook the garlic and pepper flakes 30 seconds.
+1 Add the spinach in handfuls, tossing until it wilts, 2–3 minutes.
+1 Season with salt and lemon.
+
+# Honey Sriracha Roasted Carrots
+@ Sides · Serves 4 · Sweet heat
+- 1½ lb carrots, halved lengthwise
+- 1 tbsp olive oil and ½ tsp salt
+- Glaze: 2 tbsp honey, 1–2 tsp sriracha (or red pepper flakes), 1 tbsp butter, juice of ½ lime
+- Cilantro or sesame seeds
+1 Heat the oven to 425°F. Toss the carrots with oil and salt.
+1 Roast 20 minutes.
+1 Melt the glaze ingredients together, toss with the carrots, and roast 8–10 minutes more until caramelized.
+* Sriracha is on your never-had list. It's a mild-medium garlicky chili sauce, so start with 1 tsp.
+
+# Bacon Green Beans
+@ Sides · Serves 6 · Smoky
+- 1½ lb green beans, trimmed
+- 6 slices bacon, chopped
+- ½ onion, diced
+- 2 garlic cloves
+- 1 tbsp brown sugar (optional)
+- Salt and pepper
+1 Boil the green beans 3 minutes. Drain.
+1 Cook the bacon until crisp. Remove, leaving 1 tbsp fat.
+1 Cook the onion in the fat 4 minutes, add the garlic, then the beans and sugar. Toss 3–4 minutes.
+1 Add the bacon back and season.
+
+# Grilled Corn on the Cob
+@ Sides · Serves 6 · With garlic butter
+- 6 ears corn, husked
+- 4 tbsp butter, softened
+- 2 garlic cloves, grated
+- 1 tbsp parsley or cilantro
+- ½ tsp smoked paprika and salt
+- Lime wedges
+1 Mix the butter, garlic, herbs, paprika and salt.
+1 Grill the corn over medium-high 10–12 minutes, turning, until charred in spots.
+1 Brush with the garlic butter and squeeze lime over.
+* No grill: broil or roast at 425°F for 20 minutes.
+
+# Creamed Corn
+@ Sides · Serves 6 · From scratch
+- 5 cups corn (fresh or frozen)
+- 2 tbsp butter
+- 1 tbsp flour
+- 1 cup milk
+- 2 oz cream cheese (or ¼ cup parmesan)
+- 1 tsp honey, salt and pepper
+- Chives
+1 Cook the corn in the butter 5 minutes.
+1 Stir in the flour, then the milk. Simmer until thick.
+1 Stir in the cream cheese and honey until melted. Blend a third of it for extra creaminess (optional).
+1 Season and top with chives.
+* Add a diced jalapeño for a spicy version.
+
+# Roasted Asparagus with Bacon
+@ Sides · Serves 4 · Wrapped bundles
+- 1 bunch asparagus, trimmed
+- 6 slices bacon
+- 1 tbsp olive oil, pepper
+- Drizzle of honey (optional)
+1 Heat the oven to 400°F.
+1 Divide the asparagus into 6 bundles and wrap each with a slice of bacon.
+1 Place seam-side down on a pan, brush with oil, and season with pepper.
+1 Roast 20–25 minutes until the bacon is crisp. Drizzle with honey.
+
+# Sautéed Peas with Mint
+@ Sides · Serves 4 · Fresh
+- 3 cups frozen peas
+- 1 tbsp butter
+- 2 green onions, sliced
+- 2 tbsp fresh mint, chopped
+- Squeeze of lemon, salt and pepper
+1 Melt the butter and cook the green onions 1 minute.
+1 Add the peas and cook 3–4 minutes until hot.
+1 Stir in the mint and lemon and season.
+
+# Roasted Bell Peppers and Onions
+@ Sides · Serves 4 · Fajita-style
+- 4 bell peppers (mixed colors), sliced
+- 1 large onion, sliced
+- 2 tbsp olive oil
+- 1 tsp chili powder, ½ tsp cumin, ½ tsp garlic powder, 1 tsp salt
+- Juice of 1 lime
+1 Heat the oven to 425°F.
+1 Toss everything except the lime and spread on a sheet pan.
+1 Roast 25 minutes, stirring once, until charred. Squeeze lime over.
+* Use in tacos, fajitas, quesadillas, burrito bowls and omelets.
+
+# Garlic Parmesan Broccoli
+@ Sides · Serves 4 · Oven-roasted
+- 2 heads broccoli, cut in florets
+- 3 tbsp olive oil
+- 4 garlic cloves, minced
+- ½ cup parmesan
+- Salt, pepper and red pepper flakes
+1 Heat the oven to 425°F.
+1 Toss the broccoli with the oil, garlic and seasoning.
+1 Roast 15 minutes, sprinkle with parmesan, and roast 5–8 minutes more until crispy.
+
+# Cheesy Broccoli Casserole
+@ Sides · Serves 8 · Comfort food
+- 6 cups broccoli florets, steamed 3 minutes
+- 2 tbsp butter and 2 tbsp flour
+- 1½ cups milk
+- 2 cups sharp cheddar
+- ½ tsp garlic powder, salt and pepper
+- Topping: ½ cup panko and 2 tbsp parmesan mixed with 1 tbsp melted butter
+1 Heat the oven to 375°F.
+1 Melt the butter, whisk in the flour, then the milk. Simmer until thick. Stir in the cheese and seasoning.
+1 Toss with the broccoli in a baking dish and sprinkle with the topping.
+1 Bake 25 minutes until bubbly and golden.
+
+# Honey Butter Corn
+@ Sides · Serves 4 · Skillet
+- 4 cups corn (fresh or frozen)
+- 2 tbsp butter
+- 1 tbsp honey
+- ½ tsp salt and pinch of cayenne
+- Chives or parsley
+1 Melt the butter in a skillet over medium-high and add the corn.
+1 Cook 6–8 minutes, stirring occasionally, until lightly charred.
+1 Stir in the honey, salt and cayenne and cook 1 minute more. Top with herbs.
+
+# Charro Beans
+@ Sides · Serves 6 · Bacon and jalapeño
+- 6 slices bacon, chopped
+- ½ onion, diced
+- 1–2 jalapeños, diced
+- 3 garlic cloves
+- 2 Roma tomatoes, diced
+- 2 cans (15 oz) pinto beans with their liquid
+- 1 cup chicken broth
+- 1 tsp cumin, ½ tsp oregano, ½ cup cilantro, salt
+1 Cook the bacon until crisp. Add the onion and jalapeño and cook 4 minutes, then the garlic and tomatoes for 3 minutes.
+1 Add the beans, broth and spices. Simmer 20–30 minutes.
+1 Stir in the cilantro and season.
+* Add sliced hot dogs or chorizo for a heartier version.
+
+# Smoky BBQ Baked Beans
+@ Sides · Serves 8 · Sweet and smoky
+- 6 slices bacon, chopped
+- 1 onion, diced
+- 3 cans (15 oz) navy or pinto beans, drained
+- ¾ cup BBQ sauce
+- ¼ cup ketchup
+- 2 tbsp brown sugar or molasses
+- 1 tbsp apple cider vinegar
+- 1 tsp smoked paprika
+1 Heat the oven to 350°F.
+1 Cook the bacon and onion in an oven-safe pot until the bacon is crisp.
+1 Stir in everything else.
+1 Bake uncovered 45–60 minutes until thick and bubbly.
+* Most baked beans have mustard, but this version doesn't need it.
+
+# Cuban Black Beans
+@ Sides · Serves 6 · Garlic and cumin
+- 2 tbsp olive oil
+- 1 onion and 1 green bell pepper, diced
+- 5 garlic cloves
+- 2 tsp cumin, 1 tsp oregano, 1 bay leaf
+- 2 cans (15 oz) black beans with their liquid
+- 1 tbsp red wine vinegar and 1 tsp sugar
+- Salt
+1 Cook the onion and pepper in the oil 6 minutes. Add the garlic and spices for 1 minute.
+1 Add the beans and bay leaf. Simmer 20 minutes, mashing a few beans to thicken.
+1 Stir in the vinegar and sugar and season.
+* Serve with Mojo Pork and white rice.
+
+# Cilantro Lime Black Beans
+@ Sides · Serves 4 · Quick
+- 2 cans (15 oz) black beans, drained
+- 1 tbsp olive oil
+- 2 garlic cloves
+- ½ tsp cumin and ½ tsp salt
+- ¼ cup water
+- Juice of 1 lime and ¼ cup cilantro
+1 Cook the garlic in the oil 30 seconds.
+1 Add the beans, cumin, salt and water and simmer 5 minutes.
+1 Stir in the lime and cilantro.
+
+# Lemon Garlic Chickpeas
+@ Sides · Serves 4 · Crispy pan-fried
+- 2 cans (15 oz) chickpeas, drained and dried well
+- 2 tbsp olive oil
+- 3 garlic cloves, minced
+- ½ tsp smoked paprika and ½ tsp salt
+- Zest and juice of 1 lemon
+- Parsley
+1 Cook the chickpeas in the oil over medium-high 8–10 minutes, shaking the pan, until golden and crisp.
+1 Add the garlic and paprika for 1 minute.
+1 Toss with lemon, salt and parsley.
+
+# Caprese Salad
+@ Sides · Serves 4 · Tomato, mozzarella, basil
+- 3 ripe tomatoes, sliced
+- 8 oz fresh mozzarella, sliced
+- Fresh basil leaves
+- 2 tbsp olive oil
+- Balsamic glaze (simmer ½ cup balsamic vinegar 8–10 minutes until syrupy)
+- Flaky salt and pepper
+1 Alternate the tomato, mozzarella and basil on a platter.
+1 Drizzle with olive oil and balsamic glaze.
+1 Sprinkle with salt and pepper.
+* Use the ripest tomatoes you can find. Balsamic glaze is on your never-had list. It's sweet and tangy.
+
+# Mango Avocado Salad
+@ Sides · Serves 4 · Lime dressing
+- 2 mangoes, diced
+- 2 avocados, diced
+- ¼ red onion, thinly sliced
+- 1 jalapeño, minced
+- ¼ cup cilantro
+- Juice of 2 limes, 1 tbsp olive oil, pinch of chili powder and salt
+1 Gently toss everything together.
+1 Serve right away.
+* Great with fish tacos, shrimp and grilled chicken.
+
+# Strawberry Spinach Salad
+@ Sides · Serves 4 · Pecans, feta, balsamic
+- 6 cups baby spinach
+- 2 cups strawberries, sliced
+- ½ cup pecans, toasted
+- ½ cup feta or goat cheese
+- ¼ red onion, thinly sliced
+- Dressing: 3 tbsp olive oil, 2 tbsp balsamic vinegar, 1 tbsp honey, salt and pepper
+1 Shake the dressing in a jar.
+1 Toss the spinach, strawberries, pecans, cheese and onion.
+1 Dress right before serving.
+* Add grilled chicken or salmon for a meal.
+
+# Pasta Salad
+@ Sides · Serves 8 · Italian-style
+- 1 lb rotini
+- 1 cup cherry tomatoes, halved
+- 1 cup mozzarella pearls
+- ½ cup salami or pepperoni, chopped
+- ½ red onion and 1 bell pepper, diced
+- ½ cup black olives (optional)
+- ¼ cup parmesan
+- Dressing: ½ cup olive oil, ¼ cup red wine vinegar, 1 garlic clove, 1 tsp oregano, ½ tsp basil, 1 tsp honey, salt and pepper
+1 Cook the pasta, rinse under cold water and drain well.
+1 Whisk the dressing.
+1 Toss everything together and chill at least 1 hour.
+* Uses oregano and basil instead of Italian seasoning. Keeps 4 days.
+
+# Black Bean and Corn Salad
+@ Sides · Serves 6 · Mexican-style
+- 2 cans (15 oz) black beans, drained
+- 2 cups corn, charred in a skillet
+- 1 red bell pepper, diced
+- 1 avocado, diced
+- ¼ red onion and 1 jalapeño, diced
+- ½ cup cilantro
+- Dressing: juice of 2 limes, 3 tbsp olive oil, 1 tsp cumin, ½ tsp chili powder, 1 tsp honey, salt
+1 Whisk the dressing.
+1 Toss everything together, adding the avocado last.
+* Also works as a dip with tortilla chips.
+
+# Chopped Greek-Style Salad
+@ Sides · Serves 4 · No cucumber
+- 1 head romaine, chopped
+- 1 cup cherry tomatoes, halved
+- 1 bell pepper, diced
+- ½ red onion, thinly sliced
+- 1 can chickpeas, drained
+- ½ cup feta
+- ¼ cup olives (optional)
+- Dressing: ¼ cup olive oil, 2 tbsp red wine vinegar, juice of ½ lemon, 1 garlic clove, 1 tsp oregano, salt and pepper
+1 Whisk the dressing.
+1 Toss everything together.
+* Add grilled chicken or shrimp for a meal.
+
+# Caesar Salad (Light)
+@ Sides · Serves 4 · Greek yogurt dressing
+- 2 heads romaine, chopped
+- Dressing: ½ cup Greek yogurt, ¼ cup parmesan, juice of 1 lemon, 2 tbsp olive oil, 1 garlic clove, 1 tsp Worcestershire sauce, ½ tsp pepper, pinch of salt
+- Croutons: 2 cups cubed sourdough tossed with 1 tbsp olive oil and garlic powder
+- Extra parmesan
+1 Bake the croutons at 375°F for 10–12 minutes until golden.
+1 Whisk the dressing.
+1 Toss the romaine with the dressing, croutons and extra parmesan.
+* About a third of the calories of regular Caesar, with no mustard or raw egg. Add grilled chicken or shrimp.
+
+# Fruit Salad with Honey Lime
+@ Sides · Serves 8 · Summer
+- 2 cups strawberries, halved
+- 2 cups pineapple, cubed
+- 1 cup blueberries
+- 2 kiwis, sliced
+- 1 mango, cubed
+- 1 cup grapes or watermelon
+- Dressing: 2 tbsp honey, juice and zest of 1 lime, 1 tbsp chopped mint
+1 Whisk the dressing.
+1 Gently toss with the fruit.
+1 Chill 15 minutes before serving.
+
+# Tomato Avocado Salad
+@ Sides · Serves 4 · Cilantro and lime
+- 3 ripe tomatoes (or 2 cups cherry tomatoes), chopped
+- 2 avocados, diced
+- ¼ red onion, thinly sliced
+- ¼ cup cilantro
+- Juice of 1 lime, 1 tbsp olive oil, salt and pepper
+1 Toss everything gently together.
+1 Serve right away.
+
+# Apple Pecan Salad
+@ Sides · Serves 4 · Sweet and crunchy
+- 6 cups mixed greens or spinach
+- 1 apple, thinly sliced
+- ½ cup pecans, toasted (or candied: toss with 1 tbsp maple syrup and bake 8 minutes at 350°F)
+- ¼ cup dried cranberries
+- ½ cup goat cheese or feta
+- Dressing: 3 tbsp olive oil, 1 tbsp apple cider vinegar, 1 tbsp maple syrup, salt and pepper
+1 Shake the dressing in a jar.
+1 Toss the greens, apple, pecans, cranberries and cheese with the dressing.
+
+# Cheddar Bay Biscuits
+@ Sides · Makes 12 · Garlic and cheese
+- 2 cups flour
+- 1 tbsp baking powder, 1 tsp garlic powder, ½ tsp salt
+- 6 tbsp cold butter, cubed
+- 1½ cups sharp cheddar
+- 1 cup milk
+- Topping: 3 tbsp melted butter, ½ tsp garlic powder, 1 tsp parsley
+1 Heat the oven to 450°F and line a sheet pan.
+1 Mix the dry ingredients. Rub in the cold butter until crumbly. Stir in the cheese.
+1 Add the milk and stir just until combined.
+1 Drop 12 scoops onto the pan and bake 10–12 minutes until golden.
+1 Brush with the garlic butter topping right away.
+
+# Homemade Dinner Rolls
+@ Sides · Makes 12 · Soft and buttery
+- 1 cup warm milk
+- 2¼ tsp (1 packet) instant yeast
+- 3 tbsp sugar or honey
+- 1 egg
+- 4 tbsp melted butter, plus more for brushing
+- 3½ cups flour
+- 1 tsp salt
+1 Mix the milk, yeast and sugar. Add the egg, butter, flour and salt.
+1 Knead 6–8 minutes until smooth and slightly tacky.
+1 Let rise covered 1 hour until doubled.
+1 Shape into 12 balls in a greased 9x13 pan. Rise 30–45 minutes.
+1 Bake at 375°F for 18–20 minutes. Brush with butter.
+
+# Honey Butter Cornbread Muffins
+@ Sides · Makes 12 · Sweet
+- 1 batch Cornbread batter (Breads & Baking section)
+- 2 tbsp honey added to the batter
+- Honey butter: 4 tbsp softened butter, 2 tbsp honey, pinch of salt
+1 Heat the oven to 400°F and grease a muffin pan.
+1 Make the cornbread batter with the extra honey and fill the cups ¾ full.
+1 Bake 14–16 minutes until golden.
+1 Mix the honey butter and spread on the warm muffins.
+
+# Garlic Knots
+@ Sides · Makes 16 · From pizza dough
+- 1 batch pizza dough (see Margherita Pizza)
+- 4 tbsp melted butter
+- 4 garlic cloves, minced
+- 2 tbsp parmesan, 1 tbsp parsley, pinch of salt
+1 Heat the oven to 400°F and line a sheet pan.
+1 Divide the dough into 16 pieces, roll each into a 6-inch rope, and tie in a knot.
+1 Bake 12–15 minutes until golden.
+1 Toss the hot knots in the garlic butter, parmesan and parsley.
+* Serve with marinara for dipping.
+
+# Homemade Flour Tortillas
+@ Sides · Makes 10 · Soft
+- 2½ cups all-purpose flour
+- 1 tsp salt and 1 tsp baking powder
+- ⅓ cup butter, oil or lard
+- ¾–1 cup warm water
+1 Mix the flour, salt and baking powder. Rub in the fat.
+1 Stir in the warm water until a soft dough forms. Knead 2 minutes.
+1 Divide into 10 balls, cover, and rest 20 minutes.
+1 Roll each very thin and cook in a hot dry skillet 30–45 seconds per side until puffed with brown spots.
+1 Stack in a towel to keep soft.
+* Resting the dough makes them easy to roll.
+
+# Cheesy Pull-Apart Bread
+@ Sides · Serves 8 · Sourdough
+- 1 round sourdough loaf
+- 6 tbsp melted butter
+- 4 garlic cloves, minced
+- 2 cups mozzarella and ½ cup cheddar
+- 2 tbsp parsley and chives
+1 Heat the oven to 350°F.
+1 Cut the bread in a crosshatch pattern without cutting through the bottom.
+1 Mix the butter and garlic and drizzle into the cuts. Stuff the cheese into the cuts.
+1 Wrap in foil and bake 15 minutes, then unwrap and bake 10 minutes more until melty. Top with herbs.
+
+# Focaccia
+@ Sides · Serves 12 · Rosemary and olive oil
+- 4 cups flour
+- 2 tsp salt
+- 2¼ tsp instant yeast
+- 2 cups warm water
+- ½ cup olive oil, divided
+- Fresh rosemary and flaky salt
+1 Stir the flour, salt, yeast and water into a sticky dough. Cover and refrigerate overnight (or rise 2 hours at room temperature).
+1 Pour ¼ cup oil into a 9x13 pan. Add the dough, turn to coat, and stretch to the corners. Rise 1–2 hours until puffy.
+1 Heat the oven to 425°F. Drizzle with the remaining oil and dimple all over with your fingers.
+1 Top with rosemary and flaky salt and bake 25–30 minutes until golden.
+* Add cherry tomatoes, garlic or parmesan on top. It's the easiest bread to make.
+
+# Baked Mac and Cheese
+@ Sides · Serves 8 · Crispy top
+- 1 batch Homemade Mac and Cheese (Meals section), made with ½ cup extra milk
+- 1 cup extra cheddar
+- Topping: ¾ cup panko, ¼ cup parmesan, 2 tbsp melted butter, ½ tsp smoked paprika
+1 Heat the oven to 375°F.
+1 Pour the mac and cheese into a baking dish and top with the extra cheddar.
+1 Mix the topping and sprinkle over.
+1 Bake 20–25 minutes until bubbly and golden.
+
+# Mexican Street Corn Dip
+@ Sides · Serves 8 · Warm and cheesy
+- 4 cups corn, charred in a skillet with 1 tbsp butter
+- 4 oz cream cheese, softened
+- ¼ cup Greek yogurt
+- 1 cup Monterey Jack or mozzarella
+- ½ cup cotija or feta
+- 1 jalapeño, diced
+- 1 tsp chili powder, juice of 1 lime, cilantro
+1 Heat the oven to 375°F.
+1 Mix everything except a little cotija and cilantro.
+1 Bake in a small dish 20 minutes until bubbly.
+1 Top with the reserved cotija, chili powder and cilantro. Serve with chips.
+
+# Mashed Potato Casserole
+@ Sides · Serves 10 · Make-ahead
+- 1 batch Garlic Mashed Potatoes
+- 4 oz cream cheese, softened
+- 1 cup cheddar
+- 4 slices bacon, crumbled
+- Chives
+1 Heat the oven to 350°F.
+1 Stir the cream cheese and half the cheddar into the mashed potatoes.
+1 Spread in a baking dish, top with the rest of the cheese and bacon.
+1 Bake 25–30 minutes until hot. Top with chives.
+* Assemble a day ahead and bake for 40 minutes from cold. Great for holidays.
+
+# Stuffing
+@ Sides · Serves 10 · Herbs and butter
+- 1 loaf sourdough or crusty bread, cubed and dried overnight (or toasted)
+- 6 tbsp butter
+- 1 onion and 3 celery stalks, diced
+- 3 garlic cloves
+- 1 tbsp fresh thyme, 1 tsp rosemary, 1 tsp sage (optional), ¼ cup parsley
+- 2–2½ cups chicken broth
+- 2 eggs
+- Salt and pepper
+1 Heat the oven to 350°F.
+1 Cook the onion and celery in the butter 8 minutes. Add the garlic and herbs.
+1 Toss with the bread. Whisk the broth and eggs and pour over, stirring until moist.
+1 Spread in a buttered dish. Bake covered 25 minutes, uncover and bake 20 minutes more until crisp on top.
+* Sage is on your never-had list. It's earthy and classic for stuffing. Leave it out if you prefer.
+
+# Cornbread Dressing
+@ Sides · Serves 10 · Southern-style
+- 1 batch Cornbread (Breads & Baking section), baked a day ahead and crumbled
+- 4 slices sourdough or white bread, cubed
+- 4 tbsp butter
+- 1 onion, 3 celery stalks, 1 bell pepper, diced
+- 1 tsp thyme, ½ tsp rosemary, 1 tsp sage (optional)
+- 3 cups chicken broth
+- 2 eggs
+- Salt and pepper
+1 Heat the oven to 375°F.
+1 Cook the vegetables in the butter 8 minutes with the herbs.
+1 Combine with the cornbread and bread. Whisk the broth and eggs and stir in. It should be very moist.
+1 Bake in a greased 9x13 dish 40–45 minutes until set and golden.
+
+# Hush Puppies (Baked)
+@ Sides · Makes 24 · Jalapeño and corn
+- 1 cup cornmeal
+- ½ cup flour
+- 1 tbsp sugar, 2 tsp baking powder, ½ tsp salt, ½ tsp garlic powder
+- ¾ cup buttermilk (or milk with 2 tsp lemon juice)
+- 1 egg and 2 tbsp melted butter
+- ½ cup corn, 1 jalapeño (minced), ¼ cup onion (finely grated)
+1 Heat the oven to 425°F and grease a mini muffin pan.
+1 Mix the dry ingredients, then stir in the wet ingredients and vegetables.
+1 Fill the cups to the top and bake 12–15 minutes until golden.
+* Serve with fish, shrimp, BBQ and honey butter.
+
+# Peruvian Green Sauce (Ají Verde)
+@ Dips & Salsas · Makes about 1½ cups · Creamy jalapeño cilantro
+- 2 cups cilantro (stems are fine)
+- 2–3 jalapeños, roughly chopped (seed for milder)
+- ½ cup mayo, or half mayo and half Greek yogurt
+- ¼ cup cotija or parmesan
+- 2 garlic cloves
+- Juice of 1 lime
+- 2 tbsp olive oil and ½ tsp salt
+1 Blend everything until completely smooth and bright green.
+1 Taste and adjust lime, salt and heat.
+* Amazing on roast chicken, fries, rice, tacos and grain bowls. Keeps 1 week.
+
+# Taquería Avocado Salsa
+@ Dips & Salsas · Makes about 2 cups · Pourable and creamy
+- 4 tomatillos, husked (raw or boiled 5 minutes)
+- 1 ripe avocado
+- 1–2 serranos or jalapeños
+- 1 garlic clove
+- ½ cup cilantro
+- Juice of 1 lime
+- ½ cup water and 1 tsp salt
+1 Blend everything until very smooth and pourable. Add more water if needed.
+1 Taste and adjust salt and lime.
+* The tomatillos keep it from browning as fast as guacamole. Keeps 3–4 days.
+
+# Creamy Cilantro Lime Sauce
+@ Dips & Salsas · Makes about 1 cup · For tacos and bowls
+- ¾ cup Greek yogurt
+- ½ cup cilantro
+- Juice of 2 limes
+- 1 garlic clove
+- ½ jalapeño (optional)
+- 1 tbsp olive oil, ½ tsp salt
+- 2–3 tbsp water to thin
+1 Blend everything until smooth.
+1 Thin with water to a drizzling consistency.
+* Keeps 5 days. Great on fish tacos and burrito bowls.
+
+# Green Chile Sauce
+@ Sauces · Makes about 3 cups · Hatch or Anaheim chiles
+- 1½ cups roasted green chiles, chopped (Hatch, Anaheim or canned)
+- 1 tbsp butter or oil
+- ½ onion, diced, and 3 garlic cloves
+- 2 tbsp flour
+- 2 cups chicken broth
+- 1 tsp cumin, ½ tsp oregano, salt
+1 Cook the onion in the butter 5 minutes. Add the garlic and spices.
+1 Stir in the flour 1 minute, then whisk in the broth.
+1 Add the chiles and simmer 15 minutes until thickened. Blend partly if you want it smoother.
+* Pour over burritos, enchiladas, eggs and potatoes. Freezes well.
+
+# Jalapeño Cilantro Crema
+@ Dips & Salsas · Makes about 1 cup · Cool and spicy
+- 1 cup Greek yogurt or sour cream
+- 1 jalapeño, seeded (or roasted for smoky flavor)
+- ¼ cup cilantro
+- Juice of 1 lime
+- ½ tsp garlic powder and ½ tsp salt
+1 Blend everything until smooth.
+1 Chill 30 minutes.
+* Drizzle on tacos, chili, nachos and quesadillas.
+
+# Green Goddess Dressing
+@ Dips & Salsas · Makes about 1½ cups · Herby and creamy
+- ¾ cup Greek yogurt
+- ¼ cup mayo
+- 1 cup mixed herbs (basil, parsley, chives, dill)
+- 2 green onions
+- 1 garlic clove
+- Juice of 1 lemon
+- 2 tbsp olive oil, ½ tsp salt
+1 Blend everything until smooth and green.
+1 Thin with water for a dressing, or keep thick for a dip.
+* Great on salads, as a veggie dip, or on chicken and salmon. Keeps 1 week.
+
+# Chimichurri
+@ Sauces · Makes about 1 cup · Parsley and garlic
+- 1 cup flat-leaf parsley, finely chopped
+- ¼ cup cilantro (optional)
+- 4 garlic cloves, minced
+- ½ cup olive oil
+- 3 tbsp red wine vinegar
+- 1 tsp dried oregano
+- ½ tsp red pepper flakes, ½ tsp salt
+1 Chop the herbs and garlic finely by hand (or pulse briefly).
+1 Stir in the oil, vinegar, oregano, pepper flakes and salt.
+1 Let sit 20 minutes before using.
+* For steak, chicken, shrimp, eggs, potatoes and bread. Keeps 1 week in the fridge.
+
+# Basil Pesto
+@ Sauces · Makes about 1 cup · Freezer-friendly
+- 2 cups packed fresh basil
+- ½ cup parmesan
+- ⅓ cup pine nuts or walnuts, toasted
+- 2 garlic cloves
+- Juice of ½ lemon
+- ½ cup olive oil
+- ½ tsp salt
+1 Pulse the basil, nuts, garlic and parmesan in a food processor.
+1 Stream in the olive oil while running. Add the lemon and salt.
+* Freeze in an ice cube tray, then pop the cubes into a bag. Press plastic onto the surface in the fridge to keep it green.
+
+# Cilantro Pesto
+@ Sauces · Makes about 1 cup · With pepitas and lime
+- 2 cups cilantro
+- ⅓ cup pepitas (pumpkin seeds), toasted
+- ¼ cup cotija or parmesan
+- 1 jalapeño (optional)
+- 2 garlic cloves
+- Juice of 1 lime
+- ½ cup olive oil, ½ tsp salt
+1 Pulse everything except the oil in a food processor.
+1 Stream in the oil until smooth.
+* Toss with pasta and shrimp, spread on tacos, or drizzle on grilled corn.
+
+# Classic Yellow Queso
+@ Dips & Salsas · Makes about 3 cups · Restaurant-style
+- 8 oz mild yellow cheddar and 4 oz Monterey Jack, shredded from blocks
+- 1 tbsp cornstarch
+- 1 can (12 oz) evaporated milk
+- 1 tbsp butter
+- 1 can (10 oz) diced tomatoes with green chiles, drained
+- ½ tsp cumin, ½ tsp chili powder, ¼ tsp garlic powder
+1 Toss the cheese with the cornstarch.
+1 Warm the evaporated milk and butter over medium-low until steaming.
+1 Add the cheese a handful at a time, stirring until smooth.
+1 Stir in the tomatoes and spices.
+* Evaporated milk keeps it silky without processed cheese. Never let it boil.
+
+# White Queso Blanco
+@ Dips & Salsas · Makes about 3 cups · Green chiles
+- 8 oz Monterey Jack and 6 oz white cheddar, shredded from blocks
+- 1 tbsp cornstarch
+- 1¼ cups whole milk
+- 2 tbsp butter
+- ½ small onion, 1 jalapeño and 2 garlic cloves, minced
+- ½ cup roasted green chiles, chopped
+- ½ tsp cumin, ¼ tsp garlic powder, pinch of cayenne, salt
+1 Toss the cheese with the cornstarch.
+1 Cook the onion and jalapeño in the butter 4 minutes, then the garlic for 30 seconds.
+1 Add the milk and heat until steaming.
+1 On low, add the cheese a handful at a time. Stir in the chiles and spices.
+
+# Queso Fundido
+@ Dips & Salsas · Serves 6 · Melted cheese with chorizo
+- 6 oz fresh Mexican chorizo
+- ½ onion, diced
+- 1 roasted poblano or 2 jalapeños, diced
+- 12 oz Oaxaca cheese (or mozzarella and Monterey Jack), shredded
+- Cilantro and warm tortillas or chips
+1 Heat the oven to 425°F.
+1 Brown the chorizo in a cast iron skillet. Add the onion and peppers and cook 4 minutes. Drain the fat.
+1 Spread the cheese over the top.
+1 Bake 10–12 minutes until bubbly and melted. Top with cilantro and serve right away.
+* It's meant to be stretchy, not smooth. Scoop with tortillas.
+
+# Beef and Bean Queso
+@ Dips & Salsas · Serves 10 · Hearty
+- 1 batch Classic Yellow Queso
+- ½ lb ground beef, browned with 1 tsp chili powder and ½ tsp cumin
+- 1 cup refried beans
+- Pico de gallo and cilantro
+1 Make the queso.
+1 Stir in the seasoned beef and the refried beans until hot.
+1 Top with pico and cilantro.
+* Keep warm in a small slow cooker for parties.
+
+# Bacon Jalapeño Queso
+@ Dips & Salsas · Makes about 3½ cups · Smoky
+- 1 batch White Queso Blanco or Classic Yellow Queso
+- 6 slices bacon, cooked crisp and crumbled
+- 2 jalapeños, charred and diced
+- ½ tsp smoked paprika
+1 Make the queso, using 1 tbsp bacon fat in place of the butter.
+1 Stir in most of the bacon, the jalapeños and smoked paprika.
+1 Top with the rest of the bacon.
+
+# Pimento Cheese
+@ Dips & Salsas · Makes about 2 cups · Southern spread
+- 8 oz sharp cheddar, finely shredded
+- 2 oz cream cheese, softened
+- ⅓ cup mayo
+- 1 jar (4 oz) pimentos or roasted red peppers, drained and diced
+- ½ tsp garlic powder, ¼ tsp smoked paprika, pinch of cayenne
+- 1 jalapeño, minced (optional)
+1 Mix the cream cheese and mayo until smooth.
+1 Stir in everything else.
+1 Chill 1 hour.
+* Spread on crackers, celery or sandwiches, or melt in a grilled cheese.
+
+# Hot Spinach Dip
+@ Dips & Salsas · Serves 8 · No artichoke
+- 10 oz frozen spinach, thawed and squeezed dry
+- 8 oz cream cheese, softened
+- ½ cup Greek yogurt
+- 1 cup mozzarella and ½ cup parmesan
+- 3 garlic cloves, minced
+- ¼ tsp red pepper flakes, salt and pepper
+1 Heat the oven to 375°F.
+1 Mix everything, saving some mozzarella for the top.
+1 Spread in a small dish, top with cheese, and bake 20–25 minutes until bubbly.
+* Squeeze the spinach really dry so the dip isn't watery.
+
+# Jalapeño Popper Dip
+@ Dips & Salsas · Serves 8 · Bacon and cheddar
+- 8 oz cream cheese, softened
+- ½ cup Greek yogurt or sour cream
+- 1½ cups cheddar
+- 4 jalapeños, diced (seeded for milder)
+- 6 slices bacon, crumbled
+- ½ tsp garlic powder
+- Topping: ½ cup panko and 2 tbsp parmesan mixed with 1 tbsp melted butter
+1 Heat the oven to 375°F.
+1 Mix everything except the topping and spread in a baking dish.
+1 Sprinkle with the topping and bake 20 minutes until golden and bubbly.
+
+# Cheesy Bean Dip
+@ Dips & Salsas · Serves 8 · Baked
+- 2 cups refried beans (homemade or canned)
+- 4 oz cream cheese, softened
+- ½ cup salsa
+- 1 tsp chili powder and ½ tsp cumin
+- 1½ cups cheddar and Monterey Jack
+- Green onion and jalapeño
+1 Heat the oven to 375°F.
+1 Mix the beans, cream cheese, salsa and spices with half the cheese.
+1 Spread in a dish, top with the rest of the cheese, and bake 20 minutes.
+1 Top with green onion and jalapeño.
+
+# Restaurant-Style Blender Salsa
+@ Dips & Salsas · Makes about 3 cups · Like chips and salsa night
+- 1 can (28 oz) whole tomatoes, drained (save the juice)
+- 1 can (10 oz) diced tomatoes with green chiles
+- ¼ white onion
+- 1 garlic clove
+- 1–2 jalapeños
+- ½ cup cilantro
+- Juice of 1 lime, 1 tsp salt, ½ tsp cumin, ½ tsp sugar
+1 Put everything in a blender.
+1 Pulse 8–10 times until well chopped but not smooth. Add saved tomato juice if it's too thick.
+1 Chill 1 hour.
+* Keeps 1 week.
+
+# Charred Salsa Roja
+@ Dips & Salsas · Makes about 2 cups · Smoky
+- 5 Roma tomatoes
+- ½ white onion, in thick slices
+- 3 garlic cloves, unpeeled
+- 2 jalapeños or serranos
+- ¼ cup cilantro
+- Juice of 1 lime and 1 tsp salt
+1 Broil or dry-roast the tomatoes, onion, garlic and chiles until blackened in spots, 10–12 minutes, turning.
+1 Peel the garlic and stem the chiles.
+1 Blend everything until mostly smooth.
+
+# Strawberry Jalapeño Salsa
+@ Dips & Salsas · Makes about 2 cups · Sweet and spicy
+- 2 cups strawberries, diced
+- 1 jalapeño, minced
+- ¼ red onion, finely diced
+- ¼ cup cilantro or mint
+- Juice of 1 lime
+- 1 tsp honey and a pinch of salt
+1 Gently mix everything.
+1 Rest 15 minutes.
+* Serve with cinnamon chips, on grilled chicken or over cream cheese.
+
+# Peach Salsa
+@ Dips & Salsas · Makes about 3 cups · Summer
+- 3 ripe peaches, diced
+- ½ red bell pepper, diced
+- ¼ red onion, finely diced
+- 1 jalapeño, minced
+- ¼ cup cilantro
+- Juice of 1 lime, pinch of salt
+1 Mix everything and rest 15 minutes.
+* Great on pork, salmon and fish tacos.
+
+# Corn Salsa
+@ Dips & Salsas · Makes about 3 cups · Chipotle-style
+- 3 cups corn (fresh, frozen or charred)
+- ¼ red onion, finely diced
+- 1 jalapeño or ½ poblano, minced
+- ¼ cup cilantro
+- Juice of 2 limes
+- ½ tsp salt
+1 Mix everything together.
+1 Rest 15 minutes.
+* Charring the corn in a hot skillet first adds sweetness.
+
+# Watermelon Salsa
+@ Dips & Salsas · Makes about 3 cups · Fresh
+- 3 cups watermelon, finely diced
+- 1 jalapeño, minced
+- ¼ red onion, finely diced
+- ¼ cup mint or cilantro
+- Juice of 1 lime and a pinch of salt
+1 Mix everything right before serving.
+* Drain off extra juice. Great with fish, shrimp and chips.
+
+# Black Bean Salsa
+@ Dips & Salsas · Makes about 4 cups · Hearty
+- 1 can (15 oz) black beans, drained
+- 1 cup corn
+- 1 cup tomatoes, diced
+- ½ red bell pepper and ¼ red onion, diced
+- 1 jalapeño, minced
+- ¼ cup cilantro
+- Juice of 2 limes, 1 tbsp olive oil, ½ tsp cumin, ½ tsp salt
+1 Mix everything.
+1 Chill 30 minutes.
+* Keeps 4 days. Scoop with chips or spoon over chicken.
+
+# Homemade Ranch Dip
+@ Dips & Salsas · Makes about 1½ cups · From scratch
+- 1 cup Greek yogurt or sour cream
+- ⅓ cup mayo
+- 1 tsp dried dill and 1 tsp dried parsley (or 1 tbsp fresh each)
+- 1 tsp chives
+- ½ tsp garlic powder and ½ tsp onion powder
+- ½ tsp salt and ¼ tsp pepper
+- Squeeze of lemon
+1 Stir everything together.
+1 Chill 30 minutes.
+* Thin with milk or buttermilk for dressing. Keeps 1 week.
+
+# French Onion Dip
+@ Dips & Salsas · Makes about 2 cups · Caramelized onions
+- 2 large yellow onions, finely diced
+- 2 tbsp butter
+- ½ tsp salt
+- 1 cup Greek yogurt or sour cream
+- 4 oz cream cheese, softened
+- ½ tsp garlic powder and 1 tsp Worcestershire sauce
+- Chives
+1 Cook the onions in the butter with the salt over medium-low 30–40 minutes until deep golden brown. Cool.
+1 Mix the yogurt, cream cheese, garlic powder and Worcestershire.
+1 Stir in the onions and chill 1 hour. Top with chives.
+* The slow-cooked onions are what make it taste amazing. Serve with chips or veggies.
+
+# Bacon Ranch Dip
+@ Dips & Salsas · Makes about 2 cups · Party favorite
+- 1 batch Homemade Ranch Dip
+- 6 slices bacon, crumbled
+- ½ cup sharp cheddar, finely shredded
+- 2 green onions
+1 Make the ranch dip and stir in the bacon, cheese and green onions.
+1 Chill 30 minutes.
+
+# Whipped Feta Dip
+@ Dips & Salsas · Serves 6 · With hot honey
+- 8 oz feta
+- 4 oz cream cheese or ½ cup Greek yogurt
+- 2 tbsp olive oil
+- Juice of ½ lemon and 1 garlic clove
+- Hot honey for drizzling
+- Red pepper flakes and fresh mint or thyme
+1 Blend the feta, cream cheese, oil, lemon and garlic until whipped and smooth.
+1 Spread in a shallow bowl.
+1 Drizzle with hot honey, olive oil and pepper flakes. Top with herbs.
+* Serve with warm pita, sourdough or veggies.
+
+# Roasted Red Pepper Dip
+@ Dips & Salsas · Makes about 1½ cups · Smoky
+- 1 jar (12 oz) roasted red peppers, drained
+- ½ cup walnuts, toasted
+- ⅓ cup feta or 2 oz cream cheese
+- 1 garlic clove
+- 1 tsp smoked paprika, ½ tsp cumin
+- Juice of ½ lemon, 2 tbsp olive oil, salt
+1 Blend everything until smooth.
+1 Chill 30 minutes.
+* Great with pita chips, veggies and on sandwiches.
+
+# Hot Crab Dip
+@ Dips & Salsas · Serves 8 · Old Bay
+- 8 oz lump crab meat
+- 8 oz cream cheese, softened
+- ¼ cup mayo and ¼ cup Greek yogurt
+- 1 cup cheddar or Monterey Jack
+- 1½ tsp Old Bay
+- 1 tsp Worcestershire sauce
+- Juice of ½ lemon and 2 green onions
+1 Heat the oven to 375°F.
+1 Mix everything except a little cheese and Old Bay. Gently fold in the crab.
+1 Spread in a dish, top with the rest of the cheese and a sprinkle of Old Bay.
+1 Bake 20–25 minutes until bubbly. Serve with crackers or toasted bread.
+
+# Lemon Garlic Aioli
+@ Dips & Salsas · Makes about ¾ cup · For fries
+- ½ cup mayo
+- ¼ cup Greek yogurt
+- 2 garlic cloves, grated
+- Zest and juice of ½ lemon
+- Pinch of salt and pepper
+1 Stir everything together.
+1 Chill 30 minutes.
+* Add 1 tsp smoked paprika or a little hot honey for variations.
+
+# Comeback Sauce
+@ Dips & Salsas · Makes about 1 cup · Southern, no mustard
+- ½ cup mayo
+- ¼ cup ketchup
+- 2 tbsp chili sauce or sweet chili sauce
+- 1 tsp Worcestershire sauce
+- 1 tsp hot sauce
+- ½ tsp garlic powder, ½ tsp onion powder, ½ tsp smoked paprika
+- Squeeze of lemon
+1 Whisk everything together.
+1 Chill 1 hour.
+* For fries, fried chicken, burgers, shrimp and onion rings.
+
+# Roasted Garlic Hummus
+@ Dips & Salsas · Makes about 2 cups · Extra garlicky
+- 1 head garlic
+- 1 can (15 oz) chickpeas, drained
+- ⅓ cup tahini
+- Juice of 1 lemon
+- 2 tbsp olive oil, ½ tsp cumin, ½ tsp salt
+- 3–4 tbsp ice water
+1 Cut the top off the garlic, drizzle with oil, wrap in foil and roast at 400°F for 40 minutes. Squeeze out the cloves.
+1 Blend the tahini and lemon 1 minute.
+1 Add the roasted garlic, chickpeas, oil and spices and blend 2–3 minutes, adding ice water until smooth.
+
+# Roasted Red Pepper Hummus
+@ Dips & Salsas · Makes about 2 cups · Smoky sweet
+- 1 can (15 oz) chickpeas, drained
+- ½ cup roasted red peppers
+- ¼ cup tahini
+- Juice of 1 lemon and 1 garlic clove
+- 1 tsp smoked paprika, ½ tsp cumin, ½ tsp salt
+- 2 tbsp olive oil
+1 Blend the tahini and lemon 1 minute.
+1 Add everything else and blend 2–3 minutes until very smooth.
+
+# Jalapeño Cilantro Hummus
+@ Dips & Salsas · Makes about 2 cups · Spicy
+- 1 can (15 oz) chickpeas, drained
+- 1–2 jalapeños
+- ½ cup cilantro
+- ¼ cup tahini
+- Juice of 1 lime and 1 garlic clove
+- ½ tsp cumin, ½ tsp salt, 2 tbsp olive oil
+- 2–3 tbsp ice water
+1 Blend the tahini and lime 1 minute.
+1 Add everything else and blend until smooth and green.
+
+# White Bean Rosemary Dip
+@ Dips & Salsas · Makes about 1½ cups · Tuscan
+- 1 can (15 oz) cannellini beans, drained
+- 2 garlic cloves
+- 1 tsp fresh rosemary
+- Juice of ½ lemon
+- ¼ cup olive oil
+- ¼ cup parmesan, ½ tsp salt, pinch of red pepper flakes
+1 Blend everything until smooth.
+1 Drizzle with olive oil and serve with sourdough toast or crackers.
+
+# Black Bean Dip
+@ Dips & Salsas · Makes about 2 cups · Lime and cumin
+- 2 cans (15 oz) black beans, drained (save some liquid)
+- 2 garlic cloves
+- 1 jalapeño
+- Juice of 1 lime
+- 1 tsp cumin, ½ tsp chili powder, ½ tsp salt
+- 2 tbsp cilantro and queso fresco for topping
+1 Blend everything except the toppings, adding bean liquid until creamy.
+1 Warm it or serve cold, topped with queso fresco and cilantro.
+
+# Refried Bean Dip
+@ Dips & Salsas · Serves 8 · Layered
+- 2 cups refried beans
+- 1 cup Greek yogurt or sour cream mixed with 1 tsp taco seasoning
+- 1 cup salsa or pico de gallo
+- 1 cup guacamole
+- 1½ cups cheddar
+- Green onion, jalapeños and tomatoes
+1 Spread the beans in a dish (warm them first for a warm dip).
+1 Layer the yogurt, guacamole, salsa and cheese.
+1 Top with green onion, jalapeños and tomatoes.
+* Homemade refried beans: mash 2 cans of pinto beans in a pan with 1 tbsp oil, garlic, cumin and a splash of the bean liquid.
+
+# Homemade Alfredo Sauce
+@ Sauces · Makes about 2 cups · Garlic parmesan
+- 3 tbsp butter
+- 4 garlic cloves, minced
+- 1 tbsp flour
+- 1½ cups milk (or 1 cup half-and-half for richer)
+- 1 cup finely grated parmesan
+- Pinch of nutmeg, salt and pepper
+1 Melt the butter and cook the garlic 1 minute.
+1 Whisk in the flour, then the milk. Simmer 3–4 minutes until thick.
+1 Off the heat, whisk in the parmesan and nutmeg. Season.
+* Enough for 12 oz pasta. Thin with pasta water. Reheat gently with a splash of milk.
+
+# Garlic Butter Sauce
+@ Sauces · Makes about ½ cup · For steak, shrimp, pasta
+- 6 tbsp butter
+- 6 garlic cloves, minced
+- 1 tbsp parsley
+- ½ tsp red pepper flakes (optional)
+- Squeeze of lemon and pinch of salt
+1 Melt the butter over medium-low.
+1 Add the garlic and cook 1–2 minutes until fragrant, not brown.
+1 Stir in the parsley, pepper flakes, lemon and salt.
+* Spoon over steak, shrimp, corn, potatoes or bread.
+
+# Lemon Butter Sauce
+@ Sauces · Makes about ½ cup · For fish
+- ¼ cup chicken broth
+- Juice of 1 lemon and zest of ½ lemon
+- 1 garlic clove, minced
+- 5 tbsp cold butter, cubed
+- 1 tbsp dill or parsley, salt
+1 Simmer the broth, lemon juice and garlic 2 minutes until slightly reduced.
+1 Lower the heat and whisk in the butter one cube at a time until creamy.
+1 Stir in the zest, herbs and salt. Serve right away.
+* Don't let it boil after adding the butter, or it separates.
+
+# Red Enchilada Sauce
+@ Sauces · Makes about 2½ cups · Mild, from scratch
+- 2 tbsp oil
+- 2 tbsp flour
+- 3 tbsp chili powder
+- 1 tsp cumin, ½ tsp garlic powder, ½ tsp onion powder, ½ tsp oregano
+- 2 tbsp tomato paste
+- 2 cups chicken broth
+- 1 tsp apple cider vinegar and ½ tsp salt
+1 Heat the oil, whisk in the flour and spices, and cook 1 minute.
+1 Whisk in the tomato paste, then the broth.
+1 Simmer 10 minutes until slightly thick. Stir in the vinegar and salt.
+* Much better than canned. Freezes 3 months.
+
+# Tikka Masala Sauce
+@ Sauces · Makes about 3 cups · Creamy tomato curry
+- 2 tbsp butter
+- 1 onion, finely diced
+- 4 garlic cloves and 1 tbsp grated ginger
+- 2 tsp garam masala, 1 tsp cumin, 1 tsp turmeric, 1 tsp smoked paprika, ½ tsp chili powder
+- 1 can (15 oz) tomato sauce
+- ¾ cup heavy cream or coconut milk
+- 1 tsp honey, salt and cilantro
+1 Cook the onion in the butter 6 minutes. Add the garlic, ginger and spices for 1 minute.
+1 Add the tomato sauce and simmer 15 minutes.
+1 Stir in the cream and honey and simmer 5 minutes. Blend smooth if you like.
+1 Add cooked chicken or shrimp and serve with rice.
+* Garam masala is on your never-had list. It's a warm blend of cinnamon, cumin and pepper, not spicy hot.
+
+# Peanut Sauce
+@ Sauces · Makes about 1 cup · For noodles and chicken
+- ⅓ cup peanut butter
+- 2 tbsp soy sauce
+- 1 tbsp honey
+- 1 tbsp rice vinegar or lime juice
+- 1 garlic clove and 1 tsp grated ginger
+- ½ tsp red pepper flakes or sriracha
+- 3–5 tbsp warm water
+1 Whisk everything together, adding warm water until smooth and pourable.
+* For noodles, chicken skewers, spring rolls and salads. Keeps 1 week.
+
+# Sesame Ginger Sauce
+@ Sauces · Makes about ¾ cup · Stir-fry and salads
+- ¼ cup soy sauce
+- 2 tbsp rice vinegar
+- 1 tbsp honey
+- 1 tbsp sesame oil
+- 2 tbsp neutral oil
+- 1 tbsp grated ginger and 1 garlic clove
+- 1 tsp sesame seeds
+1 Shake everything in a jar.
+* Use as a dressing, marinade or stir-fry sauce. Keeps 2 weeks.
+
+# Sweet BBQ Sauce
+@ Sauces · Makes about 2 cups · Kansas City-style
+- 1½ cups ketchup
+- ⅓ cup brown sugar
+- 2 tbsp honey
+- ¼ cup apple cider vinegar
+- 1 tbsp Worcestershire sauce
+- 1 tsp smoked paprika, 1 tsp garlic powder, 1 tsp onion powder, ½ tsp chili powder, ½ tsp salt
+1 Simmer everything 15–20 minutes, stirring, until thick.
+* No mustard. Keeps 3 weeks in the fridge.
+
+# Smoky BBQ Sauce
+@ Sauces · Makes about 2 cups · Chipotle and molasses
+- 1½ cups ketchup
+- 2 tbsp molasses and 2 tbsp brown sugar
+- ¼ cup apple cider vinegar
+- 1–2 chipotles in adobo, minced
+- 2 tsp smoked paprika
+- 1 tsp garlic powder, 1 tsp onion powder, ½ tsp cumin
+- 1 tbsp Worcestershire sauce
+1 Simmer everything 20 minutes, stirring, until thick.
+1 Blend smooth if you like.
+* No mustard. Keeps 3 weeks.
+
+# Carolina Vinegar BBQ Sauce
+@ Sauces · Makes about 1½ cups · Tangy, for pulled pork
+- 1 cup apple cider vinegar
+- ¼ cup ketchup
+- 2 tbsp brown sugar
+- 1 tsp red pepper flakes
+- 1 tsp salt and ½ tsp black pepper
+- ½ tsp smoked paprika
+1 Simmer everything 5 minutes until the sugar dissolves.
+1 Cool. It's thin, meant to soak into pulled pork.
+* This is the eastern-style version. The South Carolina style uses mustard, so it's left out.
+
+# Hot Honey
+@ Sauces · Makes about 1 cup · Drizzle on everything
+- 1 cup honey
+- 1–2 tbsp red pepper flakes (or 2–3 dried chiles)
+- 1 tsp apple cider vinegar
+1 Warm the honey and pepper flakes over low heat 5 minutes. Don't boil.
+1 Steep off the heat 30 minutes, then stir in the vinegar.
+1 Strain if you want it smooth.
+* For pizza, chicken, biscuits, salmon, feta and cornbread. Keeps months at room temperature.
+
+# Homemade Hot Sauce
+@ Sauces · Makes about 1½ cups · Jalapeño or habanero
+- 10 jalapeños or 6 habaneros (or a mix), stemmed
+- 4 garlic cloves
+- ½ small onion
+- 1 cup white or apple cider vinegar
+- ½ cup water
+- 1 tsp salt and 1 tbsp honey
+1 Simmer everything 15 minutes until soft.
+1 Blend until very smooth. Strain for a thinner sauce.
+1 Pour into a bottle or jar.
+* Wear gloves with habaneros. Keeps 3 months in the fridge.
+
+# Hot Honey BBQ Glaze
+@ Sauces · Makes about 1 cup · Sweet heat
+- ½ cup Sweet or Smoky BBQ Sauce
+- ¼ cup Hot Honey
+- 1 tbsp apple cider vinegar
+- 1 tbsp butter
+1 Simmer everything 3 minutes.
+1 Brush on chicken, ribs, pork chops or salmon in the last few minutes of cooking.
+
+# Bourbon Glaze
+@ Sauces · Makes about 1 cup · For pork and salmon
+- ¼ cup bourbon (or apple juice)
+- ⅓ cup brown sugar
+- ¼ cup soy sauce
+- 2 tbsp apple cider vinegar
+- 2 garlic cloves and ½ tsp grated ginger
+- 1 tsp cornstarch mixed with 1 tbsp water
+1 Simmer everything except the cornstarch 5 minutes so the alcohol cooks off.
+1 Stir in the cornstarch mix and simmer until thick and glossy.
+
+# Cajun Cream Sauce
+@ Sauces · Makes about 2 cups · For shrimp and chicken
+- 2 tbsp butter
+- 3 garlic cloves
+- 1 tbsp flour
+- 1½ cups milk or half-and-half
+- 2 tsp Cajun seasoning and ½ tsp smoked paprika
+- ½ cup parmesan
+- Green onion
+1 Melt the butter and cook the garlic 1 minute.
+1 Whisk in the flour, then the milk and seasonings. Simmer until thick.
+1 Stir in the parmesan and green onion.
+* Toss with pasta, or spoon over blackened chicken, shrimp or fish.
+
+# Garlic Parmesan Wing Sauce
+@ Sauces · Makes about ¾ cup · Not buffalo
+- 6 tbsp butter
+- 5 garlic cloves, minced
+- ½ cup parmesan
+- 1 tsp parsley, ½ tsp black pepper, pinch of salt
+- Squeeze of lemon
+1 Melt the butter and cook the garlic 1–2 minutes.
+1 Stir in the parsley, pepper, salt and lemon.
+1 Toss with hot wings, tenders or fries, then sprinkle with the parmesan.
+* For wings: bake at 425°F for 45 minutes, flipping once, after tossing with 1 tbsp baking powder and salt for extra crispiness.
+
+# Mango Habanero Glaze
+@ Sauces · Makes about 1½ cups · Wings and shrimp
+- 1 ripe mango, diced
+- 1–2 habaneros, seeded
+- 2 garlic cloves
+- ⅓ cup honey
+- ¼ cup apple cider vinegar
+- Juice of 1 lime and ½ tsp salt
+1 Blend everything until smooth.
+1 Simmer 10 minutes until thick.
+* Wear gloves with habaneros. Toss with wings, shrimp or chicken.
+
+# Homemade Ketchup
+@ Sauces · Makes about 2 cups · Less sugar
+- 1 can (6 oz) tomato paste
+- 1 can (15 oz) tomato sauce
+- ¼ cup apple cider vinegar
+- 3 tbsp honey or brown sugar
+- ½ tsp onion powder, ½ tsp garlic powder, ½ tsp salt
+- Pinch of cinnamon and cloves
+1 Simmer everything 15–20 minutes, stirring, until thick.
+1 Blend smooth and cool.
+* About half the sugar of store-bought. Keeps 3 weeks.
+
+# Steak Sauce
+@ Sauces · Makes about 1 cup · Tangy, homemade
+- ½ cup ketchup
+- 2 tbsp Worcestershire sauce
+- 2 tbsp balsamic vinegar
+- 2 tbsp orange juice
+- 1 tbsp soy sauce
+- 2 tbsp raisins
+- 1 garlic clove and ½ tsp black pepper
+1 Simmer everything 10 minutes until the raisins are plump.
+1 Blend smooth.
+* Made without mustard. Keeps 1 month.
+</script>
+<!--
+Taste profiles, one line per recipe:  Title | Sweet Heat Savory Tangy Rich (0-5) | what it tastes like
+-->
+<script type="text/plain" id="taste">
+Chorizo Bandito Queso|1 3 5 1 5|Smoky, cheesy, porky, medium heat
+Smoked Queso|1 2 5 1 5|Wood-smoked, gooey, mellow chile warmth
+Pico de Gallo|1 2 2 4 0|Fresh, crisp, limey, bright
+Roasted Salsa Verde|1 2 2 5 0|Tart, charred, herby
+Chipotle Salsa|1 3 3 3 0|Smoky, deep, tomatoey
+Mango Habanero Salsa|4 4 1 3 0|Juicy, tropical, fiery
+Pineapple Salsa|4 2 1 3 0|Sweet, zesty, refreshing
+Classic Guacamole|0 1 3 3 4|Creamy, limey, buttery
+Bacon Jalapeño Guacamole|0 2 4 3 4|Creamy, smoky, salty crunch
+Jalapeño Ranch|1 2 3 3 3|Cool, herby, gentle kick
+Strawberry Pineapple Jam|5 0 0 3 0|Bright berry, tropical, sunny
+Strawberry Mango Jam|5 0 0 2 0|Lush, fruity, mellow
+Strawberry Blueberry Jam|5 0 0 2 0|Classic berry, jammy, deep
+Peach Raspberry Jam|5 0 0 3 0|Summery, floral, tart finish
+Mango Pineapple Lime Jam|5 0 0 3 0|Tropical, zesty, bright
+Blackberry Apple Jam|4 0 0 3 0|Dark berry, earthy-sweet, tart
+Pineapple Habanero Jam|4 4 0 3 0|Sweet heat, tropical, punchy
+Mango Jalapeño Jam|4 3 0 3 0|Fruity, green chile warmth
+Hot Pepper Jelly|4 3 0 3 0|Sweet, peppery, vinegary zing
+Cherry Chipotle Jam|4 2 1 2 0|Dark cherry, smoky warmth
+Apple Butter|4 0 0 1 1|Spiced, cinnamon, like apple pie
+Bacon Onion Jam|4 0 5 2 3|Smoky, caramelized, sweet-salty
+Egg Muffin Cups|0 0 4 0 2|Eggy, cheesy, veggie-packed
+Chia Pudding|3 0 0 0 2|Creamy, vanilla, lightly sweet
+Veggie Egg Scramble|0 0 4 0 2|Soft eggs, fresh veggies, salty feta
+Berry Protein Smoothie|4 0 0 2 1|Berry, creamy, tangy yogurt
+Healthy Breakfast Tacos|0 2 4 2 2|Hearty, fresh salsa, earthy beans
+Carne Asada|1 1 5 3 2|Charred beef, citrus, garlic
+Pork Carnitas|1 1 5 2 4|Crispy edges, juicy, orange-garlic
+Burrito Bowls|1 2 4 2 2|Hearty, fresh, Tex-Mex
+Mexican Rice|0 1 4 1 1|Toasty, tomatoey, comforting
+Breakfast Burritos|0 2 5 0 4|Spiced chorizo, cheesy, filling
+Lentil Soup|0 0 4 2 1|Earthy, hearty, lemony finish
+Stir-Fry with Homemade Sauce|2 1 4 1 1|Sweet-salty, garlicky, ginger
+Stuffed Bell Peppers|1 1 4 1 3|Cheesy, meaty, tomatoey
+Veggie Frittata|0 0 4 0 2|Eggy, cheesy, fresh veggies
+Chicken Fajita Bowls|1 2 4 2 1|Smoky peppers, limey, spiced
+Sheet-Pan Chicken and Vegetables|0 0 4 1 2|Roasty, herby, garlicky
+Baked Salmon with Lemon Herb Sauce|0 0 3 3 3|Buttery fish, bright lemon-dill
+Fish Tacos with Cabbage Slaw|1 2 3 3 1|Light, crunchy, smoky-limey
+Shrimp and Vegetable Skewers|0 1 4 2 1|Smoky, garlicky, charred
+Lemon Garlic Chicken with Quinoa|0 0 4 3 1|Lemony, garlicky, clean
+Grain Bowls|1 0 3 2 2|Fresh, hearty, honey-lemon
+Whole Wheat Pasta Primavera|0 1 3 2 2|Light, lemony, veggie-packed
+Sourdough Bread|0 0 2 3 0|Crusty, chewy, mildly sour
+Cornbread|3 0 1 1 3|Buttery, lightly sweet, crumbly
+Jalapeño Cheddar Cornbread|2 2 3 1 3|Cheesy, buttery, gentle kick
+Banana Bread|4 0 0 0 3|Moist, banana, warm cinnamon
+Homemade Granola|4 0 0 0 2|Toasty, crunchy, honey-cinnamon
+Energy Bites|4 0 1 0 3|Peanutty, chocolatey, chewy
+Spiced Nuts|3 2 2 0 3|Sweet-spicy, crunchy, cinnamon
+Roasted Chickpeas|0 2 3 0 1|Crunchy, salty, smoky
+Hummus with Veggie Sticks|0 0 3 3 3|Creamy, nutty, lemony
+Apple Slices with Nut Butter|4 0 1 2 3|Crisp, nutty, sweet-tart
+Trail Mix|3 0 2 0 3|Nutty, crunchy, chocolatey
+Hard-Boiled Eggs|0 0 3 0 2|Simple, eggy, salty
+Protein Muffins|3 0 0 1 1|Banana, oaty, soft
+Mango with Chili and Lime|4 2 0 4 0|Juicy, chili-limey, refreshing
+Agua Fresca|4 0 0 2 0|Light, fruity, refreshing
+Blueberry Baked Oatmeal|3 0 0 1 2|Warm, cakey, jammy berries
+Peanut Butter Banana Overnight Oats|3 0 1 1 3|Creamy, peanutty, banana
+Spinach Feta Omelet|0 0 4 1 2|Eggy, salty feta, fresh
+Bacon, Egg and Cheese on Sourdough|0 0 5 1 4|Salty, smoky, cheesy, crunchy
+Steak and Eggs|0 1 5 2 3|Beefy, garlicky, herby
+Mango Coconut Smoothie Bowl|4 0 0 2 2|Tropical, creamy, coconut
+Peach Cobbler Oatmeal|3 0 0 1 2|Cozy, cinnamon, juicy peach
+Apple Cinnamon Pancakes|3 0 0 1 2|Warm, cinnamon, fluffy
+Chilaquiles Verdes|0 2 4 4 2|Tangy, crunchy, eggy
+Hot Honey Chicken|4 3 4 1 2|Sweet heat, smoky, sticky
+Healthier Orange Chicken|4 1 4 2 1|Sweet citrus, garlicky, glossy
+Teriyaki Chicken Bowls|3 0 5 1 1|Sweet-salty, garlicky, gingery
+Lemon Pepper Chicken Thighs|0 1 4 3 3|Crispy, peppery, lemony
+Chicken Pesto Pasta|0 0 4 1 3|Herby basil, garlicky, cheesy
+Mango Chicken Tacos|3 2 4 3 1|Smoky chicken, sweet mango
+Garlic Parmesan Chicken|0 0 5 0 3|Crunchy, cheesy, garlicky
+Cajun Chicken Alfredo|0 3 5 0 5|Creamy, spicy, cheesy
+BBQ Chicken Pizza|3 0 4 2 4|Sweet-smoky BBQ, cheesy
+Honey Garlic Chicken Thighs|4 1 5 1 2|Sticky, sweet-salty, garlicky
+Chimichurri Chicken|0 1 4 4 1|Herby, garlicky, tangy
+Sweet Chili Chicken Stir-Fry|4 2 4 2 1|Sweet, mildly spicy, limey
+Chicken Pot Pie|0 0 4 0 5|Creamy, buttery, comforting
+Crispy Oven Chicken Tenders|0 1 4 0 2|Crunchy, savory, kid-friendly
+Baked Chicken Parmesan|1 0 5 2 4|Crispy, cheesy, tomatoey
+Steak with Chimichurri|0 1 5 4 3|Beefy, herby, garlicky
+Honey Garlic Pork Chops|4 1 5 1 2|Sweet, garlicky, sticky glaze
+Smoky BBQ Pulled Pork Bowls|3 1 5 3 3|Smoky, tangy, tender
+Beef and Broccoli|2 0 5 1 1|Savory soy, garlicky, gingery
+Steak Fajitas|0 2 5 3 2|Charred, smoky, limey
+Homemade Smash Burgers|1 0 5 2 5|Crispy beef, cheesy, saucy
+Shepherd's Pie|1 0 5 0 4|Hearty, beefy, buttery potato
+BBQ-Glazed Meatloaf|3 0 5 2 3|Sweet-smoky glaze, hearty
+Ground Beef Tacos|0 2 5 1 2|Classic Tex-Mex, spiced
+Sweet Soy Beef Bowls|3 1 5 1 2|Sweet-salty, garlicky, gingery
+Pork Tenderloin with Peach Salsa|3 1 4 3 1|Juicy, smoky, fruity
+Mojo Pork|1 0 5 4 3|Citrusy, garlicky, tender
+Beef Chili|1 3 5 2 3|Hearty, smoky, warmly spiced
+Spaghetti and Meatballs|1 0 5 2 3|Classic, tomatoey, garlicky
+Philly Cheesesteak|0 0 5 0 4|Beefy, cheesy, sweet onions
+Garlic Butter Shrimp and Asparagus|0 1 4 2 3|Buttery, garlicky, lemony
+Cajun Shrimp Pasta|0 3 5 0 4|Creamy, spicy, savory
+Old Bay Shrimp Boil|1 2 5 2 3|Zesty, buttery, seafood
+Everything Bagel Salmon|0 0 4 2 3|Crunchy, garlicky, oniony
+Hot Honey Salmon|4 3 3 1 3|Sweet heat, sticky glaze
+Teriyaki Salmon|3 0 5 1 3|Sweet-salty, glossy
+Shrimp Tacos with Pineapple Salsa|3 2 4 3 1|Spicy shrimp, sweet salsa
+Blackened Fish|0 3 4 1 1|Bold, smoky, peppery crust
+Tuna Poke Bowls|2 1 4 2 2|Fresh, silky, sweet soy
+Shrimp Scampi|0 1 4 3 4|Buttery, garlicky, lemony
+Lemon Garlic White Fish|0 0 3 3 2|Light, flaky, lemony
+Baked Coconut Shrimp|3 1 3 1 2|Crunchy, tropical, sweet dip
+Vodka Sauce Pasta|1 1 4 2 4|Creamy tomato, rich, smooth
+Homemade Mac and Cheese|0 0 5 0 5|Super cheesy, creamy
+Lasagna|1 0 5 2 5|Layered, cheesy, meaty
+Fettuccine Alfredo|0 0 4 0 5|Creamy, buttery, parmesan
+Chicken Noodle Soup|0 0 4 1 1|Comforting, savory, homey
+Tomato Basil Soup and Grilled Cheese|2 0 4 3 4|Tomatoey, cozy, cheesy
+Loaded Baked Potato Soup|0 0 5 1 5|Creamy, bacony, cheesy
+Margherita Pizza|1 0 4 2 3|Fresh tomato, milky mozzarella, basil
+Cheesy Beef Pasta Skillet|0 1 5 0 4|Cheesy, beefy, comfort food
+Creamy Lemon Garlic Pasta|0 1 4 3 3|Bright, garlicky, creamy
+Pesto Pasta Salad|0 0 4 2 3|Herby, cheesy, fresh
+Steak Quesadillas|0 1 5 1 4|Cheesy, beefy, crispy
+Black Bean and Corn Tostadas|1 2 3 2 2|Crunchy, fresh, earthy
+Mexican Street Corn Salad|3 2 3 3 3|Sweet corn, creamy, chili-lime
+Chicken Burrito Bowls|1 2 4 3 2|Smoky chicken, limey rice
+Smoky Chickpea and Black Bean Tacos|0 2 4 2 1|Smoky, earthy, crunchy
+Lentil Bolognese|1 0 4 2 2|Hearty, tomatoey, herby
+Red Beans and Rice|0 2 5 1 2|Smoky, Cajun, hearty
+Garlic Parmesan Roasted Potatoes|0 0 5 0 3|Crispy, garlicky, cheesy
+Roasted Broccoli with Lemon|0 1 3 3 1|Charred, nutty, lemony
+Garlic Green Beans|0 0 3 2 1|Crisp, garlicky, fresh
+Honey-Glazed Carrots|4 0 1 0 2|Sweet, buttery, tender
+Homemade Garlic Bread|0 0 4 0 4|Buttery, garlicky, crisp
+Garlic Mashed Potatoes|0 0 4 1 4|Creamy, garlicky, buttery
+Lemon Roasted Asparagus|0 0 3 3 1|Fresh, lemony, tender-crisp
+Watermelon Mint Feta Salad|4 0 2 3 1|Juicy, salty-sweet, minty
+Homemade Teriyaki Sauce|4 0 5 1 0|Sweet-salty, garlicky, glossy
+Sweet Chili Sauce|4 2 1 3 0|Sweet, garlicky, mild heat
+Orange Sauce|4 1 3 2 0|Citrusy, sweet, gingery
+Burger Sauce|2 0 3 3 4|Creamy, tangy, pickle-y
+Homemade Gravy|0 0 5 0 3|Rich, savory, herby
+Strawberry Shortcake|4 0 0 2 3|Fresh berries, creamy, buttery
+Peach Cobbler|4 0 0 1 3|Warm peaches, crumbly, cinnamon
+Apple Crisp|4 0 0 2 3|Cinnamon apples, crunchy oats
+Banana Pudding|4 0 0 1 4|Creamy, vanilla, banana
+Mango Sorbet|4 0 0 3 0|Icy, tropical, bright
+Chocolate Chip Cookies|4 0 1 0 4|Chewy, chocolatey, salty finish
+Peanut Butter Cookies|4 0 1 0 4|Nutty, soft, rich
+Lemon Bars|4 0 0 5 2|Tart, sunny, buttery crust
+Berry Yogurt Popsicles|3 0 0 3 1|Cool, berry, tangy
+Strawberry Lemonade|4 0 0 4 0|Sweet-tart, fruity, refreshing
+Pineapple Coconut Smoothie|4 0 0 2 2|Tropical, creamy, piña colada
+Crispy Smashed Potatoes|0 0 5 0 3|Crispy, garlicky, cheesy
+Loaded Baked Potatoes|0 0 5 1 5|Fluffy, bacony, cheesy
+Cajun Potato Wedges|0 3 4 0 1|Spicy, crispy, seasoned
+Homemade Oven Fries|0 0 3 0 1|Crispy, salty, classic
+Scalloped Potatoes|0 0 4 0 5|Creamy, cheesy, tender
+Lemon Herb Potatoes|0 0 4 3 2|Lemony, herby, golden
+Hasselback Potatoes|0 0 4 0 4|Crispy edges, buttery, garlicky
+Breakfast Home Fries|0 1 4 0 2|Crispy, smoky, peppers
+Potato Salad (No Mustard)|1 0 4 4 4|Creamy, dill-pickle tang, bacon
+Twice-Baked Potatoes|0 0 5 1 5|Cheesy, creamy, bacony
+Cilantro Lime Rice|0 0 2 3 1|Fresh, limey, herby
+Garlic Butter Rice|0 0 4 0 3|Buttery, garlicky, fragrant
+Fried Rice|0 0 5 0 2|Savory soy, eggy, toasty
+Spanish Yellow Rice|0 1 4 1 1|Warm spices, golden, savory
+Lemon Herb Quinoa|0 0 2 3 1|Light, lemony, herby
+Pesto Couscous|0 0 4 1 2|Basil, cheesy, quick
+Mediterranean Couscous Salad|0 0 3 4 2|Fresh, lemony, salty feta
+Dirty Rice|0 2 5 0 2|Cajun-spiced, meaty, hearty
+Parmesan Roasted Green Beans|0 0 4 0 2|Crispy cheese, savory
+Garlic Sautéed Spinach|0 1 3 2 1|Garlicky, tender, lemony
+Honey Sriracha Roasted Carrots|4 2 1 1 1|Sweet heat, caramelized
+Bacon Green Beans|1 0 5 0 2|Smoky, salty, savory
+Grilled Corn on the Cob|3 0 2 1 2|Sweet, charred, buttery
+Creamed Corn|4 0 2 0 4|Sweet, creamy, buttery
+Roasted Asparagus with Bacon|1 0 5 0 2|Smoky, salty, tender
+Sautéed Peas with Mint|3 0 2 1 1|Sweet, fresh, minty
+Roasted Bell Peppers and Onions|2 1 3 2 1|Charred, sweet, smoky
+Garlic Parmesan Broccoli|0 1 4 0 2|Crispy, garlicky, cheesy
+Cheesy Broccoli Casserole|0 0 4 0 5|Creamy, cheesy, crunchy top
+Honey Butter Corn|4 1 2 0 3|Sweet, buttery, charred
+Charro Beans|0 3 5 1 2|Smoky bacon, brothy, spiced
+Smoky BBQ Baked Beans|4 0 4 2 3|Sweet-smoky, tangy, hearty
+Cuban Black Beans|1 0 4 2 1|Garlicky, cumin, earthy
+Cilantro Lime Black Beans|0 1 3 3 1|Fresh, limey, earthy
+Lemon Garlic Chickpeas|0 1 3 3 1|Crispy, lemony, garlicky
+Caprese Salad|2 0 3 3 3|Fresh tomato, milky mozzarella, sweet-tangy
+Mango Avocado Salad|3 2 1 3 3|Tropical, creamy, limey
+Strawberry Spinach Salad|4 0 2 3 2|Sweet berries, tangy, nutty
+Pasta Salad|1 1 4 4 2|Zesty, salty, herby
+Black Bean and Corn Salad|2 2 3 3 1|Fresh, zesty, hearty
+Chopped Greek-Style Salad|0 0 3 4 2|Crunchy, salty feta, tangy
+Caesar Salad (Light)|0 0 4 3 2|Garlicky, cheesy, crunchy
+Fruit Salad with Honey Lime|4 0 0 3 0|Juicy, bright, minty
+Tomato Avocado Salad|1 1 2 3 3|Fresh, creamy, limey
+Apple Pecan Salad|4 0 2 3 2|Crisp, sweet, nutty
+Cheddar Bay Biscuits|0 0 5 0 5|Cheesy, garlicky, buttery
+Homemade Dinner Rolls|2 0 2 0 3|Soft, buttery, fluffy
+Honey Butter Cornbread Muffins|4 0 1 0 3|Sweet, buttery, honeyed
+Garlic Knots|0 0 4 0 3|Chewy, garlicky, buttery
+Homemade Flour Tortillas|0 0 1 0 2|Soft, warm, mild
+Cheesy Pull-Apart Bread|0 0 5 1 5|Gooey, garlicky, crusty
+Focaccia|0 0 3 0 3|Olive oil, rosemary, airy
+Baked Mac and Cheese|0 0 5 0 5|Cheesy, crispy top, rich
+Mexican Street Corn Dip|2 2 4 2 5|Creamy, cheesy, chili-lime
+Mashed Potato Casserole|0 0 5 1 5|Creamy, cheesy, bacony
+Stuffing|0 0 4 0 3|Herby, buttery, savory
+Cornbread Dressing|1 0 4 0 3|Herby, savory, lightly sweet
+Hush Puppies (Baked)|2 2 3 0 2|Corny, crisp, little kick
+Peruvian Green Sauce (Ají Verde)|0 3 3 3 3|Creamy, spicy, herby
+Taquería Avocado Salsa|0 2 2 4 2|Silky, tangy, mild heat
+Creamy Cilantro Lime Sauce|0 1 2 4 2|Cool, limey, herby
+Green Chile Sauce|0 3 4 1 1|Roasty, earthy, warm heat
+Jalapeño Cilantro Crema|0 2 2 3 3|Cool, creamy, green chile kick
+Green Goddess Dressing|0 0 3 3 3|Herby, creamy, fresh
+Chimichurri|0 1 3 4 1|Herby, garlicky, punchy
+Basil Pesto|0 0 4 1 3|Basil, cheesy, nutty
+Cilantro Pesto|0 2 3 3 2|Herby, limey, nutty
+Classic Yellow Queso|0 2 5 1 5|Cheesy, smooth, mild chile
+White Queso Blanco|0 2 4 1 5|Creamy, mild, green chile
+Queso Fundido|0 3 5 1 5|Stretchy, smoky chorizo
+Beef and Bean Queso|0 2 5 1 5|Cheesy, meaty, hearty
+Bacon Jalapeño Queso|0 3 5 1 5|Smoky, cheesy, spicy
+Pimento Cheese|1 1 4 2 5|Sharp cheddar, creamy, tangy
+Hot Spinach Dip|0 1 4 1 5|Creamy, cheesy, garlicky
+Jalapeño Popper Dip|0 3 5 1 5|Cheesy, bacony, spicy
+Cheesy Bean Dip|0 2 4 1 4|Creamy, cheesy, earthy
+Restaurant-Style Blender Salsa|1 2 3 3 0|Classic, smooth, limey
+Charred Salsa Roja|1 3 3 3 0|Smoky, roasted, bold
+Strawberry Jalapeño Salsa|4 2 0 3 0|Sweet, fresh, kick
+Peach Salsa|4 2 1 3 0|Juicy, sweet, zesty
+Corn Salsa|3 2 1 3 0|Sweet corn, limey, fresh
+Watermelon Salsa|4 2 0 3 0|Juicy, minty, refreshing
+Black Bean Salsa|2 2 3 3 1|Hearty, zesty, fresh
+Homemade Ranch Dip|0 0 3 3 3|Cool, herby, creamy
+French Onion Dip|2 0 5 1 4|Sweet caramelized onion, creamy
+Bacon Ranch Dip|0 0 5 2 4|Smoky, herby, cheesy
+Whipped Feta Dip|3 2 4 3 4|Salty-sweet, creamy, hot honey
+Roasted Red Pepper Dip|2 1 3 2 3|Smoky, sweet pepper, nutty
+Hot Crab Dip|0 1 5 1 5|Creamy, Old Bay, seafood
+Lemon Garlic Aioli|0 0 3 3 4|Creamy, garlicky, lemony
+Comeback Sauce|2 2 3 3 4|Creamy, tangy, peppery
+Roasted Garlic Hummus|1 0 4 2 3|Mellow, sweet garlic, creamy
+Roasted Red Pepper Hummus|2 1 3 2 3|Smoky, sweet pepper
+Jalapeño Cilantro Hummus|0 3 3 3 3|Spicy, herby, creamy
+White Bean Rosemary Dip|0 0 3 2 3|Silky, herby, garlicky
+Black Bean Dip|0 2 4 3 1|Earthy, limey, spiced
+Refried Bean Dip|1 2 4 2 4|Layered, creamy, Tex-Mex
+Homemade Alfredo Sauce|0 0 4 0 5|Creamy, garlicky, parmesan
+Garlic Butter Sauce|0 1 3 1 5|Buttery, very garlicky
+Lemon Butter Sauce|0 0 2 4 5|Silky, bright, buttery
+Red Enchilada Sauce|1 2 4 2 1|Earthy chile, smoky, warm
+Tikka Masala Sauce|2 2 4 2 4|Creamy, warmly spiced, tomatoey
+Peanut Sauce|3 2 4 2 3|Nutty, sweet-salty, gingery
+Sesame Ginger Sauce|2 0 4 3 1|Nutty, gingery, tangy
+Sweet BBQ Sauce|5 0 3 3 0|Sweet, tangy, classic BBQ
+Smoky BBQ Sauce|4 2 3 3 0|Deep smoke, molasses, chipotle
+Carolina Vinegar BBQ Sauce|2 2 1 5 0|Sharp, peppery, thin
+Hot Honey|5 3 0 1 0|Sweet then spicy
+Homemade Hot Sauce|1 4 1 4 0|Fiery, vinegary, garlicky
+Hot Honey BBQ Glaze|5 3 2 2 0|Sticky, sweet heat, smoky
+Bourbon Glaze|5 0 4 2 0|Caramel, oaky, sweet-salty
+Cajun Cream Sauce|0 3 4 0 5|Creamy, spicy, savory
+Garlic Parmesan Wing Sauce|0 1 4 1 5|Buttery, garlicky, cheesy
+Mango Habanero Glaze|4 4 0 3 0|Fruity, fiery, sticky
+Homemade Ketchup|4 0 2 3 0|Sweet tomato, tangy
+Steak Sauce|3 0 4 4 0|Tangy, fruity, savory
+</script>
+<script>
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const R=[];let r;
+for(const raw of document.getElementById('data').textContent.split('\n')){
+  const l=raw.trim();if(!l)continue;
+  const t=l.slice(0,2),v=esc(l.slice(2));
+  if(t==='# '){r={title:v,sub:'',i:[],m:[],t:[]};R.push(r)}
+  else if(t==='@ ')r.sub=v;else if(t==='- ')r.i.push(v);else if(t==='1 ')r.m.push(v);else if(t==='* ')r.t.push(v);
+}
+// Chapter order and look. Unknown sections are appended at the end in a neutral color.
+const CH={
+ 'Breakfast':['#b98a4e','Slow mornings and quick ones: oats, eggs and griddle favorites to start the day well.'],
+ 'Dips & Salsas':['#a0513a','Salsas, quesos and creamy dips, the heart of every table and every gathering.'],
+ 'Sauces':['#66704a','The finishing touch. Glazes, dressings and sauces that turn simple cooking into something memorable.'],
+ 'Jams & Spreads':['#8a3a45','Fruit at its peak, cooked down slowly and kept in jars for the months ahead.'],
+ 'Meals':['#3d322c','Dinners for every night of the week, from thirty-minute skillets to weekend slow cooks.'],
+ 'Sides':['#76825f','Potatoes, grains, vegetables, salads and breads that complete the plate.'],
+ 'Breads & Baking':['#a5784a','Flour, water and patience. Loaves and quick breads worth the wait.'],
+ 'Snacks & Drinks':['#55716f','Small bites and bright drinks for the hours between meals.'],
+ 'Desserts & Treats':['#b0705c','Sweet endings, made lighter without losing what makes them special.']};
+// Hand-drawn line illustrations (200x200 viewBox), one per chapter.
+const ILL={
+ 'Breakfast':'<path d="M40 110H160C160 150 135 172 100 172S40 150 40 110Z"/><path d="M70 172l5 10h50l5-10"/><path d="M48 110c22-10 82-10 104 0"/><circle cx="85" cy="105" r="5"/><circle cx="98" cy="102" r="5"/><circle cx="112" cy="105" r="5"/><path d="M150 104l32-42"/><ellipse cx="186" cy="56" rx="6" ry="10" transform="rotate(40 186 56)"/><path d="M80 90c-10-12 10-20 0-34-8-12 8-18 2-30"/><path d="M110 88c-10-12 10-20 0-34-8-12 8-18 2-30"/>',
+ 'Dips & Salsas':'<path d="M35 100H165C163 140 138 160 100 160S37 140 35 100Z"/><path d="M60 155l-8 23M100 160v22M140 155l8 23"/><path d="M42 100c28-10 88-10 116 0"/><path d="M70 96l12-36 16 34"/><path d="M104 94l18-38 10 36"/><path d="M150 70c20 2 35 20 32 50-4-20-17-32-34-38z"/><path d="M150 70c-4-6-4-12 2-16"/><circle cx="40" cy="58" r="18"/><circle cx="40" cy="58" r="13"/><path d="M40 45v26M27 58h26M31 49l18 18M49 49l-18 18"/>',
+ 'Sauces':'<ellipse cx="90" cy="70" rx="35" ry="7"/><path d="M55 70v85c0 10 7 15 17 15h36c10 0 17-5 17-15V70"/><path d="M55 108c20-7 50 7 70 0"/><path d="M100 72l22-50"/><ellipse cx="125" cy="16" rx="6" ry="9" transform="rotate(25 125 16)"/><path d="M160 170c-22 0-28-22-15-35 7-7 11-13 13-23 2 10 6 16 13 23 13 13 7 35-11 35z"/><path d="M158 112v-8M158 135c-6 10-6 25 0 35M158 135c6 10 6 25 0 35"/><path d="M30 175c5-35 2-65 10-95"/><path d="M33 150c-13-5-15-15-11-22 8 4 12 12 11 22zM34 125c12-5 16-15 13-23-9 4-13 13-13 23zM37 100c-11-4-13-14-9-20 7 4 10 12 9 20z"/>',
+ 'Jams & Spreads':'<path d="M60 80v78c0 10 8 16 18 16h44c10 0 18-6 18-16V80"/><path d="M52 80c18-10 78-10 96 0l-8-16c-20-6-60-6-80 0z"/><path d="M60 80h80"/><path d="M100 78c-8-10-14-6-10 0M100 78c8-10 14-6 10 0"/><rect x="76" y="110" width="48" height="30" rx="2"/><path d="M84 125h32"/><path d="M165 120c17 0 23 15 15 32-6 13-15 20-20 20s-14-7-20-20c-8-17-2-32 15-32z"/><path d="M150 121l10-9 10 9M160 112v-8"/><path d="M152 138l1 2M165 135l1 2M158 150l1 2M170 148l1 2M150 155l1 2"/>',
+ 'Meals':'<ellipse cx="90" cy="115" rx="62" ry="40"/><ellipse cx="90" cy="112" rx="52" ry="31"/><path d="M150 105l40-13c5-1 7 6 2 8l-40 15"/><path d="M60 110c2-15 25-18 32-6 6 12-12 22-24 18-6-2-9-6-8-12z"/><path d="M98 112c2-14 24-16 28-4 4 12-14 20-22 16-5-3-7-7-6-12z"/><path d="M20 180l50-20"/><path d="M28 177l-4-8M36 174l-3-8M44 171l-3-8M52 168l-3-8M60 165l-3-8M30 176l2 8M38 173l2 8M46 170l2 8M54 167l2 8M62 164l2 8"/>',
+ 'Sides':'<ellipse cx="100" cy="95" rx="24" ry="60"/><path d="M78 60h44M76 75h48M76 90h48M76 105h48M77 120h46M80 135h40"/><path d="M92 37v116M108 37v116"/><path d="M100 155c-30-5-45-35-40-75 8 30 20 55 40 75z"/><path d="M100 155c30-5 45-35 40-75-8 30-20 55-40 75z"/><path d="M100 155v30"/><path d="M150 165c0-15 25-17 32-5 6 12-10 22-22 20-7-2-10-8-10-15z"/><path d="M162 160l1 1M172 166l1 1"/>',
+ 'Breads & Baking':'<path d="M30 150c0-45 35-70 75-70s70 25 70 70z"/><path d="M25 150h155"/><path d="M70 100c10 10 12 25 10 40M100 92c12 12 14 30 10 48M130 98c10 12 12 27 8 42"/><path d="M160 70c5-20 10-35 18-50"/><path d="M168 50c-8-2-10-10-6-14 6 2 8 8 6 14zM172 38c-8-2-10-10-6-14 6 2 8 8 6 14zM170 52c8 0 12-6 10-12-6 0-10 6-10 12zM174 40c8 0 12-6 10-12-6 0-10 6-10 12z"/>',
+ 'Snacks & Drinks':'<path d="M70 50l10 125h50l10-125"/><path d="M70 50h70"/><path d="M73 80h64"/><rect x="85" y="95" width="16" height="16" rx="3" transform="rotate(12 93 103)"/><rect x="108" y="110" width="16" height="16" rx="3" transform="rotate(-10 116 118)"/><path d="M112 160l13-125 23-13"/><circle cx="70" cy="52" r="18"/><circle cx="70" cy="52" r="13"/><path d="M70 39v26M57 52h26"/><path d="M150 170c0-20 20-30 35-25-3 17-17 27-35 25zM150 170l28-20"/>',
+ 'Desserts & Treats':'<path d="M50 160h100v-50H50z"/><path d="M50 110l50-30 50 30"/><path d="M50 135h100"/><path d="M72 96c0-14 18-16 20-4 2-14 20-12 18 2"/><path d="M100 68c10 0 14 10 8 18-4 6-8 8-8 8s-4-2-8-8c-6-8-2-18 8-18zM95 68l5-6 5 6"/><ellipse cx="100" cy="166" rx="70" ry="10"/><path d="M170 170l20-50M186 118l-2-12M190 120v-12M194 122l2-12"/>'};
+// Two laurel branches curving up from the center, leaves on both sides of each stem.
+const laurel=(()=>{let p='';
+  for(const s of [1,-1]){const X=x=>100+s*(x-100),P=[[100,78],[52,76],[22,30]];
+    const q=(t,i)=>(1-t)**2*P[0][i]+2*(1-t)*t*P[1][i]+t*t*P[2][i];
+    p+='<path d="M'+X(P[0][0])+' '+P[0][1]+'Q'+X(P[1][0])+' '+P[1][1]+' '+X(P[2][0])+' '+P[2][1]+'"/>';
+    for(const t of [.16,.32,.48,.64,.8,.95]){const x=q(t,0),y=q(t,1);
+      const a=Math.atan2(2*(1-t)*(P[1][1]-P[0][1])+2*t*(P[2][1]-P[1][1]),2*(1-t)*(P[1][0]-P[0][0])+2*t*(P[2][0]-P[1][0]))*180/Math.PI;
+      for(const side of [-1,1]){const r=a+side*38,rad=r*Math.PI/180,cx=x+Math.cos(rad)*9,cy=y+Math.sin(rad)*9;
+        p+='<ellipse cx="'+X(cx).toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="10" ry="4" transform="rotate('+(s>0?r:180-r).toFixed(1)+' '+X(cx).toFixed(1)+' '+cy.toFixed(1)+')"/>'}}}
+  return p})();
+const roman=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][n]||n;
+const pad=n=>String(n).padStart(3,'0');
+// Estimated time: adds up the minutes and hours named in the steps (lower end of ranges); "overnight" is not counted.
+const est=steps=>{let t=0;for(const s of steps){const re=/(\d+)(?:–\d+)?\s*(minutes?|hours?)\b/g;let m;while((m=re.exec(s)))t+=+m[1]*(m[2][0]==='h'?60:1)}
+  if(!t)return '';const h=Math.floor(t/60),mm=t%60;return 'About '+(h?h+' hr'+(mm?' '+mm+' min':''):mm+' min')};
+const lbl=a=>{const m=a.match(/^([A-Z][A-Za-z' ]{1,28}):\s(.+)$/);return m?'<span class="lbl">'+m[1]+'</span>'+m[2]:a};
+const by={};
+for(const x of R){const s=x.sub.split(' · ')[0].replace(/&amp;/g,'&');(by[s]=by[s]||[]).push(x)}
+const order=[...Object.keys(CH).filter(k=>by[k]),...Object.keys(by).filter(k=>!CH[k])];
+const TP={};for(const l of document.getElementById('taste').textContent.trim().split(String.fromCharCode(10))){const [t,n,w]=l.split('|');TP[t.trim()]=[n.trim().split(' ').map(Number),w.trim()]}
+const taste=t=>{const p=TP[t.replace(/&amp;/g,'&')];if(!p)return '';return '<div class="taste"><span class="sc" style="color:var(--ink)">Taste Profile</span>'+['Sweet','Heat','Savory','Tangy','Rich'].map((k,j)=>'<span class="m"><span class="sc">'+k+'</span><span>'+[1,2,3,4,5].map(d=>'<i'+(d<=p[0][j]?' class="on"':'')+'></i>').join('')+'</span></span>').join('')+'<em>'+p[1]+'</em></div>'};
+let html='',toc='',idx='',no=0,ci=0;
+for(const s of order){
+  ci++;const S=s.replace(/&/g,'&amp;');const [acc,intro]=CH[s]||['#6b5d52','A collection of favorites.'];const list=by[s];
+  toc+='<div><span class="n">'+roman(ci)+'</span><span class="t">'+S+'</span><span class="c">'+list.length+' RECIPES</span></div>';
+  idx+='<h4>'+roman(ci)+' · '+S+'</h4><ul>';
+  html+='<section class="bleed chapter" style="--accent:'+acc+'"><div class="num">'+roman(ci)+'</div>'+(ILL[s]?'<svg class="ill" viewBox="0 0 200 200" aria-hidden="true">'+ILL[s]+'</svg>':'')+'<div class="inner"><div class="sc">Chapter '+roman(ci)+' · '+list.length+' Recipes</div><h2>'+S+'</h2><div class="rule"></div><p>'+intro+'</p>'+(list.length<=36?'<ul class="list">'+list.map(x=>'<li>'+x.title+'</li>').join('')+'</ul>':'')+'</div></section>';
+  for(const x of list){
+    no++;const parts=x.sub.split(' · ').slice(1);
+    const yld=parts.find(p=>/^(Serves|Makes)/.test(p))||'';const desc=parts.filter(p=>p!==yld).join(' · ');
+    const time=est(x.m);
+    idx+='<li><span>'+pad(no)+'</span>'+x.title+'</li>';
+    const meta=[yld&&['Yield',yld],time&&['Time',time],['Ingredients',x.i.length+' items'],['Steps',x.m.length]].filter(Boolean);
+    html+='<article class="recipe" style="--accent:'+acc+'">'
+     +'<div class="kicker sc"><span>'+S+'</span><span class="no">No. '+pad(no)+'</span></div>'
+     +'<h2>'+x.title+'</h2>'+(desc?'<p class="desc">'+desc+'</p>':'')
+     +'<div class="meta">'+meta.map(([k,v])=>'<div><span class="sc">'+k+'</span><b>'+v+'</b></div>').join('')+'</div>'+taste(x.title)
+     +'<div class="body"><aside class="ing"><h3>Ingredients</h3><ul>'+x.i.map(a=>'<li>'+lbl(a)+'</li>').join('')+'</ul></aside>'
+     +'<section class="method"><h3>Method</h3><ol>'+x.m.map(a=>'<li>'+a+'</li>').join('')+'</ol></section></div>'
+     +(x.t.length?'<div class="notes"><h3>Chef\'s Notes</h3><ul>'+x.t.map(a=>'<li>'+a+'</li>').join('')+'</ul></div>':'')
+     +'</article>';
+  }
+  idx+='</ul>';
+}
+document.getElementById('book').innerHTML=html;
+document.getElementById('count').textContent=R.length+' Recipes';
+document.getElementById('laurel').innerHTML=laurel;
+// Print-ready mode (open with ?print): 8.5x11 trim plus 0.125in bleed on every edge,
+// and a wider inside (gutter) margin that alternates for left and right pages.
+if(new URLSearchParams(location.search).has('print')){
+  const st=document.createElement('style');
+  st.textContent='@page{size:8.75in 11.25in;margin:.975in .875in 1.075in 1.125in}'
+   +'@page :left{margin-left:.875in;margin-right:1.125in}'
+   +'@page :right{margin-left:1.125in;margin-right:.875in}'
+   +'@page bleed{margin:0}'
+   +'.bleed{width:8.75in;height:11.25in}';
+  document.head.appendChild(st);
+}
+document.getElementById('toc').innerHTML='<div class="sc" style="color:var(--gold)">Contents</div><h2>In This Book</h2><p class="lead">'+order.length+' chapters, '+R.length+' recipes, every one made from scratch.</p><div class="chapters">'+toc+'</div><div class="index">'+idx+'</div>';
+</script>
+<script>
+(()=>{const arts=[...document.querySelectorAll('.recipe')],chs=[...document.querySelectorAll('.chapter')],j=document.getElementById('jump');
+chs.forEach((c,i)=>{c.id='ch'+(i+1);j.add(new Option(c.querySelector('h2').textContent,'ch'+(i+1)))});
+j.onchange=()=>{if(j.value)document.getElementById(j.value).scrollIntoView();j.value=''};
+arts.forEach((a,i)=>a.id='r'+(i+1));
+document.querySelectorAll('.toc .index li').forEach((li,i)=>li.onclick=()=>arts[i].scrollIntoView());
+const q=document.getElementById('q');q.oninput=()=>{const v=q.value.trim().toLowerCase();document.body.classList.toggle('searching',!!v);let n=0;
+arts.forEach(a=>{const hit=!v||a.textContent.toLowerCase().includes(v);a.hidden=!hit;n+=hit});document.getElementById('nores').style.display=n?'none':'block';if(v)scrollTo(0,0)};})();
+</script>
+</body></html>
